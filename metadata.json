@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix NOOLAM — Kanchipuram Silk Sarees",
+  "description": "Woven for the Divine. Handcrafted pure zari Kanchipuram silk sarees, bespoke bridal edits, and heirloom showroom drapes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

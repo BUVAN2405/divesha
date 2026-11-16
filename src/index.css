@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Karla', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-sans: 'Karla', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #0f2022;
+    background-color: #f4f7f7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Category-Specific Typographic Scale: Heritage Couture Display + Humanist Sans */
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 4.8vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  p {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    max-width: 65ch;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-brand {
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans-ui {
+    font-family: var(--font-sans);
+  }
+
+  .font-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+
+  .num {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .type-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom Temple Arch Shape (Gopuram Window) */
+.gopuram-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Marquee Animations */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollUp {
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0%); }
+}
+
+.animate-scroll-up {
+  animation: scrollUp 24s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scrollDown 24s linear infinite;
+}
+
+/* Midnight Teal & Champagne Gradient text */
+.text-gradient-maroon-gold {
+  background: linear-gradient(135deg, #0f3a3d 15%, #196469 60%, #b8903e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold {
+  color: #b8903e;
+}
+
+.bg-maroon-deep {
+  background-color: #091f21;
+}
+
+.bg-maroon-brand {
+  background-color: #0f3a3d;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e6eeed;
+}
+::-webkit-scrollbar-thumb {
+  background: #b2c5c3;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c9b98;
+}
+
+@keyframes autoSlideProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================
+   1. TRADITIONAL CARD (Zero-Whitespace Arch Cutout)
+   ========================================= */
+.traditional-wrapper {
+  filter: drop-shadow(0 16px 24px rgba(68, 40, 15, 0.18));
+}
+
+.traditional-card {
+  position: relative;
+  background: #fcf8f0;
+  clip-path: url(#perfect-arch-cutout);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.traditional-card .card-image {
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 76%, transparent 100%);
+}
+
+/* =========================================
+   2. WESTERN / INDOWESTERN CARD (Asymmetric + Face Outline Layout)
+   ========================================= */
+.western-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28px 60px 60px 28px;
+  box-shadow: 0 14px 28px rgba(15, 32, 34, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.western-card-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34%;
+  height: 100%;
+  background: #dfeae8;
+  border-radius: 60px 0 0 60px;
+  z-index: 1;
+}
