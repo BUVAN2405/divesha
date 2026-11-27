@@ -75,45 +75,23 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
 
 export const Hero: React.FC<HeroProps> = ({
   onTryTheLookClick,
-  onBrowseTheRackClick,
+  onBrowseTheRackClick: _onBrowseTheRackClick,
 }) => {
   return (
-    <section className="relative w-full bg-[#091f21] overflow-hidden">
+    <section className="relative w-full bg-[#091f21]">
       <RunwayLookbook
         looks={DIVESHA_RUNWAY_LOOKS}
-        height="92svh"
+        height="100svh"
         brand="Divesha Seelai"
+        showHeader={false}
         loop={false}
         snap={false}
-        scrollPerLook={0.35}
-        tabs={['Runway', 'Atelier', 'The Rack', 'Six Moods']}
-        activeTab={0}
-        nav={[
-          'All Collections',
-          'Couture Corsets',
-          'Handcrafted Sarees',
-          'Bridal Bustiers',
-          'Indo-Western',
-        ]}
-        activeNav={0}
+        scrollPerLook={0.85}
         title="Spring Summer 2026 Runway"
         blurb="Bespoke hand-boned corsetry meets master-loomed pure silk drapes. Tailored in single-edition runs."
         firstNumber={1}
         ctaLabel="Explore This Look"
         onShopLook={() => onTryTheLookClick()}
-        onNavigate={(target) => {
-          if (target.kind === 'tab' || target.kind === 'nav') {
-            const lbl = target.label || '';
-            if (lbl.includes('Rack')) {
-              onBrowseTheRackClick();
-            } else if (lbl.includes('Look') || lbl.includes('Corset')) {
-              onTryTheLookClick();
-            } else {
-              const el = document.getElementById('attire-showcase');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
-        }}
       />
     </section>
   );

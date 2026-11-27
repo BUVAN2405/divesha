@@ -59,6 +59,8 @@ export type RunwayLookbookProps = {
   cartCount?: number
   /** Show the product rail (it hides itself on narrow stages). */
   rail?: boolean
+  /** Whether to show the top brand header & category nav. Defaults to false when embedded in an existing app with its own navbar. */
+  showHeader?: boolean
   /** Scroll per look, as a fraction of the stage height. */
   scrollPerLook?: number
   /**
@@ -155,11 +157,12 @@ export function wrapOffset(y: number, total: number, span: number): number {
 }
 
 export function spans(count: number, loop: boolean): number {
-  return Math.max(0, loop ? count : count - 1)
+  return Math.max(1, loop ? count : count - 1 + 0.6)
 }
 
-export function positionAt(progress: number, laps: number, steps: number): number {
-  return (progress + laps) * steps
+export function positionAt(progress: number, laps: number, steps: number, loop = false): number {
+  const target = (progress + laps) * steps
+  return loop ? target : Math.min(steps - 0.6, target)
 }
 // #endregion
 
@@ -226,7 +229,8 @@ const CSS =
   ".rwl-track[data-narrow] .rwl-nav{justify-content:flex-start;gap:26px;padding:2px 20px 0;" +
   "mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent)}" +
   ".rwl-track[data-narrow] .rwl-head{grid-template-columns:1fr auto}" +
-  ".rwl-track[data-narrow] .rwl-copy{max-width:62%}"
+  ".rwl-track[data-narrow] .rwl-copy{max-width:62%}" +
+  ".rwl-track[data-no-header] .rwl-copy{top:clamp(70px,11vh,110px)}"
 
 const icon = { fill: "none", stroke: "currentColor", strokeWidth: 1.3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
 const Heart = (p: { className?: string }) => (
@@ -288,7 +292,8 @@ export function RunwayLookbook({
   onShopLook,
   cartCount = 0,
   rail = true,
-  scrollPerLook = 0.35,
+  showHeader = false,
+  scrollPerLook = 0.8,
   loop = false,
   snap = false,
   fontSrc = null,
@@ -298,6 +303,7 @@ export function RunwayLookbook({
 }: RunwayLookbookProps) {
   const count = looks.length
   const trackRef = React.useRef(null as HTMLDivElement | null)
+  const pinRef = React.useRef(null as HTMLDivElement | null)
   const stageRef = React.useRef(null as HTMLDivElement | null)
   const railRef = React.useRef(null as HTMLDivElement | null)
   const figRefs = React.useRef([] as (HTMLDivElement | null)[])
@@ -385,6 +391,7 @@ export function RunwayLookbook({
         }
       }
       render()
+      ScrollTrigger.refresh()
     })
     ro.observe(el)
     ro.observe(track)
@@ -408,7 +415,7 @@ export function RunwayLookbook({
           self.scroll(self.start + 1)
           return
         }
-        target = positionAt(self.progress, laps, steps)
+        target = positionAt(self.progress, laps, steps, loop)
       },
     })
     const onWheel = (e: WheelEvent) => {
@@ -421,7 +428,7 @@ export function RunwayLookbook({
     if (loop) {
       window.addEventListener("wheel", onWheel, { passive: true })
     }
-    target = positionAt(trigger.progress, 0, steps)
+    target = positionAt(trigger.progress, 0, steps, loop)
     pos.current.v = target
     const tick = (_t: number, dt: number) => {
       const p = pos.current.v
@@ -446,9 +453,16 @@ export function RunwayLookbook({
   const bringForward = (i: number) => {
     const s = st.current
     if (!s || !steps) return
-    let k = i
-    if (loop && i < index) k = i + count
-    const top = s.start + (Math.min(k, steps) / steps) * (s.end - s.start)
+    const targetLook = Math.max(0, Math.min(count - 1, i))
+    let top: number
+    if (loop) {
+      let k = i
+      if (i < index) k = i + count
+      top = s.start + (Math.min(k, steps) / steps) * (s.end - s.start)
+    } else {
+      const frac = targetLook / steps
+      top = s.start + frac * (s.end - s.start)
+    }
     window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" })
   }
 
@@ -459,6 +473,7 @@ export function RunwayLookbook({
       ref={trackRef}
       className={"rwl-track " + className}
       data-narrow={narrow ? "" : undefined}
+      data-no-header={showHeader ? undefined : ""}
       style={{ height: "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
       role="region"
       aria-roledescription="carousel"
@@ -467,53 +482,57 @@ export function RunwayLookbook({
       <style>
         {(fontSrc ? "@font-face{font-family:" + FONT + ";src:url(" + fontSrc + ") format('woff2');font-weight:200 600;font-display:swap}" : "") + CSS}
       </style>
-      <div className="rwl-pin" style={{ height }}>
-        <header className="rwl-head rwl-cap">
-          <span className="rwl-brand">{brand}</span>
-          <nav className="rwl-tabs" aria-label="Sections">
-            {tabs.map((t, i) => (
-              <NavLink key={i} link={t} current={i === activeTab} onPress={() => onNavigate?.({ kind: "tab", index: i, label: labelOf(t) })} />
-            ))}
-          </nav>
-          <div className="rwl-util">
-            <button type="button" className="rwl-lnk rwl-login" onClick={() => onNavigate?.({ kind: "login" })}>
-              Login
-            </button>
-            <button type="button" className="rwl-lnk" aria-label="Search" onClick={() => onNavigate?.({ kind: "search" })}>
-              <svg viewBox="0 0 16 16" aria-hidden="true" {...icon}>
-                <circle cx="7" cy="7" r="4.3" />
-                <path d="m10.2 10.2 3.3 3.3" />
-              </svg>
-            </button>
-            <button type="button" className="rwl-lnk rwl-wish" aria-label="Wishlist" onClick={() => onNavigate?.({ kind: "wishlist" })}>
-              <Heart />
-            </button>
-            <button
-              type="button"
-              className="rwl-lnk"
-              aria-label={"Cart, " + cartCount + (cartCount === 1 ? " item" : " items")}
-              onClick={() => onNavigate?.({ kind: "cart" })}
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true" {...icon}>
-                <path d="M3.2 5.5h9.6l-.7 8H3.9Z" />
-                <path d="M5.8 5.5V4.4a2.2 2.2 0 0 1 4.4 0v1.1" />
-              </svg>
-              <span aria-hidden="true">Cart</span>
-              {cartCount > 0 ? (
-                <span className="rwl-badge" aria-hidden="true">
-                  {cartCount}
-                </span>
-              ) : (
-                <span aria-hidden="true">(0)</span>
-              )}
-            </button>
-          </div>
-        </header>
-        <nav className="rwl-nav rwl-cap" aria-label="Categories">
-          {nav.map((t, i) => (
-            <NavLink key={i} link={t} current={i === activeNav} onPress={() => onNavigate?.({ kind: "nav", index: i, label: labelOf(t) })} />
-          ))}
-        </nav>
+      <div ref={pinRef} className="rwl-pin" style={{ height }}>
+        {showHeader && (
+          <>
+            <header className="rwl-head rwl-cap">
+              <span className="rwl-brand">{brand}</span>
+              <nav className="rwl-tabs" aria-label="Sections">
+                {tabs.map((t, i) => (
+                  <NavLink key={i} link={t} current={i === activeTab} onPress={() => onNavigate?.({ kind: "tab", index: i, label: labelOf(t) })} />
+                ))}
+              </nav>
+              <div className="rwl-util">
+                <button type="button" className="rwl-lnk rwl-login" onClick={() => onNavigate?.({ kind: "login" })}>
+                  Login
+                </button>
+                <button type="button" className="rwl-lnk" aria-label="Search" onClick={() => onNavigate?.({ kind: "search" })}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" {...icon}>
+                    <circle cx="7" cy="7" r="4.3" />
+                    <path d="m10.2 10.2 3.3 3.3" />
+                  </svg>
+                </button>
+                <button type="button" className="rwl-lnk rwl-wish" aria-label="Wishlist" onClick={() => onNavigate?.({ kind: "wishlist" })}>
+                  <Heart />
+                </button>
+                <button
+                  type="button"
+                  className="rwl-lnk"
+                  aria-label={"Cart, " + cartCount + (cartCount === 1 ? " item" : " items")}
+                  onClick={() => onNavigate?.({ kind: "cart" })}
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true" {...icon}>
+                    <path d="M3.2 5.5h9.6l-.7 8H3.9Z" />
+                    <path d="M5.8 5.5V4.4a2.2 2.2 0 0 1 4.4 0v1.1" />
+                  </svg>
+                  <span aria-hidden="true">Cart</span>
+                  {cartCount > 0 ? (
+                    <span className="rwl-badge" aria-hidden="true">
+                      {cartCount}
+                    </span>
+                  ) : (
+                    <span aria-hidden="true">(0)</span>
+                  )}
+                </button>
+              </div>
+            </header>
+            <nav className="rwl-nav rwl-cap" aria-label="Categories">
+              {nav.map((t, i) => (
+                <NavLink key={i} link={t} current={i === activeNav} onPress={() => onNavigate?.({ kind: "nav", index: i, label: labelOf(t) })} />
+              ))}
+            </nav>
+          </>
+        )}
         <div className="rwl-body">
           <div ref={stageRef} className="rwl-stage">
             <div className="rwl-copy">
@@ -540,14 +559,29 @@ export function RunwayLookbook({
               </div>
             ))}
             <div className="rwl-foot">
-              <p className="rwl-look rwl-cap" aria-hidden="true">
-                <span>Look</span>
-                <span className="rwl-num">
-                  {number.split("").map((ch, i) => (
-                    <Digit key={number.length + "-" + i} ch={ch} reduced={reduced} />
+              <div className="flex items-center gap-3">
+                <p className="rwl-look rwl-cap" aria-hidden="true">
+                  <span>Look</span>
+                  <span className="rwl-num">
+                    {number.split("").map((ch, i) => (
+                      <Digit key={number.length + "-" + i} ch={ch} reduced={reduced} />
+                    ))}
+                  </span>
+                </p>
+                <div className="flex items-center gap-1.5 ml-2">
+                  {looks.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => bringForward(i)}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        i === index ? "bg-[#e5c07b] w-6" : "bg-white/30 hover:bg-white/60 w-2"
+                      }`}
+                      aria-label={`Jump to look ${i + 1}`}
+                    />
                   ))}
-                </span>
-              </p>
+                </div>
+              </div>
               <button type="button" className="rwl-shop rwl-cap" onClick={() => onShopLook?.(index)}>
                 {ctaLabel}
               </button>
