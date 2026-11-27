@@ -66,6 +66,8 @@ export type RunwayLookbookProps = {
    * past the first the last comes back. Use it as the page or a full view.
    */
   loop?: boolean
+  /** Whether to snap smoothly to looks on scroll release. Defaults to false for fluid multi-section pages. */
+  snap?: boolean
   /** Display face for the wide capitals. Defaults to an embedded Lexend Zetta; `null` keeps the host font. */
   fontSrc?: string | null
   onIndexChange?: (index: number) => void
@@ -286,8 +288,9 @@ export function RunwayLookbook({
   onShopLook,
   cartCount = 0,
   rail = true,
-  scrollPerLook = 0.55,
-  loop = true,
+  scrollPerLook = 0.35,
+  loop = false,
+  snap = false,
   fontSrc = null,
   onIndexChange,
   ariaLabel = "Runway lookbook",
@@ -398,7 +401,7 @@ export function RunwayLookbook({
       trigger: track,
       start: "top top",
       end: "bottom bottom",
-      snap: reduced ? undefined : { snapTo: 1 / steps, duration: { min: 0.45, max: 1.1 }, delay: 0.1, ease: "power2.inOut" },
+      snap: snap && !reduced ? { snapTo: 1 / steps, duration: { min: 0.35, max: 0.8 }, delay: 0.05, ease: "power2.inOut" } : undefined,
       onUpdate: (self) => {
         if (loop && self.progress >= 1 && self.direction > 0) {
           laps += 1
@@ -415,12 +418,14 @@ export function RunwayLookbook({
       laps -= 1
       trigger.scroll(trigger.end - 1)
     }
-    window.addEventListener("wheel", onWheel, { passive: true })
+    if (loop) {
+      window.addEventListener("wheel", onWheel, { passive: true })
+    }
     target = positionAt(trigger.progress, 0, steps)
     pos.current.v = target
     const tick = (_t: number, dt: number) => {
       const p = pos.current.v
-      const next = reduced ? target : p + (target - p) * (1 - Math.exp(-dt / 160))
+      const next = reduced ? target : p + (target - p) * (1 - Math.exp(-dt / 80))
       if (Math.abs(next - p) < 1e-4 && next === target) return
       pos.current.v = Math.abs(target - next) < 1e-4 ? target : next
       render()
@@ -430,7 +435,9 @@ export function RunwayLookbook({
     render()
     return () => {
       gsap.ticker.remove(tick)
-      window.removeEventListener("wheel", onWheel)
+      if (loop) {
+        window.removeEventListener("wheel", onWheel)
+      }
       trigger.kill()
       st.current = null
     }
