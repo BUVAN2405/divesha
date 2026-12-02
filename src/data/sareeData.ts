@@ -41,6 +41,7 @@ export interface ReelItem {
   fabric: string;
   location: string;
   videoPoster: string;
+  videoUrl?: string;
   instagramUrl: string;
   instagramEmbedUrl: string;
   description: string;
