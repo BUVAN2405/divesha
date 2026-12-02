@@ -277,7 +277,7 @@ export const TraditionalJharokhaCard: React.FC<{
       >
         {/* Layer 1: Warm Ivory Arch Canvas + Product Image inside Traditional Frame Window */}
         <div className="absolute top-[1%] bottom-[7.5%] left-[9.2%] w-[80.5%] overflow-hidden z-0 rounded-sm bg-[#fcf8f0]">
-          <div className="w-full h-[69%] overflow-hidden">
+          <div className="w-full h-[57%] overflow-hidden">
             <img
               src={product.image}
               alt={product.name}
@@ -285,9 +285,9 @@ export const TraditionalJharokhaCard: React.FC<{
               referrerPolicy="no-referrer"
               style={{
                 WebkitMaskImage:
-                  'linear-gradient(to bottom, black 78%, transparent 100%)',
+                  'linear-gradient(to bottom, black 72%, transparent 100%)',
                 maskImage:
-                  'linear-gradient(to bottom, black 78%, transparent 100%)',
+                  'linear-gradient(to bottom, black 72%, transparent 100%)',
               }}
             />
           </div>
@@ -321,23 +321,23 @@ export const TraditionalJharokhaCard: React.FC<{
           </button>
         )}
 
-        {/* Layer 3: Product Info (in pedestal space) & CTA Button (anchored above paisley bottom border) */}
-        <div className="absolute bottom-[8.8%] left-[14.5%] right-[14.5%] z-20 flex flex-col items-center text-center">
-          <div className="w-full px-1 pb-1.5 sm:pb-2 flex flex-col items-center text-center">
+        {/* Layer 3: Product Info (matching corset card deck) & CTA Button (anchored above paisley bottom border) */}
+        <div className="absolute bottom-[9%] left-[14.5%] right-[14.5%] z-20 flex flex-col items-center text-center">
+          <div className="w-full px-1 flex flex-col items-center text-center">
             {product.badge && (
-              <span className="hidden sm:block text-[10px] font-sans uppercase tracking-[0.12em] font-bold text-[#9b7832] mb-0.5 line-clamp-1">
+              <span className="hidden sm:block text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.12em] font-bold text-[#9b7832] line-clamp-1">
                 {product.badge}
               </span>
             )}
 
             <h3
-              className="font-display text-[11px] sm:text-[15px] font-semibold text-[#3b1116] leading-[1.2] line-clamp-2"
+              className="font-display text-[12px] sm:text-[15px] font-semibold text-[#3b1116] leading-[1.2] line-clamp-2 mt-0.5"
               title={product.name}
             >
               {product.name}
             </h3>
 
-            <div className="num price font-sans text-[11px] sm:text-sm font-semibold text-[#0f3a3d] mt-0.5">
+            <div className="num price font-sans text-[11px] sm:text-sm font-semibold text-[#0f3a3d] my-1 sm:my-1.5">
               {displayPrice}
             </div>
           </div>
@@ -345,7 +345,7 @@ export const TraditionalJharokhaCard: React.FC<{
           <button
             type="button"
             onClick={handleAdd}
-            className={`w-full max-w-[204px] h-[30px] sm:h-[40px] rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer shadow-sm active:scale-95 ${
+            className={`w-full max-w-[204px] h-[30px] sm:h-[38px] rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer shadow-sm active:scale-95 ${
               added
                 ? 'bg-emerald-700 text-white'
                 : 'bg-[#dba731] hover:bg-[#c9962a] text-[#2e1008]'
