@@ -1,13 +1,12 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
 @theme {
-  /* Complete Font Family Pairing */
   --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Modular Type Scale (Major Third 1.250 Fluid Progression) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -18,7 +17,6 @@
   --text-4xl: clamp(2.125rem, 4vw, 3.25rem);
   --text-5xl: clamp(2.5rem, 4.8vw, 4.25rem);
 
-  /* Line-Height & Tracking Tokens */
   --leading-tight: 1.12;
   --leading-snug: 1.25;
   --leading-normal: 1.5;
@@ -26,36 +24,30 @@
   --tracking-display: -0.02em;
   --tracking-editorial: -0.015em;
   --tracking-ui: 0em;
-  --tracking-eyebrow: 0.12em;
+  --tracking-eyebrow: 0.08em;
 }
 
 @layer base {
-  :root {
-    --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-    --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  }
-
   html {
     font-size: 16px;
   }
 
-  html, body {
+  html,
+  body {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     font-weight: 400;
     line-height: var(--leading-relaxed);
     letter-spacing: var(--tracking-ui);
-    color: #0f2022;
-    background-color: #faf8f5;
+    color: var(--text);
+    background-color: var(--surface);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-variant-numeric: lining-nums tabular-nums;
   }
 
-  /* Heritage Couture Display Scale + Modern Geometric Body */
+  /* Heritage Couture Display Scale + Clean Geometric Body */
   h1 {
     font-family: var(--font-display);
     font-size: var(--text-5xl);
@@ -91,7 +83,8 @@
     text-wrap: balance;
   }
 
-  h5, h6 {
+  h5,
+  h6 {
     font-family: var(--font-sans);
     font-size: var(--text-xs);
     font-weight: 600;
@@ -107,8 +100,11 @@
     max-width: 65ch;
   }
 
-  code, pre, .font-mono {
-    font-family: var(--font-mono);
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
   }
 
   .font-display {
@@ -117,7 +113,7 @@
 
   .font-brand {
     font-family: var(--font-display);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
   }
 
   .font-editorial {
@@ -143,12 +139,15 @@
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.4;
   }
 
-  button, input, select, textarea {
+  button,
+  input,
+  select,
+  textarea {
     font-family: var(--font-sans);
   }
 }
@@ -163,8 +162,13 @@
 
 /* Marquee Animations */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -178,13 +182,23 @@
 }
 
 @keyframes scrollUp {
-  0% { transform: translateY(0%); }
-  100% { transform: translateY(-50%); }
+  0% {
+    transform: translateY(0%);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
 }
 
 @keyframes scrollDown {
-  0% { transform: translateY(-50%); }
-  100% { transform: translateY(0%); }
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
 }
 
 .animate-scroll-up {
@@ -195,23 +209,23 @@
   animation: scrollDown 24s linear infinite;
 }
 
-/* Midnight Teal & Champagne Gradient text */
+/* Espresso Walnut & Champagne Gold Gradient text */
 .text-gradient-maroon-gold {
-  background: linear-gradient(135deg, #0f3a3d 15%, #196469 60%, #b8903e 100%);
+  background: linear-gradient(135deg, #2c1c12 15%, #5c3e21 60%, #825f1d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gold {
-  color: #b8903e;
+  color: #825f1d;
 }
 
 .bg-maroon-deep {
-  background-color: #091f21;
+  background-color: #2c1c12;
 }
 
 .bg-maroon-brand {
-  background-color: #0f3a3d;
+  background-color: #5c3e21;
 }
 
 /* Smooth custom scrollbars */
@@ -219,21 +233,25 @@
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #e6eeed;
+  background: #f1ece2;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #b2c5c3;
+  background: #c9bca8;
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #7c9b98;
+  background: #8f7e69;
 }
 
 @keyframes autoSlideProgress {
   from {
     width: 0%;
   }
+
   to {
     width: 100%;
   }
@@ -242,6 +260,7 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -291,7 +310,21 @@
   right: 0;
   width: 34%;
   height: 100%;
-  background: #dfeae8;
+  background: #f5efe6;
   border-radius: 60px 0 0 60px;
   z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -93,14 +93,14 @@ export function wrapIndex(i: number, n: number): number {
 }
 
 const SLOTS = [
-  { x: 1.28, feet: 0.93, h: 0.83, blur: 0, alpha: 1 },
-  { x: 0.74, feet: 0.9, h: 0.79, blur: 0, alpha: 1 },
-  { x: 0.47, feet: 0.82, h: 0.58, blur: 0.0022, alpha: 1 },
-  { x: 0.33, feet: 0.745, h: 0.42, blur: 0.0065, alpha: 0.95 },
-  { x: 0.245, feet: 0.7, h: 0.32, blur: 0.011, alpha: 0.78 },
-  { x: 0.17, feet: 0.667, h: 0.26, blur: 0.016, alpha: 0.52 },
-  { x: 0.11, feet: 0.65, h: 0.22, blur: 0.021, alpha: 0.26 },
-  { x: 0.07, feet: 0.64, h: 0.19, blur: 0.026, alpha: 0 },
+  { x: 1.28, feet: 0.94, h: 0.86, blur: 0, alpha: 1 },
+  { x: 0.74, feet: 0.915, h: 0.82, blur: 0, alpha: 1 },
+  { x: 0.47, feet: 0.83, h: 0.56, blur: 0.0032, alpha: 1 },
+  { x: 0.33, feet: 0.755, h: 0.41, blur: 0.0044, alpha: 0.95 },
+  { x: 0.245, feet: 0.71, h: 0.32, blur: 0.0052, alpha: 0.8 },
+  { x: 0.17, feet: 0.675, h: 0.26, blur: 0.0056, alpha: 0.56 },
+  { x: 0.11, feet: 0.655, h: 0.22, blur: 0.0058, alpha: 0.3 },
+  { x: 0.07, feet: 0.64, h: 0.19, blur: 0.006, alpha: 0 },
 ]
 
 const NARROW_X = [1.3, 0.64, 0.36, 0.24, 0.16, 0.1, 0.06, 0.03]
@@ -172,30 +172,31 @@ export function positionAt(progress: number, laps: number, steps: number, loop =
 const FONT = "rwl-display"
 
 const CSS =
-  ".rwl-track{position:relative;--color-background:#f5efe6;--color-foreground:#1c1917;--color-primary:#9b7832;--color-muted-foreground:#6b6156;--color-border:#dfd6c7;background:var(--color-background);color:var(--color-foreground)}" +
+  ".rwl-track{position:relative;--color-background:var(--surface-warm,#f5efe6);--color-foreground:var(--text,#1c1917);--color-primary:var(--brand-primary,#2c1c12);--color-accent:var(--brand-accent,#825f1d);--color-muted-foreground:var(--text-muted,#575049);--color-border:var(--border,#dfd6c7);background:var(--color-background);color:var(--color-foreground)}" +
   ".rwl-pin{position:sticky;top:var(--rwl-nav-offset,0px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
   ".rwl-cap{font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);text-transform:uppercase}" +
+  ".rwl-serif-cap{font-family:var(--font-display,Georgia,serif);text-transform:uppercase}" +
   ".rwl-head{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3.4vw,44px);height:clamp(48px,6.4vh,64px)}" +
-  ".rwl-brand{font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap}" +
+  ".rwl-brand{font-size:12px;font-weight:600;letter-spacing:.06em;white-space:nowrap}" +
   ".rwl-lnk{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .25s ease,opacity .25s ease}" +
   ".rwl-lnk:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px;border-radius:2px}" +
-  ".rwl-tabs{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:clamp(11px,1vw,14px);font-weight:600;letter-spacing:.05em}" +
-  ".rwl-tabs .rwl-lnk{color:color-mix(in oklab,var(--color-muted-foreground) 50%,transparent)}" +
+  ".rwl-tabs{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:clamp(12px,1vw,14px);font-weight:600;letter-spacing:.05em}" +
+  ".rwl-tabs .rwl-lnk{color:color-mix(in oklab,var(--color-muted-foreground) 65%,transparent)}" +
   ".rwl-tabs .rwl-lnk:hover,.rwl-tabs .rwl-lnk[aria-current]{color:var(--color-foreground)}" +
-  ".rwl-util{justify-self:end;display:flex;align-items:center;gap:14px;font-size:9px;font-weight:600;letter-spacing:.08em;white-space:nowrap}" +
+  ".rwl-util{justify-self:end;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.06em;white-space:nowrap}" +
   ".rwl-util .rwl-lnk{display:inline-flex;align-items:center;gap:6px;color:var(--color-foreground)}" +
-  ".rwl-util .rwl-lnk:hover{opacity:.55}" +
+  ".rwl-util .rwl-lnk:hover{opacity:.7}" +
   ".rwl-util svg{width:14px;height:14px;display:block}" +
-  ".rwl-badge{display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 4px;border-radius:999px;font-size:8px;letter-spacing:0;" +
-  "background:var(--color-foreground);color:var(--color-background)}" +
-  ".rwl-nav{flex:none;display:flex;justify-content:center;gap:clamp(22px,3.6vw,56px);padding:2px 16px 0;font-size:9px;font-weight:600;letter-spacing:.1em;white-space:nowrap;" +
+  ".rwl-badge{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:12px;letter-spacing:0;" +
+  "background:var(--color-primary);color:#fff}" +
+  ".rwl-nav{flex:none;display:flex;justify-content:center;gap:clamp(22px,3.6vw,56px);padding:2px 16px 0;font-size:12px;font-weight:600;letter-spacing:.08em;white-space:nowrap;" +
   "overflow-x:auto;scrollbar-width:none;border-bottom:1px solid color-mix(in oklab,var(--color-border) 70%,transparent)}" +
   ".rwl-nav::-webkit-scrollbar{display:none}" +
   ".rwl-nav .rwl-lnk{position:relative;flex:none;padding:6px 0 13px;color:var(--color-muted-foreground)}" +
   ".rwl-nav .rwl-lnk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}" +
   ".rwl-nav .rwl-lnk:hover,.rwl-nav .rwl-lnk[aria-current]{color:var(--color-foreground)}" +
   ".rwl-nav .rwl-lnk:hover::after,.rwl-nav .rwl-lnk[aria-current]::after{transform:scaleX(1)}" +
-  "@media (prefers-reduced-motion:reduce){.rwl-lnk,.rwl-nav .rwl-lnk::after{transition:none}}" +
+  "@media (prefers-reduced-motion:reduce){.rwl-lnk,.rwl-nav .rwl-lnk::after,.rwl-fig,.rwl-card,.rwl-dg>span,.rwl-heart-btn,.rwl-plus-btn,.rwl-dot,.rwl-scroll-hint svg{transition:none!important;animation:none!important}}" +
   ".rwl-body{position:relative;flex:1;min-height:0;display:flex}" +
   ".rwl-stage{position:relative;flex:1;min-width:0;overflow:hidden;cursor:default;" +
   "background:linear-gradient(90deg,color-mix(in oklab,var(--color-foreground) 3%,var(--color-background)),color-mix(in oklab,var(--color-foreground) 6.5%,var(--color-background)) 62%,color-mix(in oklab,var(--color-foreground) 4.5%,var(--color-background)))}" +
@@ -207,33 +208,36 @@ const CSS =
   ".rwl-hit:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}" +
   ".rwl-copy{position:absolute;left:clamp(16px,3.4vw,44px);top:clamp(20px,4.5vh,44px);z-index:500;max-width:min(440px,52%);pointer-events:none}" +
   ".rwl-title{margin:0 0 16px;font-size:clamp(15px,1.5vw,22px);font-weight:300;letter-spacing:.08em;line-height:1.2}" +
-  ".rwl-blurb{margin:0;max-width:300px;font-size:clamp(10px,.82vw,12px);line-height:1.65;color:var(--color-muted-foreground)}" +
+  ".rwl-blurb{margin:0;max-width:300px;font-size:14px;line-height:1.55;color:var(--color-muted-foreground)}" +
   ".rwl-foot{position:absolute;left:clamp(16px,3.4vw,44px);bottom:clamp(20px,4.5vh,40px);z-index:500}" +
-  ".rwl-look{margin:0;display:flex;align-items:flex-end;gap:.55em;font-size:clamp(18px,2vw,30px);font-weight:400;letter-spacing:.1em;line-height:1}" +
-  ".rwl-look>span:first-child{line-height:1.15em}" +
+  ".rwl-look{margin:0;display:flex;align-items:flex-end;gap:.45em;font-family:var(--font-display,Georgia,serif);font-size:clamp(22px,2.2vw,32px);font-weight:600;letter-spacing:.06em;line-height:1;color:var(--color-primary)}" +
+  ".rwl-look>span:first-child{line-height:1.12em}" +
   ".rwl-num{display:flex;font-variant-numeric:tabular-nums}" +
-  ".rwl-dg{display:block;overflow:hidden;height:1.15em;line-height:1.15em}" +
+  ".rwl-dg{display:block;overflow:hidden;height:1.12em;line-height:1.12em}" +
   ".rwl-dg>span{display:block}" +
-  ".rwl-shop{margin-top:12px;display:inline-block;background:none;border:0;padding:0 0 1px;color:var(--color-foreground);cursor:pointer;" +
-  "font-size:8px;font-weight:600;letter-spacing:.06em;border-bottom:1px solid currentColor}" +
+  ".rwl-shop{margin-top:12px;display:inline-block;background:none;border:0;padding:4px 0 2px;color:var(--color-primary);cursor:pointer;" +
+  "font-size:12px;font-weight:600;letter-spacing:.08em;border-bottom:1.5px solid var(--color-accent)}" +
+  ".rwl-shop:hover{color:var(--color-accent)}" +
   ".rwl-shop:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}" +
-  ".rwl-rail{position:relative;flex:none;width:24%;min-width:200px;max-width:340px;overflow:hidden;background:var(--color-background)}" +
+  ".rwl-scroll-hint{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted-foreground)}" +
+  ".rwl-scroll-hint svg{width:13px;height:13px;color:var(--color-primary)}" +
+  ".rwl-rail{position:relative;flex:none;width:24%;min-width:220px;max-width:340px;overflow:hidden;background:var(--color-background);border-left:1px solid var(--color-border)}" +
   ".rwl-card{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;padding:14px 16px 14px;will-change:transform}" +
   ".rwl-card[data-tint]{background:color-mix(in oklab,var(--color-foreground) 4%,var(--color-background))}" +
-  ".rwl-heart-btn{align-self:flex-start;width:28px;height:28px;margin:-4px 0 0 -6px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-foreground);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
-  ".rwl-heart-btn:hover{background:color-mix(in oklab,var(--color-foreground) 8%,transparent);transform:scale(1.08)}" +
-  ".rwl-heart-btn[data-active]{color:#9b1c31}" +
+  ".rwl-heart-btn{align-self:flex-start;width:32px;height:32px;margin:-4px 0 0 -6px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-primary);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
+  ".rwl-heart-btn:hover{background:color-mix(in oklab,var(--color-primary) 10%,transparent);transform:scale(1.08)}" +
+  ".rwl-heart-btn[data-active]{color:var(--color-primary)}" +
   ".rwl-heart-btn:focus-visible,.rwl-plus-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}" +
-  ".rwl-heart{width:14px;height:14px;flex:none}" +
-  ".rwl-pic{position:relative;flex:1;min-height:0;overflow:hidden;margin:6px 16% 14px}" +
+  ".rwl-heart{width:16px;height:16px;flex:none}" +
+  ".rwl-pic{position:relative;flex:1;min-height:0;overflow:hidden;margin:4px 14% 10px}" +
   ".rwl-pic>img{position:absolute;left:50%;max-width:none;width:auto;pointer-events:none;user-select:none}" +
-  ".rwl-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px}" +
-  ".rwl-pname{font-size:8px;font-weight:600;letter-spacing:.05em;line-height:1.5}" +
-  ".rwl-price{grid-column:1;font-size:9px;letter-spacing:.06em;color:var(--color-muted-foreground)}" +
-  ".rwl-plus-btn{grid-row:1/3;grid-column:2;width:28px;height:28px;margin:0 -6px -4px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-foreground);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
-  ".rwl-plus-btn:hover{background:color-mix(in oklab,var(--color-foreground) 10%,transparent);transform:scale(1.08)}" +
-  ".rwl-plus-btn[data-added]{color:#0f3a3d}" +
-  ".rwl-plus{width:13px;height:13px;display:block}" +
+  ".rwl-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px}" +
+  ".rwl-pname{font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1.35;color:var(--color-foreground)}" +
+  ".rwl-price{grid-column:1;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--color-muted-foreground);font-variant-numeric:tabular-nums}" +
+  ".rwl-plus-btn{grid-row:1/3;grid-column:2;width:32px;height:32px;margin:0 -6px -4px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-primary);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
+  ".rwl-plus-btn:hover{background:color-mix(in oklab,var(--color-primary) 12%,transparent);transform:scale(1.08)}" +
+  ".rwl-plus-btn[data-added]{color:var(--color-primary)}" +
+  ".rwl-plus{width:15px;height:15px;display:block}" +
   ".rwl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
   ".rwl-track[data-narrow] .rwl-tabs,.rwl-track[data-narrow] .rwl-rail,.rwl-track[data-narrow] .rwl-login,.rwl-track[data-narrow] .rwl-wish{display:none}" +
   ".rwl-track[data-narrow] .rwl-nav{justify-content:flex-start;gap:26px;padding:2px 20px 0;" +
@@ -591,7 +595,7 @@ export function RunwayLookbook({
             ))}
             <div className="rwl-foot">
               <div className="flex items-center gap-3">
-                <p className="rwl-look rwl-cap" aria-hidden="true">
+                <p className="rwl-look rwl-serif-cap" aria-hidden="true">
                   <span>Look</span>
                   <span className="rwl-num">
                     {number.split("").map((ch, i) => (
@@ -599,19 +603,27 @@ export function RunwayLookbook({
                     ))}
                   </span>
                 </p>
-                <div className="flex items-center gap-1.5 ml-2">
+                <div className="flex items-center gap-2 ml-2">
                   {looks.map((_, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => bringForward(i)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        i === index ? "bg-[#0f3a3d] w-6" : "bg-[#1c1917]/25 hover:bg-[#1c1917]/55 w-2"
+                      className={`rwl-dot h-2 rounded-full transition-all cursor-pointer ${
+                        i === index
+                          ? "bg-[#2c1c12] w-8 ring-2 ring-[#825f1d]/40"
+                          : "bg-[#1c1917]/40 hover:bg-[#2c1c12]/75 w-2.5"
                       }`}
                       aria-label={`Jump to look ${i + 1}`}
                     />
                   ))}
                 </div>
+                <span className="rwl-scroll-hint" aria-hidden="true">
+                  <span>Scroll</span>
+                  <svg viewBox="0 0 16 16" {...icon} strokeWidth={1.6}>
+                    <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" />
+                  </svg>
+                </span>
               </div>
               <button type="button" className="rwl-shop rwl-cap" onClick={() => onShopLook?.(index)}>
                 {ctaLabel}

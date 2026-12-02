@@ -1,7 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Eye, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Eye, ChevronLeft, ChevronRight, MousePointerClick } from 'lucide-react';
 import { RACK_PRODUCTS } from '../data/sareeData';
-import { formatINR, RackItem } from '../utils/sareeUtils';
+import { formatPrice, RackItem } from '../utils/sareeUtils';
+
+const formatRackCategoryLabel = (category: string): string => {
+  switch (category) {
+    case 'Half Sarees':
+      return 'Half Saree';
+    case 'Silk Sarees':
+      return 'Silk Saree';
+    case 'Couture Corsets':
+      return 'Couture Corset';
+    case 'Indo-Western Corsets':
+      return 'Indo-Western Corset';
+    default:
+      return category;
+  }
+};
 
 interface TheRackProps {
   onOpenDetail: (product: RackItem) => void;
@@ -14,6 +29,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
   const [hoveredProduct, setHoveredProduct] = useState<RackItem | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const railScrollRef = useRef<HTMLDivElement>(null);
+  const hangerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dragStateRef = useRef({
     isDown: false,
     startX: 0,
@@ -115,24 +131,24 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
   return (
     <section
       id="the-rack"
-      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-14 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-x-clip border-t border-[#dfd6c7]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header & Captions */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#dce6e4] mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#dfd6c7] mb-12">
           <div>
-            <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block mb-3">
+            <span className="font-sans text-xs uppercase tracking-[0.08em] font-semibold text-[#825f1d] block mb-3">
               Couture Rail
             </span>
-            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
               Every silk, on the rail.
             </h2>
           </div>
 
-          {/* Small Captions requested in prompt */}
-          <div className="num flex items-center gap-3 font-sans text-[13px] text-[#546d6f]">
+          {/* Small Captions */}
+          <div className="num flex items-center gap-3 font-sans text-sm text-[#575049]">
             <span>Explore the collection · {products.length} pieces</span>
-            <span aria-hidden="true" className="text-[#aec2c0]">·</span>
+            <span aria-hidden="true" className="text-[#825f1d]">·</span>
             <span>Online Atelier Rail</span>
           </div>
         </div>
@@ -147,8 +163,8 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                 onClick={() => setActiveFilter(opt.id)}
                 className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-full text-[13px] font-semibold tracking-[0.08em] uppercase transition-all whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0f3a3d] text-white shadow-md'
-                    : 'bg-[#f4f7f7] text-[#354c4e] border border-[#d6e2e0] hover:border-[#0f3a3d] hover:bg-[#ebf2f1]'
+                    ? 'bg-[#2c1c12] text-white shadow-md'
+                    : 'bg-[#faf8f5] text-[#4a433b] border border-[#dfd6c7] hover:border-[#2c1c12] hover:bg-[#f5efe6]'
                 }`}
               >
                 <span>{opt.label}</span>
@@ -156,7 +172,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                   className={`num text-xs px-2 py-1 rounded-full font-medium ${
                     isSelected
                       ? 'bg-white/20 text-white'
-                      : 'bg-[#e1ecea] text-[#456062]'
+                      : 'bg-[#e7dccb] text-[#4a433b]'
                   }`}
                 >
                   {opt.count}
@@ -167,28 +183,33 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
         </div>
 
         {/* Couture Clothes Rail Animated UI across ALL device views (Mobile, Tablet & Desktop) */}
-        <div className="mt-8 md:mt-12 relative bg-[#ebf2f1] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-[#d2e0de] shadow-[0_12px_36px_rgba(15,32,34,0.04)] w-full max-w-full overflow-hidden">
-          {/* Rail Header with Title and Scroll Arrows */}
-          <div className="flex items-center justify-between pb-3 px-1 text-xs text-[#546d6f] font-sans border-b border-[#d2e0de] mb-3">
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-[#0f3a3d] tracking-[0.08em] uppercase text-xs">
+        <div className="mt-8 md:mt-12 relative bg-[#f5efe6] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-[#dfd6c7] shadow-[0_12px_36px_rgba(15,32,34,0.04)] w-full max-w-full overflow-hidden">
+          {/* Rail Header with Title, Tap Instruction, and Scroll Arrows */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 px-1 text-sm text-[#575049] font-sans border-b border-[#dfd6c7] mb-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="font-semibold text-[#2c1c12] tracking-[0.06em] uppercase text-xs">
                 Atelier Rail
               </span>
-              <span className="num text-xs text-[#6c8284]">
+              <span className="num text-xs text-[#575049]">
                 ({filteredItems.length} pieces on rail)
               </span>
+              <span className="hidden sm:inline text-[#825f1d]" aria-hidden="true">·</span>
+              <p className="inline-flex items-center gap-1.5 text-sm font-medium text-[#575049]">
+                <MousePointerClick className="w-4 h-4 text-[#2c1c12] shrink-0" aria-hidden="true" />
+                <span>Click or tap hanger to inspect drape</span>
+              </p>
             </div>
 
             {/* Left/Right Scroll Arrow Controls */}
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline text-xs text-[#6c8284] mr-1">
-                Drag or slide rail
+              <span className="hidden md:inline text-xs text-[#575049] mr-1">
+                Arrow keys or slide
               </span>
               <button
                 type="button"
                 onClick={() => scrollRail('left')}
                 aria-label="Slide rail left"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#dce8e6] text-[#0f3a3d] border border-[#c7d8d6] shadow-2xs transition-all cursor-pointer active:scale-95"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#efe6d6] text-[#2c1c12] border border-[#d6cbb8] shadow-2xs transition-all cursor-pointer active:scale-95"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -196,7 +217,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                 type="button"
                 onClick={() => scrollRail('right')}
                 aria-label="Slide rail right"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#dce8e6] text-[#0f3a3d] border border-[#c7d8d6] shadow-2xs transition-all cursor-pointer active:scale-95"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#efe6d6] text-[#2c1c12] border border-[#d6cbb8] shadow-2xs transition-all cursor-pointer active:scale-95"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -235,7 +256,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
             <div
               ref={railScrollRef}
               onPointerDown={handleRailPointerDown}
-              className={`relative z-20 mx-4 sm:mx-6 overflow-x-auto overflow-y-hidden overscroll-x-contain py-2 px-2 select-none scrollbar-thin scrollbar-thumb-[#b4c8c6] scrollbar-track-transparent ${
+              className={`relative z-20 mx-4 sm:mx-6 overflow-x-auto overflow-y-hidden overscroll-x-contain py-2 px-2 select-none scrollbar-thin scrollbar-thumb-[#c9bca8] scrollbar-track-transparent ${
                 isDragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
               style={{
@@ -250,21 +271,47 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
 
                 {/* Wooden Hangers Slid Across The Rod */}
                 <div className="relative min-w-full w-max flex items-start justify-around gap-4 sm:gap-6 pt-0">
-                  {filteredItems.map((item) => {
+                  {filteredItems.map((item, idx) => {
                     const isHovered = hoveredProduct?.id === item.id;
+                    const friendlyCategory = formatRackCategoryLabel(item.category);
 
                     return (
-                      <div
+                      <button
                         key={item.id}
+                        type="button"
+                        ref={(el) => {
+                          hangerRefs.current[idx] = el;
+                        }}
                         onMouseEnter={() => setHoveredProduct(item)}
                         onMouseLeave={() => setHoveredProduct(null)}
+                        onFocus={() => setHoveredProduct(item)}
+                        onBlur={() => setHoveredProduct(null)}
                         onTouchStart={() => setHoveredProduct(item)}
                         onClick={() => {
                           if (suppressClickRef.current) return;
                           onOpenDetail(item);
                         }}
-                        className={`group shrink-0 flex flex-col items-center transition-all duration-300 ease-out select-none ${
-                          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                        onKeyDown={(e) => {
+                          if (e.key === 'ArrowRight') {
+                            e.preventDefault();
+                            const nextIdx = (idx + 1) % filteredItems.length;
+                            const nextBtn = hangerRefs.current[nextIdx];
+                            nextBtn?.focus();
+                            nextBtn?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                          } else if (e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            const prevIdx = (idx - 1 + filteredItems.length) % filteredItems.length;
+                            const prevBtn = hangerRefs.current[prevIdx];
+                            prevBtn?.focus();
+                            prevBtn?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                          } else if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onOpenDetail(item);
+                          }
+                        }}
+                        aria-label={`${item.name}, ${friendlyCategory}, ${formatPrice(item.price)}. Inspect drape`}
+                        className={`group shrink-0 flex flex-col items-center transition-all duration-300 ease-out select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c1c12] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f5efe6] ${
+                          isDragging ? 'cursor-grabbing' : 'cursor-pointer'
                         } ${
                           isHovered && !isDragging
                             ? 'transform -translate-y-3 scale-105 sm:scale-108 z-30'
@@ -275,57 +322,50 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                         <div className="flex flex-col items-center -mt-6">
                           {/* Metal Hook Loop */}
                           <div
-                            className={`w-6 h-8 border-[3px] border-[#999999] group-hover:border-[#d4af37] rounded-t-full border-b-0 transition-colors shadow-xs ${
-                              isHovered ? 'border-[#d4af37]' : ''
+                            className={`w-6 h-8 border-[3px] border-[#999999] group-hover:border-[#c59747] rounded-t-full border-b-0 transition-colors shadow-xs ${
+                              isHovered ? 'border-[#c59747]' : ''
                             }`}
                           />
                           {/* Wooden Hanger Shoulder */}
                           <div className="w-28 sm:w-32 md:w-36 h-4 bg-gradient-to-r from-[#593721] via-[#825435] to-[#593721] rounded-t-md shadow-md flex items-center justify-center">
                             <span className="text-xs tracking-normal text-[#f5ebd8] uppercase font-semibold truncate px-2 leading-none">
-                              DHIVESHA SEELAI
+                              DIVESHA SEELAI
                             </span>
                           </div>
                         </div>
 
                         {/* Saree Fabric Drape on Hanger */}
                         <div
-                          className={`mt-1 w-24 sm:w-28 md:w-32 h-48 sm:h-56 md:h-64 rounded-b-xl overflow-hidden bg-[#0b1f21] shadow-lg border border-[#c7d8d6] relative transition-all duration-300 ${
+                          className={`mt-1 w-24 sm:w-28 md:w-32 h-48 sm:h-56 md:h-64 rounded-b-xl overflow-hidden bg-[#1c140e] shadow-lg border border-[#d6cbb8] relative transition-all duration-300 ${
                             isHovered
-                              ? 'shadow-[0_20px_40px_rgba(15,58,61,0.28)] ring-2 ring-[#0f3a3d]'
+                              ? 'shadow-[0_20px_40px_rgba(15,58,61,0.28)] ring-2 ring-[#2c1c12]'
                               : ''
                           }`}
                         >
                           <img
                             src={item.imageFront}
-                            alt={item.name}
+                            alt={`${item.name} — ${friendlyCategory}`}
                             draggable={false}
                             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-108 pointer-events-none"
                             referrerPolicy="no-referrer"
                           />
 
-                          {/* Product Code Badge */}
-                          {item.code && (
-                            <span className="num absolute top-2 left-2 z-10 text-xs font-mono font-medium tracking-[0.02em] text-[#f5e5b8] bg-black/80 px-2 py-1 rounded border border-[#d4af37]/40 shadow-sm pointer-events-none whitespace-nowrap">
-                              {item.code}
-                            </span>
-                          )}
-
                           {/* Gradient scrim & quick view badge */}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span className="p-2 rounded-full bg-white/90 text-[#0f3a3d] shadow-md transform scale-90 group-hover:scale-100 transition-transform">
-                              <Eye className="w-4 h-4" />
+                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                            <span className="p-2 rounded-full bg-white/90 text-[#2c1c12] shadow-md transform scale-90 group-hover:scale-100 transition-transform">
+                              <Eye className="w-4 h-4" aria-hidden="true" />
                             </span>
                           </div>
 
                           <div className="absolute bottom-2 inset-x-1 text-center">
-                            <span className="text-xs font-semibold tracking-wide text-white bg-black/65 px-2 py-1 rounded-full backdrop-blur-xs inline-block truncate max-w-full">
-                              {item.category.replace(' Sarees', '')}
+                            <span className="text-xs font-semibold tracking-[0.02em] text-white bg-[#1c1917]/80 px-2.5 py-1 rounded-full backdrop-blur-xs inline-block truncate max-w-full">
+                              {friendlyCategory}
                             </span>
                           </div>
                         </div>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -333,24 +373,24 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
             </div>
           </div>
 
-          {/* Hovering/touching a hanger brings it forward and shows its name and price below the rail - Outside the scroll viewport, fixed at bottom */}
-          <div className="min-h-[52px] flex items-center justify-center border-t border-[#cddcd9] pt-4 text-center mt-2 w-full">
+          {/* Hovering/focusing a hanger brings it forward and shows its name and price below the rail */}
+          <div className="min-h-[52px] flex items-center justify-center border-t border-[#dfd6c7] pt-4 text-center mt-2 w-full">
             {hoveredProduct ? (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-                <span className="text-sm sm:text-base font-semibold tracking-[0.06em] text-[#0f2022] uppercase">
+                <span className="text-sm sm:text-base font-semibold tracking-[0.04em] text-[#1c1917] uppercase">
                   {hoveredProduct.name}
                 </span>
-                <span className="hidden sm:inline text-[#aec2c0]">·</span>
-                <span className="num text-base font-bold text-[#0f3a3d]">
-                  {formatINR(hoveredProduct.price)}
+                <span className="hidden sm:inline text-[#825f1d]">·</span>
+                <span className="num text-base font-bold text-[#2c1c12]">
+                  {formatPrice(hoveredProduct.price)}
                 </span>
-                <span className="text-xs sm:text-[13px] text-[#546d6f]">
-                  (Click or tap hanger to inspect drape & select size)
+                <span className="text-sm text-[#575049]">
+                  {formatRackCategoryLabel(hoveredProduct.category)}
                 </span>
               </div>
             ) : (
-              <p className="text-xs sm:text-[13px] text-[#6c8284] font-normal tracking-normal max-w-none">
-                Hover or tap any wooden hanger to reveal details · Slide or use arrows to explore rail
+              <p className="text-sm text-[#575049] font-normal tracking-normal max-w-none">
+                Hover, focus, or tap any wooden hanger to reveal details · Slide or use Left/Right arrows to explore rail
               </p>
             )}
           </div>

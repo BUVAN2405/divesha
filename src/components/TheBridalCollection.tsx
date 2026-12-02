@@ -85,7 +85,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
   return (
     <section
       id="bridal"
-      className="scroll-mt-24 w-full bg-[#f4f7f7] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dfd6c7]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header Block with Line */}
@@ -94,12 +94,12 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             Heirloom Muhurtham Drapes
           </span>
 
-          <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+          <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
             The Bridal Collection
           </h2>
 
           {/* Small line requested in prompt */}
-          <p className="mt-4 font-quote text-base sm:text-lg text-[#3c5254] font-normal tracking-normal max-w-[60ch] mx-auto">
+          <p className="mt-4 font-quote text-base sm:text-lg text-[#575049] font-normal tracking-normal max-w-[60ch] mx-auto">
             "For the muhurtham and every vow after"
           </p>
         </div>
@@ -179,7 +179,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
                     opacity,
                     zIndex,
                   }}
-                  className={`absolute w-[220px] sm:w-[300px] h-[370px] sm:h-[480px] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl cursor-pointer transition-all duration-500 ease-out bg-[#091f21] ${
+                  className={`absolute w-[220px] sm:w-[300px] h-[370px] sm:h-[480px] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl cursor-pointer transition-all duration-500 ease-out bg-[#1c140e] ${
                     isCenter
                       ? 'ring-4 ring-[#c59e4d] border-2 border-[#f7e6a8] shadow-[0_25px_60px_rgba(15,58,61,0.35)]'
                       : 'hover:opacity-75'
@@ -206,17 +206,17 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
           {/* Saree Name */}
           <h3
             onClick={() => onSelectProduct?.(BRIDAL_CODE_MAP[activeSaree.id] || 'NL-014')}
-            className="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-semibold tracking-[-0.01em] text-[#0f2022] cursor-pointer hover:text-[#0f3a3d] transition-colors"
+            className="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-semibold tracking-[-0.01em] text-[#1c1917] cursor-pointer hover:text-[#2c1c12] transition-colors"
           >
             {activeSaree.name}
           </h3>
 
           {/* Fabric & Pallu Note (Prompt specified) */}
-          <p className="mt-3 font-quote text-base sm:text-lg text-[#3c5254] font-normal leading-[1.65] max-w-[60ch] mx-auto">
+          <p className="mt-3 font-quote text-base sm:text-lg text-[#575049] font-normal leading-[1.65] max-w-[60ch] mx-auto">
             {activeSaree.palluNote}
           </p>
 
-          <span className="num mt-2 font-sans text-[13px] text-[#6c8284] font-medium">
+          <span className="num mt-2 font-sans text-[13px] text-[#575049] font-medium">
             Composition: {activeSaree.fabric} · {activeSaree.weaveHours} hours of pit loom artistry
           </span>
 
@@ -229,7 +229,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             )}
             <HeroPrice
               amount={activeSaree.price}
-              className="text-3xl sm:text-4xl font-bold text-[#0f3a3d] drop-shadow-xs"
+              className="text-3xl sm:text-4xl font-bold text-[#2c1c12] drop-shadow-xs"
             />
           </div>
 
@@ -239,7 +239,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             <button
               onClick={handlePrev}
               aria-label="Previous bridal saree"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-full bg-white hover:bg-[#ebf2f1] text-[#0f3a3d] border border-[#c7d8d6] shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-full bg-white hover:bg-[#f5efe6] text-[#2c1c12] border border-[#d6cbb8] shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -247,7 +247,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             {/* View Details Button to /product/[code] */}
             <button
               onClick={() => onSelectProduct?.(BRIDAL_CODE_MAP[activeSaree.id] || 'NL-014')}
-              className="min-h-[44px] py-3 px-6 rounded-full border border-[#0f3a3d] text-[#0f3a3d] hover:bg-[#0f3a3d] hover:text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase transition-all shadow-xs cursor-pointer"
+              className="min-h-[44px] py-3 px-6 rounded-full border border-[#2c1c12] text-[#2c1c12] hover:bg-[#2c1c12] hover:text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase transition-all shadow-xs cursor-pointer"
             >
               Inspect Drape
             </button>
@@ -255,7 +255,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             {/* Add to Cart Button */}
             <button
               onClick={handleAddCart}
-              className="min-h-[44px] flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase shadow-xl shadow-[#0f3a3d]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              className="min-h-[44px] flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-[#2c1c12] hover:bg-[#165156] text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase shadow-xl shadow-[#2c1c12]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               {isAdded ? (
                 <>
@@ -283,8 +283,8 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
               aria-label={`Save ${activeSaree.name} to wishlist`}
               className={`min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-full border shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer ${
                 wishlisted
-                  ? 'bg-[#0f3a3d] border-[#0f3a3d] text-white'
-                  : 'bg-white border-[#c7d8d6] text-[#354c4e] hover:text-[#0f3a3d]'
+                  ? 'bg-[#2c1c12] border-[#2c1c12] text-white'
+                  : 'bg-white border-[#d6cbb8] text-[#4a433b] hover:text-[#2c1c12]'
               }`}
             >
               <Heart className={`w-5 h-5 ${wishlisted ? 'fill-current' : ''}`} />
@@ -294,7 +294,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
             <button
               onClick={handleNext}
               aria-label="Next bridal saree"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-full bg-white hover:bg-[#ebf2f1] text-[#0f3a3d] border border-[#c7d8d6] shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-full bg-white hover:bg-[#f5efe6] text-[#2c1c12] border border-[#d6cbb8] shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

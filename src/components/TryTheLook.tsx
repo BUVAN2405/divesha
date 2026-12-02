@@ -105,16 +105,16 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
   return (
     <section
       id="try-the-look"
-      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-14 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-x-clip border-t border-[#dfd6c7]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header & Counter */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#d6e2e0] mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#dfd6c7] mb-12">
           <div>
-            <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block mb-3">
+            <span className="font-sans text-xs uppercase tracking-[0.08em] font-semibold text-[#825f1d] block mb-3">
               Curated Ensembles
             </span>
-            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
               Try the Look.
             </h2>
           </div>
@@ -143,13 +143,13 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
               setIsHovered(false);
               onTouchEnd();
             }}
-            className="w-full max-w-5xl select-none cursor-grab active:cursor-grabbing relative flex flex-col items-center justify-center min-h-[460px] sm:min-h-[620px] bg-white rounded-3xl p-4 sm:p-8 border border-[#dce6e4] shadow-[0_16px_40px_rgba(15,32,34,0.05)] overflow-hidden touch-pan-y"
+            className="w-full max-w-5xl select-none cursor-grab active:cursor-grabbing relative flex flex-col items-center justify-center min-h-[480px] sm:min-h-[640px] bg-white rounded-3xl px-4 py-6 sm:p-8 border border-[#dfd6c7] shadow-[0_16px_40px_rgba(15,32,34,0.05)] overflow-x-clip touch-pan-y"
           >
             {/* Auto-Slide Hairline Progress Bar Indicator */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-[#e5eceb] overflow-hidden rounded-t-3xl z-30 pointer-events-none">
+            <div className="absolute top-0 inset-x-0 h-1 bg-[#f1ece2] overflow-hidden rounded-t-3xl z-30 pointer-events-none">
               <div
                 key={`${currentIndex}-${isAutoPlaying}-${isHovered}`}
-                className="h-full bg-gradient-to-r from-[#b8903e] via-[#196469] to-[#0f3a3d]"
+                className="h-full bg-gradient-to-r from-[#b8903e] via-[#5c3e21] to-[#2c1c12]"
                 style={{
                   animation: isAutoPlaying && !isHovered ? 'autoSlideProgress 3.5s linear' : 'none',
                   width: !isAutoPlaying || isHovered ? '100%' : undefined,
@@ -158,11 +158,11 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
               />
             </div>
             {/* Ambient Stage Lighting & Pedestal Shadow */}
-            <div className="absolute inset-0 bg-radial from-teal-50/40 via-white to-[#f6f9f9] pointer-events-none" />
+            <div className="absolute inset-0 bg-radial from-[#f5efe6]/60 via-white to-[#f6f9f9] pointer-events-none" />
             <div className="absolute bottom-6 w-3/4 h-8 bg-black/10 blur-xl rounded-full pointer-events-none" />
 
             {/* Stage Viewport */}
-            <div className="relative w-full h-[420px] sm:h-[560px] flex items-center justify-center">
+            <div className="relative w-full h-[430px] sm:h-[580px] flex items-center justify-center py-2">
               {LOOKS_DATA.map((look, idx) => {
                 const diff = (idx - currentIndex + LOOKS_DATA.length) % LOOKS_DATA.length;
                 let offset = diff;
@@ -239,9 +239,9 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                       {/* Model Vignette */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
 
-                      {/* Active Tag - positioned at bottom so model face and temple jewelry are never obscured */}
+                      {/* Active Tag - positioned cleanly inside bottom arch frame with readable high-contrast pill */}
                       {isCenter && (
-                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#d4af37]/60 text-[#f5e5b8] text-xs font-medium tracking-[0.1em] uppercase pointer-events-none whitespace-nowrap shadow-md z-20">
+                        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#1c1917]/90 backdrop-blur-md border border-[#c59747]/70 text-[#f5efe6] text-xs font-medium tracking-[0.06em] uppercase pointer-events-none whitespace-nowrap shadow-md z-20">
                           {look.colorName}
                         </div>
                       )}
@@ -263,8 +263,8 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                   <span
                     className={`h-2 rounded-full transition-all block ${
                       currentIndex === i
-                        ? 'w-7 bg-[#0f3a3d]'
-                        : 'w-2 bg-[#c2d4d2] hover:bg-[#7fa19e]'
+                        ? 'w-7 bg-[#2c1c12]'
+                        : 'w-2 bg-[#cfc2ae] hover:bg-[#756859]'
                     }`}
                   />
                 </button>

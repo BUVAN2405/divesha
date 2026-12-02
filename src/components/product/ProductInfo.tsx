@@ -1,7 +1,7 @@
 import React from 'react';
 import { Star, Heart, ShoppingBag, MessageCircle, ShieldCheck, RotateCcw, Truck, Sparkles, Check } from 'lucide-react';
 import { Product } from '../../types/supabase';
-import { formatINR } from '../../utils/sareeUtils';
+import { formatPrice } from '../../utils/sareeUtils';
 import { QuantityStepper } from './QuantityStepper';
 import { ProductTheme, DEFAULT_PRODUCT_THEME } from '../../types/theme';
 import { HeroPrice } from '../PriceDisplay';
@@ -18,6 +18,7 @@ interface ProductInfoProps {
   onWhatsAppOrder: () => void;
   isAdded: boolean;
   sizePickerNode?: React.ReactNode;
+  colourSwatchesNode?: React.ReactNode;
   theme?: ProductTheme;
 }
 
@@ -33,6 +34,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
   onWhatsAppOrder,
   isAdded,
   sizePickerNode,
+  colourSwatchesNode,
   theme = DEFAULT_PRODUCT_THEME,
 }) => {
   // Compute simulated original price for discount tag if not already set
@@ -40,19 +42,15 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
   const discountPercent = 15;
 
   return (
-    <div className="w-full space-y-6 lg:sticky lg:top-6">
+    <div className="w-full space-y-6 lg:sticky lg:top-24">
       {/* Code, Rating & Tagline */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
           <span
-            style={{
-              backgroundColor: theme.badgeBg,
-              color: theme.badgeText,
-              borderColor: theme.badgeBorder,
-            }}
-            className="font-mono text-xs font-bold px-3 py-1 rounded-md border tracking-[0.02em] whitespace-nowrap"
+            style={{ color: theme.textMuted }}
+            className="text-xs font-medium tracking-[0.04em] whitespace-nowrap"
           >
-            {product.code}
+            SKU: {product.code}
           </span>
 
           {/* Star Rating */}
@@ -115,13 +113,13 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             style={{ color: theme.textMuted }}
             className="num text-sm line-through whitespace-nowrap"
           >
-            {formatINR(originalPrice)}
+            {formatPrice(originalPrice)}
           </span>
           <span
             className={`num text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap ${
               theme.isDark
-                ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-700/50'
-                : 'text-emerald-800 bg-emerald-100'
+                ? 'text-[#f0d48a] bg-[#2c2520] border border-[#c59747]/40'
+                : 'text-[#5c3e21] bg-[#efe6d6]'
             }`}
           >
             {discountPercent}% OFF
@@ -130,6 +128,12 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
         <span style={{ color: theme.textMuted }} className="text-xs block leading-[1.5]">
           Inclusive of 5% Handloom GST & tamper-proof insured express dispatch
         </span>
+
+        {colourSwatchesNode && (
+          <div style={{ borderColor: theme.cardBorder }} className="pt-3 mt-2 border-t">
+            {colourSwatchesNode}
+          </div>
+        )}
       </div>
 
       {/* Plain Text Selection Confirmation Box */}
@@ -170,15 +174,15 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
 
       {/* Stock Note */}
       <div
-        style={{ color: theme.accentGold }}
-        className="num flex items-center gap-2 text-xs font-semibold"
+        style={{ color: theme.isDark ? theme.accentGold : '#825f1d' }}
+        className="num flex items-center gap-2 text-sm font-semibold"
       >
-        <Sparkles className="w-3.5 h-3.5 fill-current shrink-0" />
+        <Sparkles className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
         <span>Only 3 pieces left in {selectedColourName} on the current loom cycle</span>
       </div>
 
       {/* Quantity Stepper & Actions */}
-      <div className="space-y-3 pt-1">
+      <div className="space-y-4 pt-1">
         <div className="flex items-center gap-3">
           <QuantityStepper quantity={quantity} onChange={onQuantityChange} theme={theme} />
 
@@ -187,10 +191,10 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             type="button"
             onClick={onAddToCart}
             style={{
-              backgroundColor: isAdded ? '#047857' : theme.primaryBtnBg,
+              backgroundColor: isAdded ? '#5c3e21' : theme.primaryBtnBg,
               color: isAdded ? '#ffffff' : theme.primaryBtnText,
             }}
-            className="flex-1 min-h-[48px] px-6 py-3 rounded-2xl text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98"
+            className="flex-1 min-h-[48px] px-6 py-3 rounded-2xl text-sm font-semibold tracking-[0.06em] uppercase shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98"
           >
             {isAdded ? (
               <>
@@ -221,44 +225,48 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
           </button>
         </div>
 
-        {/* Buy on WhatsApp Secondary Button */}
+        {/* 3 Trust Points directly under Add to Cart */}
+        <div
+          style={{
+            backgroundColor: theme.cardInnerBg,
+            borderColor: theme.cardBorder,
+            color: theme.textSecondary,
+          }}
+          className="p-4 rounded-2xl border text-sm space-y-2.5 leading-[1.5]"
+        >
+          <div className="flex items-start gap-3">
+            <Truck style={{ color: theme.primaryBtnBg }} className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+            <span>
+              <strong style={{ color: theme.textPrimary }}>Insured White-Glove Dispatch:</strong> Delivered in bespoke protective gift packaging within 3–5 business days across India.
+            </span>
+          </div>
+          <div className="flex items-start gap-3">
+            <RotateCcw style={{ color: theme.primaryBtnBg }} className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+            <span>
+              <strong style={{ color: theme.textPrimary }}>7-Day Heirloom Exchange:</strong> Complimentary door pickup if unstitched blouse piece is intact.
+            </span>
+          </div>
+          <div className="flex items-start gap-3">
+            <ShieldCheck style={{ color: theme.isDark ? '#f0d48a' : '#5c3e21' }} className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+            <span>
+              <strong style={{ color: theme.textPrimary }}>Authenticity Guarantee:</strong> Official Silk Mark India certified with testing seal.
+            </span>
+          </div>
+        </div>
+
+        {/* Secondary Outline WhatsApp Button (visually smaller & compact) */}
         <button
           type="button"
           onClick={onWhatsAppOrder}
-          className="w-full min-h-[48px] py-3 px-6 rounded-2xl bg-[#128c7e] hover:bg-[#075e54] text-white font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-md shadow-[#128c7e]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className={`w-full min-h-[40px] py-2 px-4 rounded-xl border-2 font-semibold text-xs tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+            theme.isDark
+              ? 'border-[#c59747] text-[#f0d48a] hover:bg-[#5c3e21] hover:text-white hover:border-[#5c3e21]'
+              : 'border-[var(--whatsapp)] text-[var(--whatsapp)] hover:bg-[var(--whatsapp)] hover:text-white'
+          }`}
         >
-          <MessageCircle className="w-5 h-5 fill-current" />
-          <span>Buy on WhatsApp (with Photo Preview)</span>
+          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          <span>Order on WhatsApp</span>
         </button>
-      </div>
-
-      {/* Delivery and Returns Note */}
-      <div
-        style={{
-          backgroundColor: theme.cardInnerBg,
-          borderColor: theme.cardBorder,
-          color: theme.textSecondary,
-        }}
-        className="p-4 rounded-2xl border text-[13px] space-y-2 leading-[1.5]"
-      >
-        <div className="flex items-start gap-3">
-          <Truck style={{ color: theme.primaryBtnBg }} className="w-4 h-4 shrink-0 mt-1" />
-          <span>
-            <strong style={{ color: theme.textPrimary }}>Insured White-Glove Dispatch:</strong> Delivered in bespoke protective gift packaging within 3–5 business days across India.
-          </span>
-        </div>
-        <div className="flex items-start gap-3">
-          <RotateCcw style={{ color: theme.primaryBtnBg }} className="w-4 h-4 shrink-0 mt-1" />
-          <span>
-            <strong style={{ color: theme.textPrimary }}>7-Day Heirloom Exchange:</strong> Complimentary door pickup if unstitched blouse piece is intact.
-          </span>
-        </div>
-        <div className="flex items-start gap-3">
-          <ShieldCheck className={`w-4 h-4 shrink-0 mt-1 ${theme.isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
-          <span>
-            <strong style={{ color: theme.textPrimary }}>Authenticity Guarantee:</strong> Official Silk Mark India certified with testing seal.
-          </span>
-        </div>
       </div>
     </div>
   );

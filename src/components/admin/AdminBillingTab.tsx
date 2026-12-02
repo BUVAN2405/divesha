@@ -160,9 +160,9 @@ Please share payment QR and dispatch timeline.`;
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dce6e4] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dfd6c7] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold tracking-[-0.01em] text-[#0f2022]">
+          <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold tracking-[-0.01em] text-[#1c1917]">
             WhatsApp Billing & Fast Invoicing
           </h3>
           <span className="text-xs text-[#4f6769] mt-1 block">
@@ -173,7 +173,7 @@ Please share payment QR and dispatch timeline.`;
         <button
           type="button"
           onClick={handleLoadSample}
-          className="min-h-[44px] text-xs font-semibold text-[#0f3a3d] bg-[#ebf1f0] hover:bg-[#dbe6e4] px-4 py-2 rounded-full border border-[#c7d8d6] flex items-center gap-2 transition-colors cursor-pointer shrink-0 w-full sm:w-auto justify-center"
+          className="min-h-[44px] text-xs font-semibold text-[#2c1c12] bg-[#ebf1f0] hover:bg-[#dbe6e4] px-4 py-2 rounded-full border border-[#d6cbb8] flex items-center gap-2 transition-colors cursor-pointer shrink-0 w-full sm:w-auto justify-center"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#b8903e]" />
           <span>Load Sample WhatsApp Text</span>
@@ -183,10 +183,10 @@ Please share payment QR and dispatch timeline.`;
       {saveSuccessId && (
         <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 animate-in fade-in">
           <div className="flex items-center gap-2">
-            <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+            <Check className="w-5 h-5 text-[#825f1d] shrink-0" />
             <div>
               <h4 className="num text-xs sm:text-sm font-bold">Order #{saveSuccessId} Saved Successfully!</h4>
-              <span className="text-xs text-emerald-700 block">
+              <span className="text-xs text-[#5c3e21] block">
                 Logged to orders and order_items tables. Viewable in Sales ledger.
               </span>
             </div>
@@ -203,10 +203,10 @@ Please share payment QR and dispatch timeline.`;
       {/* 2-Column Responsive Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Left: WhatsApp Paste Box (5 cols) */}
-        <div className="lg:col-span-5 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dce6e4] shadow-xs space-y-3">
+        <div className="lg:col-span-5 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dfd6c7] shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold uppercase tracking-[0.08em] text-[#1e3538] flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#0f3a3d]" />
+              <FileText className="w-4 h-4 text-[#2c1c12]" />
               <span>Paste WhatsApp Message</span>
             </label>
             {rawText && (
@@ -216,7 +216,7 @@ Please share payment QR and dispatch timeline.`;
                   setRawText('');
                   handleExtract('');
                 }}
-                className="min-h-[32px] text-xs text-[#587274] hover:text-[#0f3a3d] cursor-pointer"
+                className="min-h-[32px] text-xs text-[#587274] hover:text-[#2c1c12] cursor-pointer"
               >
                 Clear
               </button>
@@ -228,7 +228,7 @@ Please share payment QR and dispatch timeline.`;
             placeholder={`Paste the customer's WhatsApp message here...\n\nExample:\n"Hi I want piece NL-014.\nMy name is Priyadarshini\nPhone: 9840012345\nAddress: 42 Poes Garden Chennai"`}
             value={rawText}
             onChange={handlePasteChange}
-            className="w-full p-3 rounded-xl border border-[#c7d8d6] text-xs font-sans text-[#0f2022] focus:outline-none focus:border-[#0f3a3d] bg-[#f4f7f7] leading-relaxed resize-none"
+            className="w-full p-3 rounded-xl border border-[#d6cbb8] text-xs font-sans text-[#1c1917] focus:outline-none focus:border-[#2c1c12] bg-[#faf8f5] leading-relaxed resize-none"
           />
 
           <div className="flex items-center justify-between pt-1 gap-2">
@@ -238,7 +238,7 @@ Please share payment QR and dispatch timeline.`;
             <button
               type="button"
               onClick={() => handleExtract(rawText)}
-              className="min-h-[40px] px-3 py-2 rounded-lg bg-[#0f3a3d] text-white text-xs font-semibold hover:bg-[#165156] flex items-center gap-1 cursor-pointer shrink-0"
+              className="min-h-[40px] px-3 py-2 rounded-lg bg-[#2c1c12] text-white text-xs font-semibold hover:bg-[#165156] flex items-center gap-1 cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Extract</span>
@@ -247,9 +247,9 @@ Please share payment QR and dispatch timeline.`;
         </div>
 
         {/* Right: Extracted & Editable Billing Form (7 cols) */}
-        <div className="lg:col-span-7 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dce6e4] shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-[#e5eceb] pb-3">
-            <h4 className="font-display text-lg font-semibold tracking-[-0.01em] text-[#0f2022]">
+        <div className="lg:col-span-7 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dfd6c7] shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#f1ece2] pb-3">
+            <h4 className="font-display text-lg font-semibold tracking-[-0.01em] text-[#1c1917]">
               Order Verification Form
             </h4>
             <span className="text-xs text-[#587274]">
@@ -270,7 +270,7 @@ Please share payment QR and dispatch timeline.`;
                   placeholder="e.g. Priyadarshini Ramaswamy"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d]"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12]"
                 />
               </div>
 
@@ -284,7 +284,7 @@ Please share payment QR and dispatch timeline.`;
                   placeholder="e.g. 9840012345"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="num w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs font-mono font-bold text-[#0f3a3d] tracking-[0.02em] focus:outline-none focus:border-[#0f3a3d]"
+                  className="num w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs font-mono font-bold text-[#2c1c12] tracking-[0.02em] focus:outline-none focus:border-[#2c1c12]"
                 />
               </div>
             </div>
@@ -299,7 +299,7 @@ Please share payment QR and dispatch timeline.`;
                 placeholder="Door/Flat No., Street, City, State, Pincode"
                 value={customerAddress}
                 onChange={(e) => setCustomerAddress(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d] resize-none"
+                className="w-full px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12] resize-none"
               />
             </div>
 
@@ -319,7 +319,7 @@ Please share payment QR and dispatch timeline.`;
                     }
                   }}
                   defaultValue=""
-                  className="num min-h-[40px] text-xs border border-[#c7d8d6] rounded-lg px-2 py-1 bg-[#f4f7f7] text-[#2d484a] w-full sm:w-auto"
+                  className="num min-h-[40px] text-xs border border-[#d6cbb8] rounded-lg px-2 py-1 bg-[#faf8f5] text-[#2d484a] w-full sm:w-auto"
                 >
                   <option value="" disabled>+ Add Piece by Code...</option>
                   {products.map((p) => (
@@ -331,7 +331,7 @@ Please share payment QR and dispatch timeline.`;
               </div>
 
               {orderItems.length === 0 ? (
-                <div className="p-4 sm:p-6 text-center border-2 border-dashed border-[#c7d8d6] rounded-xl text-xs text-[#587274]">
+                <div className="p-4 sm:p-6 text-center border-2 border-dashed border-[#d6cbb8] rounded-xl text-xs text-[#587274]">
                   No products detected yet. Paste WhatsApp text on the left or select an item from the dropdown above.
                 </div>
               ) : (
@@ -339,27 +339,27 @@ Please share payment QR and dispatch timeline.`;
                   {orderItems.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-[#f4f7f7] border border-[#dce6e4] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs"
+                      className="p-3 rounded-xl bg-[#faf8f5] border border-[#dfd6c7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {item.thumbnailUrl && (
                           <img
                             src={item.thumbnailUrl}
                             alt={item.productName}
-                            className="w-9 h-11 sm:w-10 sm:h-12 rounded-lg object-cover object-top border border-[#c7d8d6] shrink-0"
+                            className="w-9 h-11 sm:w-10 sm:h-12 rounded-lg object-cover object-top border border-[#d6cbb8] shrink-0"
                           />
                         )}
                         <div className="min-w-0">
-                          <span className="font-mono text-xs font-bold text-[#0f3a3d] tracking-[0.02em] mr-2 whitespace-nowrap">
+                          <span className="font-mono text-xs font-bold text-[#2c1c12] tracking-[0.02em] mr-2 whitespace-nowrap">
                             {item.productCode}
                           </span>
-                          <span className="font-semibold text-[#0f2022] truncate block text-xs">
+                          <span className="font-semibold text-[#1c1917] truncate block text-xs">
                             {item.productName}
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0 pt-2 sm:pt-0 border-t border-[#e5eceb] sm:border-0">
+                      <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0 pt-2 sm:pt-0 border-t border-[#f1ece2] sm:border-0">
                         <div className="flex items-center gap-1">
                           <span className="text-xs text-[#4f6769]">Qty:</span>
                           <input
@@ -367,7 +367,7 @@ Please share payment QR and dispatch timeline.`;
                             min="1"
                             value={item.quantity}
                             onChange={(e) => handleUpdateItemQty(idx, parseInt(e.target.value) || 1)}
-                            className="num w-12 px-1 py-1 rounded border border-[#c7d8d6] text-center font-bold text-xs"
+                            className="num w-12 px-1 py-1 rounded border border-[#d6cbb8] text-center font-bold text-xs"
                           />
                         </div>
 
@@ -377,7 +377,7 @@ Please share payment QR and dispatch timeline.`;
                             type="number"
                             value={item.price}
                             onChange={(e) => handleUpdateItemPrice(idx, parseInt(e.target.value) || 0)}
-                            className="num w-20 px-2 py-1 rounded border border-[#c7d8d6] text-right font-bold text-xs"
+                            className="num w-20 px-2 py-1 rounded border border-[#d6cbb8] text-right font-bold text-xs"
                           />
                         </div>
 
@@ -397,7 +397,7 @@ Please share payment QR and dispatch timeline.`;
             </div>
 
             {/* Total & Status */}
-            <div className="border-t border-[#e5eceb] flex items-center justify-between gap-3 bg-[#f4f7f7] p-3 rounded-xl">
+            <div className="border-t border-[#f1ece2] flex items-center justify-between gap-3 bg-[#faf8f5] p-3 rounded-xl">
               <div className="flex items-center gap-2">
                 <label className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2d484a]">
                   Status:
@@ -405,7 +405,7 @@ Please share payment QR and dispatch timeline.`;
                 <select
                   value={orderStatus}
                   onChange={(e) => setOrderStatus(e.target.value as any)}
-                  className="min-h-[36px] px-2 py-1 rounded-lg border border-[#c7d8d6] text-xs font-semibold bg-white"
+                  className="min-h-[36px] px-2 py-1 rounded-lg border border-[#d6cbb8] text-xs font-semibold bg-white"
                 >
                   <option value="pending">Pending</option>
                   <option value="paid">Paid</option>
@@ -417,7 +417,7 @@ Please share payment QR and dispatch timeline.`;
                 <span className="text-xs text-[#587274] block mb-1">Order Grand Total</span>
                 <HeroPrice
                   amount={calculatedTotal}
-                  className="text-lg sm:text-xl font-bold text-[#0f3a3d]"
+                  className="text-lg sm:text-xl font-bold text-[#2c1c12]"
                 />
               </div>
             </div>
@@ -426,7 +426,7 @@ Please share payment QR and dispatch timeline.`;
             <button
               type="submit"
               disabled={isSaving || orderItems.length === 0}
-              className="w-full min-h-[44px] py-3 px-4 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#0f3a3d]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[44px] py-3 px-4 rounded-full bg-[#2c1c12] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#2c1c12]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <span>Writing to Database...</span>

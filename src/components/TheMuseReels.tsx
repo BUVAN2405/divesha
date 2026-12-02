@@ -8,13 +8,10 @@ import {
   Clock,
   Maximize2,
   X,
-  Volume2,
-  VolumeX,
-  Heart,
+  ExternalLink,
   ShoppingBag,
 } from 'lucide-react';
 import { MUSE_REELS, ReelItem } from '../data/sareeData';
-import { ambientAudio } from '../utils/audioSynthesizer';
 
 interface TheMuseReelsProps {
   onQuickShop?: (item: {
@@ -30,12 +27,10 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(15);
   const [fullScreenReel, setFullScreenReel] = useState<ReelItem | null>(null);
-  const [modalSoundOn, setModalSoundOn] = useState(true);
-  const progressTimer = useRef<number | null>(null);
 
   const activeReel = MUSE_REELS[activeIdx];
 
-  // Animated gold progress bar for centre reel
+  // Animated progress bar for active reel indicator
   useEffect(() => {
     if (!isPlaying) return;
     const interval = window.setInterval(() => {
@@ -46,6 +41,16 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
     }, 250);
     return () => clearInterval(interval);
   }, [isPlaying, activeIdx]);
+
+  // Close full-screen reel modal on Escape
+  useEffect(() => {
+    if (!fullScreenReel) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullScreenReel(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullScreenReel]);
 
   const handlePrev = () => {
     setActiveIdx((prev) => (prev === 0 ? MUSE_REELS.length - 1 : prev - 1));
@@ -59,20 +64,10 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
 
   const openFullScreen = (reel: ReelItem) => {
     setFullScreenReel(reel);
-    ambientAudio.toggleSound(true);
-    setModalSoundOn(true);
   };
 
   const closeFullScreen = () => {
     setFullScreenReel(null);
-    ambientAudio.toggleSound(false);
-    setModalSoundOn(false);
-  };
-
-  const toggleModalAudio = () => {
-    const next = !modalSoundOn;
-    ambientAudio.toggleSound(next);
-    setModalSoundOn(next);
   };
 
   const touchStartX = useRef<number | null>(null);
@@ -92,37 +87,48 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
   return (
     <section
       id="muse-reels"
-      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-14 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-x-clip border-t border-[#dfd6c7]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top Header & Top-Right Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#d4e0de] mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#dfd6c7] mb-10">
           <div>
-            <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block mb-3">
+            <span className="font-sans text-xs uppercase tracking-[0.08em] font-semibold text-[#825f1d] block mb-3">
               Architectural Backdrops
             </span>
-            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
               Silk, in motion.
             </h2>
-            <p className="mt-4 font-sans text-base text-[#3c5254] font-normal leading-[1.65] max-w-[65ch]">
-              Five saree reels captured unscripted in South India's historic temple courtyards.
+            <p className="mt-4 font-sans text-base text-[#575049] font-normal leading-[1.65] max-w-[65ch]">
+              Five authentic reels from{' '}
+              <a
+                href="https://www.instagram.com/diveshaseelai/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[#2c1c12] underline underline-offset-4 hover:text-[#825f1d]"
+              >
+                @diveshaseelai
+              </a>{' '}
+              showcasing sculpted corsetry and heirloom drapes in motion.
             </p>
           </div>
 
-          {/* Top-Right Controls: Previous, Pause/Play, Next */}
-          <div className="flex items-center gap-2 bg-white px-3 py-1 rounded-full border border-[#c7d8d6] shadow-xs self-start md:self-auto">
+          {/* Top-Right Controls: Previous, Pause/Play Indicator, Next */}
+          <div className="flex items-center gap-2 bg-white px-3 py-1 rounded-full border border-[#d6cbb8] shadow-xs self-start md:self-auto">
             <button
+              type="button"
               onClick={handlePrev}
               aria-label="Previous reel"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#ebf2f1] text-[#0f3a3d] transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#f5efe6] text-[#2c1c12] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? 'Pause reel preview' : 'Play reel preview'}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#ebf2f1] text-[#0f3a3d] transition-colors cursor-pointer"
+              aria-label={isPlaying ? 'Pause reel timeline' : 'Resume reel timeline'}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#f5efe6] text-[#2c1c12] transition-colors cursor-pointer"
             >
               {isPlaying ? (
                 <Pause className="w-4 h-4" />
@@ -132,9 +138,10 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
             </button>
 
             <button
+              type="button"
               onClick={handleNext}
               aria-label="Next reel"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#ebf2f1] text-[#0f3a3d] transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#f5efe6] text-[#2c1c12] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -145,9 +152,9 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
         <div
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="relative flex items-center justify-center min-h-[460px] sm:min-h-[620px] overflow-hidden select-none touch-pan-y"
+          className="relative flex items-center justify-center min-h-[500px] sm:min-h-[620px] overflow-hidden select-none touch-pan-y"
         >
-          <div className="relative w-full max-w-5xl h-[520px] sm:h-[580px] flex items-center justify-center perspective-[1200px]">
+          <div className="relative w-full max-w-5xl h-[500px] sm:h-[580px] flex items-center justify-center perspective-[1200px]">
             {MUSE_REELS.map((reel, idx) => {
               const diff = (idx - activeIdx + MUSE_REELS.length) % MUSE_REELS.length;
               let offset = diff;
@@ -160,7 +167,6 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
 
               if (!isVisible) return null;
 
-              // Arc positioning
               let xTrans = 0;
               let zTrans = 0;
               let rotY = 0;
@@ -176,28 +182,28 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
                 opacity = 1;
                 zIndex = 30;
               } else if (offset === -1) {
-                xTrans = -240;
+                xTrans = -260;
                 zTrans = -60;
                 rotY = 22;
                 scale = 0.84;
-                opacity = 0.65;
+                opacity = 0.68;
                 zIndex = 20;
               } else if (offset === 1) {
-                xTrans = 240;
+                xTrans = 260;
                 zTrans = -60;
                 rotY = -22;
                 scale = 0.84;
-                opacity = 0.65;
+                opacity = 0.68;
                 zIndex = 20;
-              } else if (offset === -2) {
-                xTrans = -440;
+              } else if (offset < -1) {
+                xTrans = -460;
                 zTrans = -160;
                 rotY = 35;
                 scale = 0.72;
                 opacity = 0.35;
                 zIndex = 10;
-              } else if (offset === 2) {
-                xTrans = 440;
+              } else {
+                xTrans = 460;
                 zTrans = -160;
                 rotY = -35;
                 scale = 0.72;
@@ -209,9 +215,7 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
                 <div
                   key={reel.id}
                   onClick={() => {
-                    if (isCenter) {
-                      openFullScreen(reel);
-                    } else {
+                    if (!isCenter) {
                       setActiveIdx(idx);
                       setProgress(0);
                     }
@@ -221,81 +225,129 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
                     opacity,
                     zIndex,
                   }}
-                  className={`absolute w-[220px] sm:w-[280px] h-[400px] sm:h-[500px] rounded-3xl overflow-hidden shadow-2xl cursor-pointer transition-all duration-500 ease-out border border-[#c7d8d6] bg-[#091f21] ${
+                  className={`absolute w-[270px] sm:w-[320px] h-[470px] sm:h-[550px] rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 ease-out border border-[#d6cbb8] bg-[#1c140e] ${
                     isCenter
-                      ? 'ring-4 ring-[#c59e4d] shadow-[0_25px_60px_rgba(15,58,61,0.35)]'
-                      : 'hover:opacity-85'
+                      ? 'ring-4 ring-[#c59e4d] shadow-[0_25px_60px_rgba(44,28,18,0.28)]'
+                      : 'cursor-pointer hover:opacity-90'
                   }`}
                 >
-                  {/* Poster Image */}
-                  <img
-                    src={reel.videoPoster}
-                    alt={`${reel.title} at ${reel.location}`}
-                    className="w-full h-full object-cover object-top"
-                    referrerPolicy="no-referrer"
-                  />
-
-                  {/* Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/30" />
-
-                  {/* Reel Top Bar: Reel Number & Duration */}
-                  <div className="absolute top-4 inset-x-4 flex items-center justify-between text-white text-xs font-semibold z-20">
-                    <span className="num px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 font-mono tracking-[0.02em] whitespace-nowrap">
-                      {reel.reelNumber}
-                    </span>
-                    <div className="num flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 tracking-[0.02em] whitespace-nowrap">
-                      <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
-                      <span>{reel.durationFormatted}</span>
-                    </div>
-                  </div>
-
-                  {/* Centre Reel Play Button & Tap Fullscreen Hint */}
-                  {isCenter && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20">
-                      <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md border-2 border-[#d4af37] flex items-center justify-center text-white shadow-xl transform group-hover:scale-110 transition-transform">
-                        {isPlaying ? (
-                          <Play className="w-6 h-6 fill-current text-[#edd392] ml-1" />
-                        ) : (
-                          <Pause className="w-6 h-6 text-[#edd392]" />
-                        )}
+                  {isCenter ? (
+                    <div className="relative w-full h-full flex flex-col bg-white">
+                      {/* Top Compact Overlay Controls over active Instagram Reel */}
+                      <div className="flex items-center justify-between px-3 py-2 bg-[#1c140e] text-white text-xs font-semibold shrink-0">
+                        <span className="num px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 tracking-[0.02em]">
+                          {reel.reelNumber}
+                        </span>
+                        <span className="truncate px-2 text-[#f0d48a] font-medium">
+                          {reel.title}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openFullScreen(reel);
+                          }}
+                          aria-label={`Open ${reel.title} in full screen`}
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                          title="Expand full screen"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </button>
                       </div>
-                      <span className="mt-3 text-xs uppercase tracking-[0.1em] text-[#f6ecd8] font-semibold bg-black/45 px-3 py-1 rounded-full backdrop-blur-xs">
-                        Tap for full screen
-                      </span>
-                    </div>
-                  )}
 
-                  {/* Bottom Metadata: Fabric Type, Title & Location */}
-                  <div className="absolute bottom-4 inset-x-4 z-20 text-white">
-                    <span className="font-sans text-xs uppercase font-semibold tracking-[0.1em] text-[#e8c872] block">
-                      {reel.fabric}
-                    </span>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.01em] mt-1">
-                      {reel.title}
-                    </h3>
-                    <div className="flex items-center gap-1 text-xs text-[#ded2c3] mt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
-                      <span className="truncate">{reel.location}</span>
-                    </div>
+                      {/* Official Instagram Reel Video Embed */}
+                      <div className="relative flex-1 min-h-0 bg-[#1c140e]">
+                        <iframe
+                          key={reel.id}
+                          src={reel.instagramEmbedUrl}
+                          title={`${reel.title} — Divesha Seelai Instagram Reel`}
+                          className="w-full h-full border-0"
+                          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                          allowFullScreen
+                          loading="lazy"
+                        />
+                      </div>
 
-                    {/* Gold Progress Bar on Centre Reel (Prompt specified) */}
-                    {isCenter && (
-                      <div className="mt-3 w-full h-1 bg-white/30 rounded-full overflow-hidden">
+                      {/* Bottom Progress Hairline */}
+                      <div className="h-1 w-full bg-[#e5dccd] shrink-0">
                         <div
-                          className="h-full bg-gradient-to-r from-[#d4af37] to-[#f7e6a8] transition-all duration-300"
+                          className="h-full bg-gradient-to-r from-[#825f1d] to-[#2c1c12] transition-all duration-300"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
-                    )}
-                  </div>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Side Card Poster Image */}
+                      <img
+                        src={reel.videoPoster}
+                        alt={`${reel.title} — ${reel.fabric}`}
+                        className="w-full h-full object-cover object-top"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/30" />
+                      <div className="absolute top-4 inset-x-4 flex items-center justify-between text-white text-xs font-semibold z-20">
+                        <span className="num px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 tracking-[0.02em] whitespace-nowrap">
+                          {reel.reelNumber}
+                        </span>
+                        <div className="num flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 tracking-[0.02em] whitespace-nowrap">
+                          <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
+                          <span>{reel.durationFormatted}</span>
+                        </div>
+                      </div>
+                      <div className="absolute bottom-4 inset-x-4 z-20 text-white">
+                        <span className="font-sans text-xs uppercase font-semibold tracking-[0.08em] text-[#e8c872] block">
+                          {reel.fabric}
+                        </span>
+                        <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.01em] mt-1">
+                          {reel.title}
+                        </h3>
+                        <div className="flex items-center gap-1 text-xs text-[#ded2c3] mt-1">
+                          <MapPin className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                          <span className="truncate">{reel.location}</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
               );
             })}
           </div>
         </div>
+
+        {/* Active Reel Footer Caption + Direct Link & Shop Action */}
+        <div className="mt-6 max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-[#f5efe6] border border-[#dfd6c7]">
+          <div className="text-center sm:text-left">
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#825f1d] block">
+              {activeReel.fabric}
+            </span>
+            <p className="font-display text-lg font-semibold text-[#1c1917] leading-snug">
+              {activeReel.title}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+            <a
+              href={activeReel.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#2c1c12] text-[#2c1c12] hover:bg-[#2c1c12] hover:text-white text-xs font-semibold uppercase tracking-[0.06em] transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Watch on Instagram</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => openFullScreen(activeReel)}
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2c1c12] hover:bg-[#442c16] text-white text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5 text-[#f0d48a]" aria-hidden="true" />
+              <span>Full View</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Full-Screen Reel Modal with Sound (Prompt specified) */}
+      {/* Full-Screen Reel Modal */}
       {fullScreenReel && (
         <div
           role="dialog"
@@ -303,92 +355,77 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
           aria-label={fullScreenReel.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-lg p-2 sm:p-4 animate-in fade-in duration-300"
         >
-          {/* Mobile-Proportioned Vertical Reel Container */}
-          <div className="relative w-full max-w-sm sm:max-w-md h-[92vh] max-h-[820px] rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/15 flex flex-col justify-between">
-            {/* Reel Video Surface */}
-            <div className="absolute inset-0 z-0">
-              <img
-                src={fullScreenReel.videoPoster}
-                alt={fullScreenReel.title}
-                className="w-full h-full object-cover object-center scale-105 animate-pulse duration-1000"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-black/70" />
-            </div>
-
+          <div className="relative w-full max-w-sm sm:max-w-md h-[92vh] max-h-[820px] rounded-3xl overflow-hidden bg-[#1c140e] shadow-2xl border border-white/15 flex flex-col justify-between">
             {/* Top Bar Controls */}
-            <div className="relative z-20 p-6 flex items-center justify-between text-white">
+            <div className="relative z-20 px-4 py-3 flex items-center justify-between text-white border-b border-white/10 shrink-0">
               <div className="flex items-center gap-2">
-                <span className="num px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-mono tracking-[0.02em] border border-white/20 whitespace-nowrap">
+                <span className="num px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-[0.02em] border border-white/20 whitespace-nowrap">
                   {fullScreenReel.reelNumber}
                 </span>
-                <span className="num text-xs font-semibold uppercase tracking-[0.08em] text-[#edd595] whitespace-nowrap">
-                  {fullScreenReel.durationFormatted}
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#f0d48a] truncate">
+                  @diveshaseelai
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                {/* Audio toggle */}
-                <button
-                  onClick={toggleModalAudio}
-                  aria-label={modalSoundOn ? 'Mute reel audio' : 'Enable reel audio'}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-black/70 transition-colors cursor-pointer"
+                <a
+                  href={fullScreenReel.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open reel on Instagram"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
                 >
-                  {modalSoundOn ? (
-                    <Volume2 className="w-4 h-4 text-[#edd595]" />
-                  ) : (
-                    <VolumeX className="w-4 h-4 text-white/70" />
-                  )}
-                </button>
-
-                {/* Close Button */}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
                 <button
+                  type="button"
                   onClick={closeFullScreen}
                   aria-label="Close full screen reel"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-black/70 transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
+            {/* Live Instagram Reel Embed Viewport */}
+            <div className="relative flex-1 min-h-0 bg-white">
+              <iframe
+                src={fullScreenReel.instagramEmbedUrl}
+                title={`${fullScreenReel.title} — Divesha Seelai Instagram Reel`}
+                className="w-full h-full border-0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+
             {/* Bottom Content & Reel Interaction */}
-            <div className="relative z-20 p-6 text-white space-y-3">
-              <div className="inline-block px-3 py-1 rounded-full bg-[#0f3a3d]/85 backdrop-blur-md border border-[#d4af37] text-xs font-semibold tracking-[0.1em] uppercase text-[#f4f7f7]">
-                {fullScreenReel.fabric}
+            <div className="relative z-20 p-4 bg-[#1c140e] text-white space-y-2 border-t border-white/10 shrink-0">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-lg font-semibold truncate">
+                  {fullScreenReel.title}
+                </h3>
+                <span className="text-xs text-[#f0d48a] font-medium shrink-0">
+                  {fullScreenReel.fabric}
+                </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.01em]">
-                {fullScreenReel.title}
-              </h3>
-
-              <div className="flex items-center gap-2 font-sans text-xs text-[#c7d8d6]">
-                <MapPin className="w-4 h-4 text-[#d4af37]" />
-                <span>{fullScreenReel.location}</span>
-              </div>
-
-              <p className="font-quote text-base text-[#e3eceb] font-normal leading-[1.65] max-w-[55ch]">
-                "{fullScreenReel.description}"
-              </p>
-
-              {/* Action Buttons */}
-              <div className="pt-2 flex items-center gap-3">
-                <button
-                  onClick={() => {
-                    closeFullScreen();
-                    onQuickShop?.({
-                      id: fullScreenReel.id,
-                      name: fullScreenReel.title,
-                      price: 94000,
-                      image: fullScreenReel.videoPoster,
-                    });
-                  }}
-                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white font-semibold text-[13px] tracking-[0.08em] uppercase border border-[#d4af37] shadow-lg transition-all cursor-pointer"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#edd595]" />
-                  <span>Drape this Silk</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  closeFullScreen();
+                  onQuickShop?.({
+                    id: fullScreenReel.id,
+                    name: fullScreenReel.title,
+                    price: 24500,
+                    image: fullScreenReel.videoPoster,
+                  });
+                }}
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-6 rounded-full bg-[#2c1c12] hover:bg-[#442c16] text-white font-semibold text-xs tracking-[0.06em] uppercase border border-[#d4af37] shadow-lg transition-colors cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4 text-[#f0d48a]" />
+                <span>Drape this Silk</span>
+              </button>
             </div>
           </div>
         </div>

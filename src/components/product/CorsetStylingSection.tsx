@@ -287,9 +287,7 @@ export const CorsetStylingSection: React.FC<CorsetStylingSectionProps> = ({
             title="Click to view styling looks in full overlay"
           >
             <div
-              className={`w-full aspect-[3/4] rounded-xl overflow-hidden relative ${
-                theme.id === 'western' ? 'bg-[#f4eaf1]' : 'bg-[#24130d]'
-              }`}
+              className="w-full aspect-[3/4] rounded-xl overflow-hidden relative bg-[#f5efe6]"
             >
               <img
                 src={card.cardImage}

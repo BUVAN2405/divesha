@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag, Heart, Check } from 'lucide-react';
-import { formatINR } from '../../utils/sareeUtils';
+import { formatPrice } from '../../utils/sareeUtils';
 import { CORSET_FRAME_IMG, CORSET_FRAME_SVG } from '../../data/sareeData';
 
 export interface AttireProduct {
@@ -9,7 +9,7 @@ export interface AttireProduct {
   name: string;
   subtitle: string;
   priceINR: number;
-  priceUSD: number;
+  priceUSD?: number;
   image: string;
   type: 'traditional' | 'indowestern';
   itemType: 'corset' | 'saree';
@@ -20,7 +20,7 @@ export interface AttireProduct {
 
 export interface CorsetProductCardProps {
   product: AttireProduct;
-  currency: 'USD' | 'INR';
+  currency?: 'USD' | 'INR';
   onAddToCart: (item: {
     id: string;
     code?: string;
@@ -43,15 +43,14 @@ export interface CorsetProductCardProps {
 /**
  * CorsetProductCard
  *
- * Implements the user's bespoke card template for corset products:
+ * Bespoke card template for corset products:
  * - Rectangular portrait card frame
- * - Signature feminine wavy-hair cutout & minimalist woman's face line-art in the bottom-right corner
+ * - Signature feminine wavy-hair cutout & minimalist woman's face line-art in bottom-right corner
  * - Framed corset photography window in the upper canvas
- * - Editorial atelier product details, price, wishlist toggle, and quick cart CTA
+ * - Editorial atelier product details, INR price, wishlist toggle, and Add to Cart CTA
  */
 export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
   product,
-  currency,
   onAddToCart,
   onSelectProduct,
   onToggleWishlist,
@@ -61,10 +60,7 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
   const [added, setAdded] = useState(false);
   const wish = isWishlisted ? isWishlisted(product.id) : false;
 
-  const displayPrice =
-    currency === 'USD'
-      ? `$${product.priceUSD.toFixed(2)}`
-      : formatINR(product.priceINR);
+  const displayPrice = formatPrice(product.priceINR);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -106,18 +102,10 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
         />
 
         {/* Subtle hover quick-view overlay hint */}
-        <div className="absolute inset-0 bg-[#0f3a3d]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#2c1c12]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
       </div>
 
-      {/* 2. Top Badges & Controls inside the frame */}
-      {/* Product Code Badge */}
-      {product.code && (
-        <span className="num absolute top-[4.5%] left-[5%] z-20 text-[10px] sm:text-xs font-mono font-medium tracking-wide text-[#0f3a3d] bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded border border-[#d2e0de] shadow-2xs pointer-events-none">
-          {product.code}
-        </span>
-      )}
-
-      {/* Wishlist Button (Top Right corner) */}
+      {/* 2. Wishlist Button (Top Right corner) */}
       {onToggleWishlist && (
         <button
           type="button"
@@ -142,14 +130,12 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
       )}
 
       {/* 3. Bespoke Card Template Frame Overlay */}
-      {/* The authentic user artwork with straight borders, wavy hair cut-out, and woman's face line-art in bottom-right */}
       <img
         src={CORSET_FRAME_SVG}
         alt="Bespoke Corset Card Frame"
         className="absolute inset-0 w-full h-full object-fill pointer-events-none z-10 select-none"
         referrerPolicy="no-referrer"
         onError={(e) => {
-          // Fallback to PNG if SVG fails
           const target = e.currentTarget as HTMLImageElement;
           if (target.src !== CORSET_FRAME_IMG) {
             target.src = CORSET_FRAME_IMG;
@@ -158,23 +144,22 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
       />
 
       {/* 4. Atelier Product Information & Quick Action Deck */}
-      {/* Positioned cleanly below the photo fade in bottom-left, clear of SVG border & face line art */}
       <div className="absolute bottom-[4%] left-[6.5%] w-[64.5%] z-20 flex flex-col items-start text-left">
         {/* Category / Atelier Badge */}
-        <span className="text-[9px] sm:text-[11px] font-sans uppercase font-bold tracking-[0.12em] text-[#9b7832] line-clamp-1 block">
+        <span className="text-xs font-sans uppercase font-bold tracking-[0.08em] text-[#825f1d] line-clamp-1 block">
           {product.badge || product.category || 'Couture Corset'}
         </span>
 
         {/* Product Title */}
         <h3
-          className="font-display text-[12px] sm:text-[15px] font-semibold text-[#0f2022] leading-[1.2] line-clamp-2 mt-0.5"
+          className="font-display text-sm sm:text-base font-semibold text-[#1c1917] leading-[1.2] line-clamp-2 mt-0.5"
           title={product.name}
         >
           {product.name}
         </h3>
 
         {/* Price Tag */}
-        <div className="num font-sans text-[11px] sm:text-sm font-semibold text-[#1b3b3a] my-1 sm:my-1.5">
+        <div className="num font-sans text-xs sm:text-sm font-semibold text-[#2c1c12] my-1 sm:my-1.5">
           {displayPrice}
         </div>
 
@@ -182,10 +167,10 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
         <button
           type="button"
           onClick={handleAdd}
-          className={`w-full h-[30px] sm:h-[38px] px-2 sm:px-3 rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs active:scale-95 ${
+          className={`w-full h-[32px] sm:h-[38px] px-2 sm:px-3 rounded-md font-sans text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs active:scale-95 ${
             added
-              ? 'bg-emerald-700 text-white'
-              : 'bg-[#0f3a3d] hover:bg-[#1a4f52] text-[#fffdf9]'
+              ? 'bg-[#5c3e21] text-white'
+              : 'bg-[#2c1c12] hover:bg-[#442c16] text-[#fffdf9]'
           }`}
         >
           {added ? (

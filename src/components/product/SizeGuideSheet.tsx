@@ -199,7 +199,7 @@ export const SizeGuideSheet: React.FC<SizeGuideSheetProps> = ({
               isWestern ? 'text-[#352331]' : isDark ? 'text-[#f6f4ef]' : 'text-[#291815]'
             }`}
           >
-            <CheckCircle2 className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
+            <CheckCircle2 className={`w-3.5 h-3.5 ${isDark ? 'text-[#e8c872]' : 'text-[#5c3e21]'}`} />
             <span>Bespoke Stitching Note:</span>
           </p>
           <p className="text-[13px] leading-[1.6]">

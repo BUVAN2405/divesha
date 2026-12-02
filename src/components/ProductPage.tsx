@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, Share2, Sparkles, Check } from 'lucide-react';
 import { Product } from '../types/supabase';
-import { formatINR } from '../utils/sareeUtils';
+import { formatPrice } from '../utils/sareeUtils';
 import { buildWhatsAppSingleProductUrl } from '../utils/whatsappUtils';
 import { ProductTheme, PRODUCT_THEMES } from '../types/theme';
 import { INITIAL_PRODUCTS } from '../services/supabase';
@@ -252,7 +252,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     setMetaTag('og:title', `${product.name} in ${selectedColour.name} · ${product.code} | Divesha Seelai`);
     setMetaTag(
       'og:description',
-      `${product.fabric}. Price: ${formatINR(product.price)}. ${product.description.slice(0, 150)}`
+      `${product.fabric}. Price: ${formatPrice(product.price)}. ${product.description.slice(0, 150)}`
     );
     setMetaTag('og:image', fullImageUrl);
     setMetaTag('og:type', 'product');
@@ -315,7 +315,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             backgroundColor: activeTheme.primaryBtnBg,
             color: activeTheme.primaryBtnText,
           }}
-          className="min-h-[44px] px-6 py-3 rounded-full font-semibold text-xs tracking-[0.12em] uppercase transition-colors cursor-pointer"
+          className="min-h-[44px] px-6 py-3 rounded-full font-semibold text-xs tracking-[0.08em] uppercase transition-colors cursor-pointer"
         >
           Return to Showroom
         </button>
@@ -386,33 +386,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               backgroundColor: activeTheme.cardBg,
               borderColor: activeTheme.cardBorder,
             }}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border shadow-2xs text-xs font-semibold tracking-[0.12em] uppercase transition-all group cursor-pointer ${
-              activeTheme.isDark
-                ? 'hover:bg-[#25252e]'
-                : isCorsetOrWestern
-                ? 'hover:bg-[#f4eaf1]'
-                : 'hover:bg-[#eae1d2]'
-            }`}
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border shadow-2xs text-xs font-semibold tracking-[0.08em] uppercase transition-all group cursor-pointer hover:bg-[#f1ece2]"
             title="Return to Divesha Seelai Storefront Home"
           >
             <ArrowLeft
-              className={`w-4 h-4 transition-transform group-hover:-translate-x-1 ${
-                activeTheme.isDark
-                  ? 'text-[#f6f4ef]'
-                  : isCorsetOrWestern
-                  ? 'text-[#854a63]'
-                  : 'text-[#5c3e21]'
-              }`}
+              className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#2c1c12]"
             />
-            <span
-              className={`font-bold ${
-                activeTheme.isDark
-                  ? 'text-[#f6f4ef]'
-                  : isCorsetOrWestern
-                  ? 'text-[#854a63]'
-                  : 'text-[#5c3e21]'
-              }`}
-            >
+            <span className="font-bold text-[#2c1c12]">
               Home
             </span>
           </button>
@@ -437,8 +417,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               <span
                 className={`text-xs font-semibold px-2 py-1 rounded ${
                   activeTheme.isDark
-                    ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-700/50'
-                    : 'text-emerald-800 bg-emerald-100'
+                    ? 'text-[#f0d48a] bg-[#2c2520] border border-[#c59747]/40'
+                    : 'text-[#5c3e21] bg-[#efe6d6]'
                 }`}
               >
                 Copied!
@@ -447,23 +427,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           </div>
         </nav>
 
-        {/* 1. DESKTOP THREE-COLUMN LAYOUT (1024px and up):
-             Col 1: Dedicated Vertical Colour Palette Rail (84px-96px)
-             Col 2: Media Carousel (Center Stage, minmax(0, 1fr))
-             Col 3: Product Details, Size Selector & Cart (Right, 360px-400px) */}
-        <div className="hidden lg:grid grid-cols-[84px_minmax(0,1fr)_360px] xl:grid-cols-[96px_minmax(0,1fr)_400px] gap-6 xl:gap-8 items-start">
-          {/* Column 1: Vertical Colour Swatches */}
-          <div className="w-[84px] xl:w-[96px] flex flex-col items-center shrink-0">
-            <ColourSwatches
-              colours={colourPalette}
-              selectedColourId={selectedColour.id}
-              onSelectColour={(col) => setSelectedColour(col)}
-              orientation="vertical"
-              theme={activeTheme}
-            />
-          </div>
-
-          {/* Column 2: Media Carousel */}
+        {/* 1. DESKTOP TWO-COLUMN LAYOUT (1024px and up):
+             Col 1: Media Carousel (Center Stage, minmax(0, 1fr))
+             Col 2: Product Details, Colour Swatches, Size Selector & Cart */}
+        <div className="hidden lg:grid grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px] gap-8 items-start">
+          {/* Column 1: Media Carousel */}
           <div className="w-full min-w-0">
             <MediaCarousel
               media={mediaItems}
@@ -472,8 +440,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             />
           </div>
 
-          {/* Column 3: Product Info with integrated SizePicker */}
-          <div className="w-[360px] xl:w-[400px] shrink-0">
+          {/* Column 2: Product Info with ColourSwatches under price + SizePicker */}
+          <div className="w-full">
             <ProductInfo
               product={product}
               selectedColourName={selectedColour.name}
@@ -493,6 +461,15 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               onWhatsAppOrder={handleWhatsAppOrder}
               isAdded={isAdded}
               theme={activeTheme}
+              colourSwatchesNode={
+                <ColourSwatches
+                  colours={colourPalette}
+                  selectedColourId={selectedColour.id}
+                  onSelectColour={(col) => setSelectedColour(col)}
+                  orientation="horizontal"
+                  theme={activeTheme}
+                />
+              }
               sizePickerNode={
                 <SizePicker
                   sizes={sizeOptions}
@@ -508,35 +485,19 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         </div>
 
         {/* 2. TABLET LAYOUT (640px to 1023px):
-             Left: Carousel + Colour Swatches underneath
-             Right: Product Details + Size Selector + Cart */}
+             Left: Carousel
+             Right: Product Details + Colour Swatches under price + Size Selector + Cart */}
         <div className="hidden sm:grid lg:hidden grid-cols-2 gap-6 md:gap-8 items-start">
-          {/* Left: Carousel + Colour Swatches underneath */}
-          <div className="space-y-4">
+          {/* Left: Carousel */}
+          <div>
             <MediaCarousel
               media={mediaItems}
               productName={`${product.name} in ${selectedColour.name}`}
               theme={activeTheme}
             />
-
-            <div
-              style={{
-                backgroundColor: activeTheme.cardBg,
-                borderColor: activeTheme.cardBorder,
-              }}
-              className="p-4 rounded-2xl border shadow-2xs"
-            >
-              <ColourSwatches
-                colours={colourPalette}
-                selectedColourId={selectedColour.id}
-                onSelectColour={(col) => setSelectedColour(col)}
-                orientation="horizontal"
-                theme={activeTheme}
-              />
-            </div>
           </div>
 
-          {/* Right: Details & Purchase Info with integrated SizePicker */}
+          {/* Right: Details & Purchase Info with ColourSwatches under price + SizePicker */}
           <div>
             <ProductInfo
               product={product}
@@ -557,6 +518,15 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               onWhatsAppOrder={handleWhatsAppOrder}
               isAdded={isAdded}
               theme={activeTheme}
+              colourSwatchesNode={
+                <ColourSwatches
+                  colours={colourPalette}
+                  selectedColourId={selectedColour.id}
+                  onSelectColour={(col) => setSelectedColour(col)}
+                  orientation="horizontal"
+                  theme={activeTheme}
+                />
+              }
               sizePickerNode={
                 <SizePicker
                   sizes={sizeOptions}
@@ -587,14 +557,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="pt-1">
             <div className="flex items-center justify-between mb-2">
               <span
-                style={{
-                  backgroundColor: activeTheme.badgeBg,
-                  color: activeTheme.badgeText,
-                  borderColor: activeTheme.badgeBorder,
-                }}
-                className="font-mono text-xs font-bold px-2 py-1 rounded border tracking-[0.02em] whitespace-nowrap"
+                style={{ color: activeTheme.textMuted }}
+                className="text-xs font-medium tracking-[0.04em] whitespace-nowrap"
               >
-                {product.code}
+                SKU: {product.code}
               </span>
               <span style={{ color: activeTheme.accentGold }} className="num text-xs font-semibold whitespace-nowrap">
                 ★ 4.9 (128 reviews)
@@ -618,13 +584,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 className="text-2xl font-bold"
               />
               <span style={{ color: activeTheme.textMuted }} className="num text-xs line-through whitespace-nowrap">
-                {formatINR(Math.round(product.price * 1.15))}
+                {formatPrice(Math.round(product.price * 1.15))}
               </span>
               <span
                 className={`num text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap ${
                   activeTheme.isDark
-                    ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-700/50'
-                    : 'text-emerald-800 bg-emerald-100'
+                    ? 'text-[#f0d48a] bg-[#2c2520] border border-[#c59747]/40'
+                    : 'text-[#5c3e21] bg-[#efe6d6]'
                 }`}
               >
                 15% OFF
@@ -658,7 +624,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           {/* 5. Quantity Stepper & Selected Drape Summary */}
           <div style={{ borderColor: activeTheme.cardBorder }} className="pt-2 border-t space-y-3">
             <div className="flex items-center justify-between">
-              <span style={{ color: activeTheme.textSecondary }} className="text-xs font-semibold uppercase tracking-[0.12em]">
+              <span style={{ color: activeTheme.textSecondary }} className="text-xs font-semibold uppercase tracking-[0.06em]">
                 Quantity
               </span>
               <QuantityStepper quantity={quantity} onChange={setQuantity} theme={activeTheme} />
@@ -670,14 +636,17 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 borderColor: activeTheme.cardBorder,
                 color: activeTheme.textSecondary,
               }}
-              className="p-3 rounded-xl border text-xs space-y-1"
+              className="p-3.5 rounded-xl border text-sm space-y-1.5"
             >
-              <div className="flex justify-between gap-2">
+              <div className="flex justify-between gap-2 text-xs">
                 <span>Selected Drape:</span>
                 <span style={{ color: activeTheme.primaryBtnBg }} className="font-semibold text-right">{selectedColour.name} · Size {selectedSize}</span>
               </div>
-              <span style={{ color: activeTheme.accentGold }} className="num text-xs font-medium block">
-                • Only 3 left in this colour on the current loom cycle
+              <span
+                style={{ color: activeTheme.isDark ? activeTheme.accentGold : '#825f1d' }}
+                className="num text-sm font-semibold block"
+              >
+                • Only 3 pieces left in {selectedColour.name} on the current loom cycle
               </span>
             </div>
           </div>

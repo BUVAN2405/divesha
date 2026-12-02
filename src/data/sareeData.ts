@@ -1,4 +1,5 @@
 import { LookItem, RackItem } from '../utils/sareeUtils';
+import { getRackCatalogProducts } from './catalog';
 
 export interface LookBundle {
   id: string;
@@ -40,6 +41,8 @@ export interface ReelItem {
   fabric: string;
   location: string;
   videoPoster: string;
+  instagramUrl: string;
+  instagramEmbedUrl: string;
   description: string;
   aspectRatio: string;
 }
@@ -306,140 +309,7 @@ export const PICK_SILKS: PickSilkItem[] = [
   },
 ];
 
-export const RACK_PRODUCTS: RackItem[] = [
-  {
-    id: 'rack-1',
-    code: 'NL-001',
-    name: 'Rudraksha Korvai Kanchipuram',
-    category: 'Silk Sarees',
-    price: 78000,
-    imageFront: STUDIO_LOOK_1,
-    imageBack: STUDIO_LOOK_3,
-    fabric: 'Pure Mulberry Silk',
-    color: 'Crimson Tissue & Brass',
-    weave: 'Interlocked Pit Loom Korvai',
-  },
-  {
-    id: 'rack-2',
-    code: 'NL-002',
-    name: 'Mayilkann Peacock Jacquard',
-    category: 'Silk Sarees',
-    price: 84500,
-    imageFront: STUDIO_LOOK_3,
-    imageBack: STUDIO_LOOK_1,
-    fabric: 'Double Warp Heavy Silk',
-    color: 'Vermilion & Silver-Gold Zari',
-    weave: 'Mayil Eye Motif Jacquard',
-  },
-  {
-    id: 'rack-3',
-    code: 'NL-003',
-    name: 'Aanai Ivory Elephant Brocade',
-    category: 'Silk Sarees',
-    price: 92000,
-    imageFront: STUDIO_LOOK_1,
-    imageBack: STUDIO_LOOK_3,
-    fabric: 'Organza Pure Silk Blend',
-    color: 'Burnt Crimson & Zari Trim',
-    weave: 'Brocade Elephant Medallions',
-  },
-  {
-    id: 'rack-4',
-    code: 'NL-004',
-    name: 'Manga Butta Rani Crimson',
-    category: 'Silk Sarees',
-    price: 65000,
-    imageFront: STUDIO_LOOK_3,
-    imageBack: STUDIO_LOOK_1,
-    fabric: 'Mulberry Silk 3-Ply',
-    color: 'Deep Crimson & Antique Brass',
-    weave: 'Paisley Butta Handloom Weave',
-  },
-  {
-    id: 'rack-5',
-    code: 'NL-005',
-    name: 'Thanjavur Dhavani Ensemble',
-    category: 'Half Sarees',
-    price: 48000,
-    imageFront: STUDIO_LOOK_1,
-    imageBack: STUDIO_LOOK_3,
-    fabric: 'Raw Silk & Chanderi Tissue',
-    color: 'Crimson & Antique Zari',
-    weave: 'Pleated Skirt & Embroidered Pallu',
-  },
-  {
-    id: 'rack-6',
-    code: 'NL-006',
-    name: 'Chola Pavada Half Saree',
-    category: 'Half Sarees',
-    price: 52000,
-    imageFront: STUDIO_LOOK_3,
-    imageBack: STUDIO_LOOK_1,
-    fabric: 'Pure Kanchipuram Silk',
-    color: 'Vermilion Tissue & Zari',
-    weave: 'Temple Border Pavada Set',
-  },
-  {
-    id: 'rack-7',
-    code: 'NL-007',
-    name: 'Copper Brocade Sweetheart Corset',
-    category: 'Corsets',
-    price: 6499,
-    imageFront: STUDIO_LOOK_2,
-    imageBack: STUDIO_LOOK_4,
-    fabric: 'Heavy Brocade Silk with 12-Point Boning',
-    color: 'Molten Copper & Obsidian',
-    weave: 'Hand-Boned Corset with Zari Piping',
-  },
-  {
-    id: 'rack-8',
-    code: 'NL-008',
-    name: 'Hammered Copper Gala Corset',
-    category: 'Corsets',
-    price: 7200,
-    imageFront: STUDIO_LOOK_4,
-    imageBack: STUDIO_LOOK_2,
-    fabric: 'Burnished Metallic Brocade',
-    color: 'Copper Gold & Midnight Black',
-    weave: 'Curved Basque Boned Waistline',
-  },
-  {
-    id: 'rack-9',
-    code: 'NL-009',
-    name: '24K Swarnachari Gold Saree',
-    category: 'Silk Sarees',
-    price: 125000,
-    imageFront: STUDIO_LOOK_1,
-    imageBack: STUDIO_LOOK_3,
-    fabric: 'Pure Heirloom Silk',
-    color: 'Crimson Gold Tissue',
-    weave: 'All-Over 24-Karat Brocade Pallu',
-  },
-  {
-    id: 'rack-10',
-    code: 'NL-011',
-    name: 'Sculpted Copper Satin Corset',
-    category: 'Corsets',
-    price: 7800,
-    imageFront: STUDIO_LOOK_2,
-    imageBack: STUDIO_LOOK_4,
-    fabric: 'Pure Textured Brocade Satin',
-    color: 'Burnished Copper & Onyx',
-    weave: 'Architectural Sculpted Boning',
-  },
-  {
-    id: 'rack-11',
-    code: 'NL-012',
-    name: 'Obsidian Dhoti Bustier Set',
-    category: 'Corsets',
-    price: 11200,
-    imageFront: STUDIO_LOOK_4,
-    imageBack: STUDIO_LOOK_2,
-    fabric: 'Metallic Brocade & Draped Satin',
-    color: 'Copper Gold & Nocturne',
-    weave: 'Brocade Bustier with Draped Tulip Skirt',
-  },
-];
+export const RACK_PRODUCTS: RackItem[] = getRackCatalogProducts();
 
 export const MUSE_REELS: ReelItem[] = [
   {
@@ -451,6 +321,8 @@ export const MUSE_REELS: ReelItem[] = [
     fabric: 'Crimson Tissue Kanchi Silk',
     location: 'Madurai Meenakshi Amman Temple',
     videoPoster: STUDIO_LOOK_1,
+    instagramUrl: 'https://www.instagram.com/reel/DgNDh_ThPav/',
+    instagramEmbedUrl: 'https://www.instagram.com/reel/DgNDh_ThPav/embed/',
     description: 'Walking beneath carved monolithic stone pillars as evening brass lamps reflect off gold zari threads.',
     aspectRatio: '9:16',
   },
@@ -463,6 +335,8 @@ export const MUSE_REELS: ReelItem[] = [
     fabric: 'Copper Brocade Corset & Satin Dhoti',
     location: 'Shore Temple, Mahabalipuram',
     videoPoster: STUDIO_LOOK_2,
+    instagramUrl: 'https://www.instagram.com/reel/Dfrh9oPhC7D/',
+    instagramEmbedUrl: 'https://www.instagram.com/reel/Dfrh9oPhC7D/embed/',
     description: 'Sculpted metallic brocade catching twilight coastal breezes against ancient carved granite.',
     aspectRatio: '9:16',
   },
@@ -475,6 +349,8 @@ export const MUSE_REELS: ReelItem[] = [
     fabric: 'Scalloped Tissue Brocade Saree',
     location: 'Chettinad Heritage Mansion',
     videoPoster: STUDIO_LOOK_3,
+    instagramUrl: 'https://www.instagram.com/reel/Dfj9QWRBy4J/',
+    instagramEmbedUrl: 'https://www.instagram.com/reel/Dfj9QWRBy4J/embed/',
     description: 'Athangudi floral tiles framing the sweeping folds of hand-loomed scalloped zari silk.',
     aspectRatio: '9:16',
   },
@@ -487,6 +363,8 @@ export const MUSE_REELS: ReelItem[] = [
     fabric: 'Hammered Zari Bustier & Obsidian Wrap',
     location: 'Big Temple, Thanjavur',
     videoPoster: STUDIO_LOOK_4,
+    instagramUrl: 'https://www.instagram.com/reel/DgFTIeoSwhA/',
+    instagramEmbedUrl: 'https://www.instagram.com/reel/DgFTIeoSwhA/embed/',
     description: 'Golden hour casting eternal shadows from the 216-foot vimana across sculpted silhouettes.',
     aspectRatio: '9:16',
   },
@@ -499,6 +377,8 @@ export const MUSE_REELS: ReelItem[] = [
     fabric: '24K Vintage Tissue Brocade',
     location: 'Mysore Palace Durbar Hall',
     videoPoster: STUDIO_LOOK_1,
+    instagramUrl: 'https://www.instagram.com/reel/DgSXRxsNP51/',
+    instagramEmbedUrl: 'https://www.instagram.com/reel/DgSXRxsNP51/embed/',
     description: 'Stained glass domes illuminating vermilion and gold heirloom weave fit for royalty.',
     aspectRatio: '9:16',
   },

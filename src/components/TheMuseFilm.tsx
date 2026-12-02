@@ -32,13 +32,13 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block mb-3">
+          <span className="font-sans text-xs uppercase tracking-[0.08em] font-semibold text-[#825f1d] block mb-3">
             The Muse Film
           </span>
           <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18]">
             <span className="text-gradient-maroon-gold">Feel the drape</span>
           </h2>
-          <p className="mt-4 font-quote text-base sm:text-lg text-[#3c5254] font-normal leading-[1.65] max-w-[65ch] mx-auto">
+          <p className="mt-4 font-quote text-base sm:text-lg text-[#575049] font-normal leading-[1.65] max-w-[65ch] mx-auto">
             "The rhythmic cadence of the rosewood shuttle, the whispering warp, and the celestial weight of molten gold."
           </p>
         </div>
@@ -55,7 +55,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
               {[...lifestylePhotos, ...lifestylePhotos].map((photo, idx) => (
                 <div
                   key={`left-${photo.id}-${idx}`}
-                  className="w-full h-44 rounded-2xl overflow-hidden shadow-md border border-[#d6e2e0] bg-[#091f21] shrink-0 relative group"
+                  className="w-full h-44 rounded-2xl overflow-hidden shadow-md border border-[#dfd6c7] bg-[#1c140e] shrink-0 relative group"
                 >
                   <img
                     src={photo.img}
@@ -74,9 +74,9 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
 
           {/* Center 16:9 Brand Film with thin gold frame and corner brackets */}
           <div className="lg:col-span-8 flex flex-col items-center">
-            <div className="relative w-full aspect-video rounded-2xl p-1 bg-gradient-to-tr from-[#0f3a3d] via-[#d4af37] to-[#196469] shadow-[0_25px_60px_rgba(9,31,33,0.2)]">
+            <div className="relative w-full aspect-video rounded-2xl p-1 bg-gradient-to-tr from-[#2c1c12] via-[#d4af37] to-[#5c3e21] shadow-[0_25px_60px_rgba(9,31,33,0.2)]">
               {/* Outer Golden Frame & Corner Brackets */}
-              <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#091f21]">
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#1c140e]">
                 {/* Traditional Brass / Gold Corner Brackets */}
                 <div className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#f5de9c] z-30 pointer-events-none" />
                 <div className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#f5de9c] z-30 pointer-events-none" />
@@ -99,7 +99,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
 
                   {/* Center Film Title Overlay */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 sm:p-6 pointer-events-none">
-                    <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#eed086] drop-shadow mb-2">
+                    <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-[#eed086] drop-shadow mb-2">
                       DHIVESHA SEELAI CINEMA
                     </span>
                     <h3 className="font-display text-[clamp(1.5rem,3.4vw,2.75rem)] font-medium tracking-[-0.015em] text-white drop-shadow-md leading-[1.12]">
@@ -117,7 +117,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
                       aria-label={isSoundOn ? 'Sound on, click to mute' : 'Sound off, click to play audio'}
                       className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold backdrop-blur-md border shadow-lg transition-all cursor-pointer ${
                         isSoundOn
-                          ? 'bg-[#0f3a3d]/90 border-[#e8c872] text-[#f4f7f7]'
+                          ? 'bg-[#2c1c12]/90 border-[#e8c872] text-[#faf8f5]'
                           : 'bg-black/60 border-white/20 text-white hover:bg-black/80'
                       }`}
                     >
@@ -157,7 +157,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
             <div className="mt-8 text-center">
               <button
                 onClick={onPurchaseCollection}
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase shadow-xl shadow-[#0f3a3d]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#2c1c12] hover:bg-[#165156] text-white font-semibold text-[13px] sm:text-sm tracking-[0.08em] uppercase shadow-xl shadow-[#2c1c12]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 <span>Purchase the Collection</span>
                 <ArrowRight className="w-4 h-4 text-[#e8c872]" />
@@ -175,7 +175,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
               {[...lifestylePhotos.reverse(), ...lifestylePhotos].map((photo, idx) => (
                 <div
                   key={`right-${photo.id}-${idx}`}
-                  className="w-full h-44 rounded-2xl overflow-hidden shadow-md border border-[#d6e2e0] bg-[#091f21] shrink-0 relative group"
+                  className="w-full h-44 rounded-2xl overflow-hidden shadow-md border border-[#dfd6c7] bg-[#1c140e] shrink-0 relative group"
                 >
                   <img
                     src={photo.img}

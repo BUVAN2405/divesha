@@ -60,19 +60,19 @@ export const SixMoods: React.FC<SixMoodsProps> = ({ onSelectMood }) => {
     >
       <div className="max-w-7xl mx-auto">
         {/* Compact Responsive Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#e3eceb] mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 sm:pb-6 border-b border-[#dfd6c7] mb-12">
           <div>
-            <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block mb-3">
+            <span className="font-sans text-xs uppercase tracking-[0.08em] font-semibold text-[#825f1d] block mb-3">
               The Divesha Seelai Corset Archive
             </span>
-            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+            <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
               Six Color Moods.{' '}
               <span className="text-gradient-maroon-gold">Couture Silhouettes</span>
             </h2>
           </div>
 
           <div className="sm:text-right">
-            <span className="font-sans text-xs tracking-[0.1em] uppercase text-[#6c8284] block font-medium">
+            <span className="font-sans text-xs tracking-[0.08em] uppercase text-[#575049] block font-medium">
               Pure Online Store
             </span>
           </div>
@@ -90,14 +90,18 @@ export const SixMoods: React.FC<SixMoodsProps> = ({ onSelectMood }) => {
               const isHovered = activeMood === mood.id;
 
               return (
-                <div
+                <button
                   key={mood.id}
+                  type="button"
                   onMouseEnter={() => setActiveMood(mood.id)}
                   onMouseLeave={() => setActiveMood(null)}
+                  onFocus={() => setActiveMood(mood.id)}
+                  onBlur={() => setActiveMood(null)}
                   onClick={() =>
                     onSelectMood?.(mood, MOOD_CODE_MAP[mood.id] || 'NL-001')
                   }
-                  className="group cursor-pointer flex flex-col items-center w-full max-w-[96px] sm:max-w-[108px] md:max-w-[116px] transition-transform duration-200 active:scale-95"
+                  aria-label={`Explore ${style.label} collection mood`}
+                  className="group cursor-pointer flex flex-col items-center w-full max-w-[96px] sm:max-w-[108px] md:max-w-[116px] p-1 rounded-2xl transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c1c12]"
                 >
                   {/* Glowing Squircle Card Frame matching reference screenshot */}
                   <div
@@ -126,10 +130,10 @@ export const SixMoods: React.FC<SixMoodsProps> = ({ onSelectMood }) => {
                   </div>
 
                   {/* Clean Uppercase Category Title directly underneath */}
-                  <span className="font-sans text-xs font-semibold text-[#0f2022] tracking-[0.04em] uppercase mt-2 text-center w-full truncate leading-snug group-hover:text-[#0f3a3d] transition-colors">
+                  <span className="font-sans text-xs font-semibold text-[#1c1917] tracking-[0.04em] uppercase mt-2 text-center w-full truncate leading-snug group-hover:text-[#2c1c12] transition-colors">
                     {style.label}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>

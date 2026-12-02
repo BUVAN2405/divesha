@@ -1,143 +1,24 @@
 import React, { useState } from 'react';
 import { ShoppingBag, Heart, Check, ArrowRight } from 'lucide-react';
-import { formatINR } from '../utils/sareeUtils';
-import {
-  STUDIO_LOOK_1,
-  STUDIO_LOOK_2,
-  STUDIO_LOOK_3,
-  STUDIO_LOOK_4,
-  TRADITIONAL_TEMPLATE_IMG,
-} from '../data/sareeData';
-import { CorsetProductCard } from './product/CorsetProductCard';
+import { formatPrice } from '../utils/sareeUtils';
+import { TRADITIONAL_TEMPLATE_IMG } from '../data/sareeData';
+import { getGridCatalogProducts } from '../data/catalog';
+import { CorsetProductCard, AttireProduct } from './product/CorsetProductCard';
 
-export interface AttireProduct {
-  id: string;
-  code?: string;
-  name: string;
-  subtitle: string;
-  priceINR: number;
-  priceUSD: number;
-  image: string;
-  type: 'traditional' | 'indowestern';
-  itemType: 'corset' | 'saree';
-  category: string;
-  badge?: string;
-  useExactCardAsset?: boolean;
-}
+export type { AttireProduct } from './product/CorsetProductCard';
 
-export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
-  // 1. Copper Brocade Sweetheart Corset
-  {
-    id: 'corset-1',
-    code: 'NL-001',
-    name: 'Copper Brocade Corset',
-    subtitle: 'Bespoke Metallic Zari Brocade & Draped Satin Dhoti',
-    priceINR: 6499,
-    priceUSD: 79.0,
-    image: STUDIO_LOOK_2,
-    type: 'traditional',
-    itemType: 'corset',
-    category: 'Couture Corset',
-    badge: 'Signature Atelier',
-  },
-
-  // 2. Additional Corsets (Brand's Primary Specialty)
-  {
-    id: 'corset-2',
-    code: 'NL-007',
-    name: 'Hammered Copper Gala Bustier',
-    subtitle: 'Heavy Brocade with Boned Structure & Zari Piping',
-    priceINR: 7200,
-    priceUSD: 88.0,
-    image: STUDIO_LOOK_4,
-    type: 'traditional',
-    itemType: 'corset',
-    category: 'Couture Corset',
-    badge: 'Hand-Boned Silk',
-  },
-  {
-    id: 'corset-3',
-    code: 'NL-008',
-    name: 'Sculpted Copper Bridal Bustier',
-    subtitle: 'Burnished Copper Brocade & Tulip Satin Skirt',
-    priceINR: 7800,
-    priceUSD: 95.0,
-    image: STUDIO_LOOK_2,
-    type: 'traditional',
-    itemType: 'corset',
-    category: 'Couture Corset',
-    badge: 'Bridal Edit',
-  },
-  {
-    id: 'corset-4',
-    code: 'NL-010',
-    name: 'Burnished Zari Sweetheart Corset',
-    subtitle: 'Structured Metallic Boning & Obsidian Drape',
-    priceINR: 8200,
-    priceUSD: 99.0,
-    image: STUDIO_LOOK_4,
-    type: 'traditional',
-    itemType: 'corset',
-    category: 'Couture Corset',
-    badge: 'Heirloom Gem',
-  },
-
-  // 3. Indo-Western Corset & Silhouette
-  {
-    id: 'indo-1',
-    code: 'NL-011',
-    name: 'Sculpted Corset & Tulip Dhoti',
-    subtitle: 'Copper Brocade Bustier with Midnight Draped Skirt',
-    priceINR: 14200,
-    priceUSD: 170.0,
-    image: STUDIO_LOOK_2,
-    type: 'indowestern',
-    itemType: 'corset',
-    category: 'Indo-Western Fusion',
-    badge: 'Modern Runway',
-  },
-  {
-    id: 'indo-2',
-    code: 'NL-012',
-    name: 'Obsidian Satin & Copper Bustier',
-    subtitle: 'Contemporary Structured Bustier with Draped Dhoti',
-    priceINR: 15400,
-    priceUSD: 185.0,
-    image: STUDIO_LOOK_4,
-    type: 'indowestern',
-    itemType: 'corset',
-    category: 'Indo-Western Fusion',
-    badge: 'Cocktail Gala',
-  },
-
-  // 4. Curated Heritage Sarees (Pairing with Corsets)
-  {
-    id: 'saree-1',
-    code: 'NL-014',
-    name: 'Crimson Tissue Shimmer Saree',
-    subtitle: 'Scalloped Zari Border & Hammered Brass Waist Belt',
-    priceINR: 24500,
-    priceUSD: 295.0,
-    image: STUDIO_LOOK_1,
-    type: 'traditional',
-    itemType: 'saree',
-    category: 'Curated Saree',
-    badge: 'Heirloom Saree',
-  },
-  {
-    id: 'saree-2',
-    code: 'NL-002',
-    name: 'Vermilion Off-Shoulder Tissue Saree',
-    subtitle: 'Pre-Pleated Metallic Silk Drape with Zari Edging',
-    priceINR: 26000,
-    priceUSD: 312.0,
-    image: STUDIO_LOOK_3,
-    type: 'traditional',
-    itemType: 'saree',
-    category: 'Curated Saree',
-    badge: 'Pure Silk',
-  },
-];
+export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = getGridCatalogProducts().map((p) => ({
+  id: p.id,
+  code: p.code,
+  name: p.name,
+  subtitle: p.subtitle,
+  priceINR: p.price,
+  image: p.thumbnail_url,
+  type: p.type,
+  itemType: p.itemType,
+  category: p.category,
+  badge: p.badge,
+}));
 
 interface CardActionProps {
   onAddToCart: (item: {
@@ -156,20 +37,17 @@ interface CardActionProps {
     image: string;
   }) => void;
   isWishlisted?: (id: string) => boolean;
-  currency?: 'USD' | 'INR';
 }
 
 /**
- * 1. TRADITIONAL JHAROKHA ARCH CARD (Exact User Design Layout)
+ * 1. TRADITIONAL JHAROKHA ARCH CARD
  * Features the ornate carved Indian palace arch with side pillars, lotus pedestals,
- * arched model window, editorial serif title, price, and dark bronze ADD TO CART button.
+ * arched model window, editorial serif title, INR price, and ADD TO CART button.
  */
 export const TraditionalJharokhaCard: React.FC<{
   product: AttireProduct;
-  currency: 'USD' | 'INR';
 } & CardActionProps> = ({
   product,
-  currency,
   onAddToCart,
   onSelectProduct,
   onToggleWishlist,
@@ -178,10 +56,7 @@ export const TraditionalJharokhaCard: React.FC<{
   const [added, setAdded] = useState(false);
   const wish = isWishlisted ? isWishlisted(product.id) : false;
 
-  const displayPrice =
-    currency === 'USD'
-      ? `$${product.priceUSD.toFixed(2)}`
-      : formatINR(product.priceINR);
+  const displayPrice = formatPrice(product.priceINR);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -203,7 +78,6 @@ export const TraditionalJharokhaCard: React.FC<{
     }
   };
 
-  // If this item is the flagship with the exact user card graphic
   if (product.useExactCardAsset) {
     return (
       <div className="group relative w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] aspect-[530/747] transition-transform duration-300 hover:-translate-y-2 select-none cursor-pointer">
@@ -211,7 +85,6 @@ export const TraditionalJharokhaCard: React.FC<{
           onClick={handleCardClick}
           className="relative w-full h-full drop-shadow-[0_16px_28px_rgba(72,42,16,0.18)]"
         >
-          {/* Authentic High-Res Card Artwork from User Attachment */}
           <img
             src={product.image}
             alt={product.name}
@@ -219,7 +92,6 @@ export const TraditionalJharokhaCard: React.FC<{
             referrerPolicy="no-referrer"
           />
 
-          {/* Wishlist Button Overlay */}
           {onToggleWishlist && (
             <button
               type="button"
@@ -239,15 +111,14 @@ export const TraditionalJharokhaCard: React.FC<{
             </button>
           )}
 
-          {/* Interactive Dynamic Add to Cart Button positioned right over card button */}
           <div className="absolute bottom-[6%] left-0 right-0 flex justify-center z-20 px-3 sm:px-6">
             <button
               type="button"
               onClick={handleAdd}
               className={`w-[88%] sm:w-[196px] h-[36px] sm:h-[44px] rounded-md font-sans text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95 ${
                 added
-                  ? 'bg-emerald-700 text-white'
-                  : 'bg-[#5c3e21] hover:bg-[#483018] text-[#fffdf9]'
+                  ? 'bg-[#5c3e21] text-white'
+                  : 'bg-[#2c1c12] hover:bg-[#442c16] text-[#fffdf9]'
               }`}
             >
               {added ? (
@@ -268,7 +139,6 @@ export const TraditionalJharokhaCard: React.FC<{
     );
   }
 
-  // Dynamic products (corsets, bustiers, and sarees) rendered within the Traditional ornate frame
   return (
     <div className="group relative w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] aspect-[530/747] transition-transform duration-300 hover:-translate-y-2 select-none cursor-pointer">
       <div
@@ -293,7 +163,7 @@ export const TraditionalJharokhaCard: React.FC<{
           </div>
         </div>
 
-        {/* Layer 2: Traditional Ornate Frame Overlay (maroon border, gold corners, gold bottom) */}
+        {/* Layer 2: Traditional Ornate Frame Overlay */}
         <img
           src={TRADITIONAL_TEMPLATE_IMG}
           alt="Traditional Ornate Frame"
@@ -321,23 +191,23 @@ export const TraditionalJharokhaCard: React.FC<{
           </button>
         )}
 
-        {/* Layer 3: Product Info (matching corset card deck) & CTA Button (anchored above paisley bottom border) */}
+        {/* Layer 3: Product Info & CTA Button (anchored above paisley bottom border) */}
         <div className="absolute bottom-[9%] left-[14.5%] right-[14.5%] z-20 flex flex-col items-center text-center">
           <div className="w-full px-1 flex flex-col items-center text-center">
             {product.badge && (
-              <span className="hidden sm:block text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.12em] font-bold text-[#9b7832] line-clamp-1">
+              <span className="hidden sm:block text-xs font-sans uppercase tracking-[0.08em] font-bold text-[#825f1d] line-clamp-1">
                 {product.badge}
               </span>
             )}
 
             <h3
-              className="font-display text-[12px] sm:text-[15px] font-semibold text-[#3b1116] leading-[1.2] line-clamp-2 mt-0.5"
+              className="font-display text-sm sm:text-base font-semibold text-[#1c1917] leading-[1.2] line-clamp-2 mt-0.5"
               title={product.name}
             >
               {product.name}
             </h3>
 
-            <div className="num price font-sans text-[11px] sm:text-sm font-semibold text-[#0f3a3d] my-1 sm:my-1.5">
+            <div className="num price font-sans text-xs sm:text-sm font-semibold text-[#2c1c12] my-1 sm:my-1.5">
               {displayPrice}
             </div>
           </div>
@@ -345,10 +215,10 @@ export const TraditionalJharokhaCard: React.FC<{
           <button
             type="button"
             onClick={handleAdd}
-            className={`w-full max-w-[204px] h-[30px] sm:h-[38px] rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer shadow-sm active:scale-95 ${
+            className={`w-full max-w-[204px] h-[32px] sm:h-[38px] rounded-md font-sans text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer shadow-sm active:scale-95 ${
               added
-                ? 'bg-emerald-700 text-white'
-                : 'bg-[#dba731] hover:bg-[#c9962a] text-[#2e1008]'
+                ? 'bg-[#5c3e21] text-white'
+                : 'bg-[#2c1c12] hover:bg-[#442c16] text-[#ffffff]'
             }`}
           >
             {added ? (
@@ -371,14 +241,11 @@ export const TraditionalJharokhaCard: React.FC<{
 
 /**
  * 2. INDO-WESTERN ASYMMETRIC CARD (Modern Minimalist Silhouette)
- * Contemporary asymmetric rounded card with face line-art silhouette overlay.
  */
 export const IndoWesternCard: React.FC<{
   product: AttireProduct;
-  currency: 'USD' | 'INR';
 } & CardActionProps> = ({
   product,
-  currency,
   onAddToCart,
   onSelectProduct,
   onToggleWishlist,
@@ -387,10 +254,7 @@ export const IndoWesternCard: React.FC<{
   const [added, setAdded] = useState(false);
   const wish = isWishlisted ? isWishlisted(product.id) : false;
 
-  const displayPrice =
-    currency === 'USD'
-      ? `$${product.priceUSD.toFixed(2)}`
-      : formatINR(product.priceINR);
+  const displayPrice = formatPrice(product.priceINR);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -409,21 +273,19 @@ export const IndoWesternCard: React.FC<{
   return (
     <div
       onClick={() => product.code && onSelectProduct && onSelectProduct(product.code)}
-      className="western-card w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] h-[344px] sm:h-[420px] md:h-[468px] bg-white p-3 sm:p-4 md:p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2 cursor-pointer select-none border border-[#d6e2e0]"
+      className="western-card w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] h-[344px] sm:h-[420px] md:h-[468px] bg-white p-3 sm:p-4 md:p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2 cursor-pointer select-none border border-[#dfd6c7]"
       style={{
         borderRadius: '20px 40px 40px 20px',
         boxShadow: '0 16px 28px rgba(15, 32, 34, 0.08)',
       }}
     >
-      {/* Right Column Asymmetric Accent Background Panel */}
       <div
-        className="western-card-panel absolute top-0 right-0 w-[34%] h-full bg-[#dfeae8] pointer-events-none z-[1]"
+        className="western-card-panel absolute top-0 right-0 w-[34%] h-full bg-[#efe6d6] pointer-events-none z-[1]"
         style={{
           borderRadius: '40px 0 0 40px',
         }}
       />
 
-      {/* Minimalist Line-Art Silhouette Face Overlay */}
       <svg
         className="western-face-svg absolute right-[4px] top-[25px] sm:top-[50px] w-[60px] sm:w-[95px] h-[160px] sm:h-[240px] z-[2] pointer-events-none opacity-60 sm:opacity-100"
         viewBox="0 0 100 240"
@@ -431,25 +293,24 @@ export const IndoWesternCard: React.FC<{
       >
         <path
           d="M45 15 C68 25, 78 55, 72 85 C68 102, 85 112, 82 122 C79 130, 68 130, 68 136 C74 140, 74 146, 66 150 C72 155, 68 164, 58 168 C45 174, 38 195, 42 225"
-          stroke="#1b4d50"
+          stroke="#5c3e21"
           strokeWidth="1.4"
           strokeLinecap="round"
         />
         <path
           d="M52 78 C60 75, 66 78, 70 82"
-          stroke="#1b4d50"
+          stroke="#5c3e21"
           strokeWidth="1.3"
           strokeLinecap="round"
         />
         <path
           d="M55 88 C61 90, 66 89, 69 87"
-          stroke="#1b4d50"
+          stroke="#5c3e21"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
       </svg>
 
-      {/* Wishlist Button */}
       {onToggleWishlist && (
         <button
           type="button"
@@ -462,14 +323,13 @@ export const IndoWesternCard: React.FC<{
               image: product.image,
             });
           }}
-          className="absolute top-3 sm:top-4 left-3 sm:left-4 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-[#0f3a3d] shadow-xs transition-transform active:scale-90 cursor-pointer"
+          className="absolute top-3 sm:top-4 left-3 sm:left-4 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-[#2c1c12] shadow-xs transition-transform active:scale-90 cursor-pointer"
           aria-label="Wishlist"
         >
-          <Heart className={`w-4 h-4 ${wish ? 'fill-[#0f3a3d] text-[#0f3a3d]' : ''}`} />
+          <Heart className={`w-4 h-4 ${wish ? 'fill-[#2c1c12] text-[#2c1c12]' : ''}`} />
         </button>
       )}
 
-      {/* Model Image with Asymmetric Offset */}
       <img
         className="card-image relative z-[3] w-[76%] h-[176px] sm:h-[232px] md:h-[280px] object-cover rounded-[10px] sm:rounded-[14px] shadow-xs"
         src={product.image}
@@ -477,17 +337,16 @@ export const IndoWesternCard: React.FC<{
         referrerPolicy="no-referrer"
       />
 
-      {/* Card Details */}
       <div className="card-details relative z-[3] mt-3 sm:mt-4 flex flex-col items-start text-left">
         {product.badge && (
-          <span className="hidden sm:block text-xs font-sans uppercase tracking-[0.12em] font-semibold text-[#9b7832] line-clamp-1">
+          <span className="hidden sm:block text-xs font-sans uppercase tracking-[0.08em] font-semibold text-[#825f1d] line-clamp-1">
             {product.badge}
           </span>
         )}
-        <h3 className="font-sans text-[13px] sm:text-base font-semibold text-[#0f2022] line-clamp-1 mt-1">
+        <h3 className="font-sans text-[13px] sm:text-base font-semibold text-[#1c1917] line-clamp-1 mt-1">
           {product.name}
         </h3>
-        <div className="num price font-sans text-xs sm:text-sm font-medium text-[#3c5254] my-1">
+        <div className="num price font-sans text-xs sm:text-sm font-medium text-[#575049] my-1">
           {displayPrice}
         </div>
         <button
@@ -495,8 +354,8 @@ export const IndoWesternCard: React.FC<{
           onClick={handleAdd}
           className={`btn-cta mt-1 min-h-[40px] sm:min-h-[44px] px-3 sm:px-6 py-2 rounded-full text-xs font-sans font-semibold tracking-[0.06em] transition-all cursor-pointer flex items-center gap-2 ${
             added
-              ? 'bg-[#0f3a3d] text-white border border-[#0f3a3d]'
-              : 'border border-[#0f3a3d] text-[#0f3a3d] hover:bg-[#0f3a3d] hover:text-white'
+              ? 'bg-[#2c1c12] text-white border border-[#2c1c12]'
+              : 'border border-[#2c1c12] text-[#2c1c12] hover:bg-[#2c1c12] hover:text-white'
           }`}
         >
           {added ? (
@@ -518,11 +377,10 @@ export const IndoWesternCard: React.FC<{
 
 /**
  * Main Showcase Section: Divesha Seelai Silhouette Gallery
- * Focus: Mainly Corsets with Curated Sarees for Pairing
+ * Restores the bespoke Corset & Traditional Jharokha arch card showcase.
  */
 export const AttireShowcaseCards: React.FC<CardActionProps> = (props) => {
   const [filter, setFilter] = useState<'all' | 'corset' | 'saree'>('all');
-  const [currency, setCurrency] = useState<'USD' | 'INR'>('USD');
 
   const filtered = ATTIRE_SHOWCASE_PRODUCTS.filter((p) => {
     if (filter === 'all') return true;
@@ -534,88 +392,66 @@ export const AttireShowcaseCards: React.FC<CardActionProps> = (props) => {
   return (
     <section
       id="attire-showcase"
-      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 border-t border-[#e5dfd5] relative overflow-hidden"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-14 lg:py-24 px-4 md:px-6 lg:px-8 border-t border-[#dfd6c7] relative overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Editorial Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white border border-[#cddcd9] text-[#0f3a3d] text-xs font-semibold tracking-[0.12em] uppercase mb-3 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white border border-[#dfd6c7] text-[#2c1c12] text-xs font-semibold tracking-[0.08em] uppercase mb-3 shadow-xs">
             <span>Specialty Atelier</span>
-            <span className="w-1 h-1 rounded-full bg-[#9b7832]" />
+            <span className="w-1 h-1 rounded-full bg-[#825f1d]" aria-hidden="true" />
             <span>Mainly Corsets & Handcrafted Sarees</span>
           </div>
 
-          <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#0f2022]">
+          <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.18] text-[#1c1917]">
             Traditional Attire & Modern Corsetry
           </h2>
 
-          <p className="mt-4 font-serif italic text-base sm:text-lg text-[#3c5254] leading-[1.65] max-w-[65ch] mx-auto">
+          <p className="mt-4 font-serif italic text-base sm:text-lg text-[#575049] leading-[1.65] max-w-[65ch] mx-auto">
             Signature boned corsets, hand-embroidered bustiers, and heirloom Kanchipuram silk drapes.
           </p>
 
-          {/* Controls: Filter Pills & Currency Selector */}
+          {/* Controls: Filter Pills */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            {/* Filter Pills: Corset, Saree, All */}
-            <div className="inline-flex items-center gap-1 p-1 bg-white/90 backdrop-blur-md rounded-full border border-[#c7d8d6] shadow-xs">
+            <div className="inline-flex items-center gap-1 p-1 bg-white/90 backdrop-blur-md rounded-full border border-[#d6cbb8] shadow-xs">
               <button
+                type="button"
                 onClick={() => setFilter('all')}
-                className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                   filter === 'all'
-                    ? 'bg-[#0f3a3d] text-white shadow-xs'
-                    : 'text-[#3c5254] hover:text-[#0f2022]'
+                    ? 'bg-[#2c1c12] text-white shadow-xs'
+                    : 'text-[#575049] hover:text-[#1c1917]'
                 }`}
               >
                 All
               </button>
               <button
+                type="button"
                 onClick={() => setFilter('corset')}
-                className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                   filter === 'corset'
-                    ? 'bg-[#0f3a3d] text-white shadow-xs'
-                    : 'text-[#3c5254] hover:text-[#0f2022]'
+                    ? 'bg-[#2c1c12] text-white shadow-xs'
+                    : 'text-[#575049] hover:text-[#1c1917]'
                 }`}
               >
                 Corset
               </button>
               <button
+                type="button"
                 onClick={() => setFilter('saree')}
-                className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                   filter === 'saree'
-                    ? 'bg-[#0f3a3d] text-white shadow-xs'
-                    : 'text-[#3c5254] hover:text-[#0f2022]'
+                    ? 'bg-[#2c1c12] text-white shadow-xs'
+                    : 'text-[#575049] hover:text-[#1c1917]'
                 }`}
               >
                 Saree
               </button>
             </div>
-
-            {/* Currency Selector ($ / ₹) */}
-            <div className="num inline-flex items-center gap-1 p-1 bg-white/90 backdrop-blur-md rounded-full border border-[#c7d8d6] shadow-xs text-xs font-semibold">
-              <button
-                onClick={() => setCurrency('USD')}
-                className={`min-h-[40px] px-3 py-2 rounded-full transition-colors cursor-pointer ${
-                  currency === 'USD'
-                    ? 'bg-[#0f3a3d] text-white'
-                    : 'text-[#3c5254] hover:text-[#0f2022]'
-                }`}
-              >
-                USD ($)
-              </button>
-              <button
-                onClick={() => setCurrency('INR')}
-                className={`min-h-[40px] px-3 py-2 rounded-full transition-colors cursor-pointer ${
-                  currency === 'INR'
-                    ? 'bg-[#0f3a3d] text-white'
-                    : 'text-[#3c5254] hover:text-[#0f2022]'
-                }`}
-              >
-                INR (₹)
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* Product Cards Grid / Flex Showcase: 2x2 layout on mobile, flex on desktop */}
+        {/* Product Cards Grid / Flex Showcase: 2 columns on mobile, flex showcase on desktop */}
         <div className="grid grid-cols-2 md:flex md:flex-wrap md:items-center md:justify-center gap-3 sm:gap-6 md:gap-8 justify-items-center">
           {filtered.map((item) => {
             if (item.itemType === 'corset') {
@@ -623,7 +459,6 @@ export const AttireShowcaseCards: React.FC<CardActionProps> = (props) => {
                 <CorsetProductCard
                   key={item.id}
                   product={item}
-                  currency={currency}
                   {...props}
                 />
               );
@@ -632,7 +467,6 @@ export const AttireShowcaseCards: React.FC<CardActionProps> = (props) => {
               <TraditionalJharokhaCard
                 key={item.id}
                 product={item}
-                currency={currency}
                 {...props}
               />
             );

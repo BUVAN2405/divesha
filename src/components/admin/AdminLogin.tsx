@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Mail, ArrowRight, ShieldCheck, KeyRound, Sparkles } from 'lucide-react';
+import { Lock, Mail, ArrowRight, KeyRound } from 'lucide-react';
 import { getSupabase, isSupabaseConnected } from '../../services/supabase';
 
 interface AdminLoginProps {
@@ -38,23 +38,33 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         }
 
         if (data?.user?.email) {
+          sessionStorage.setItem('NOOLAM_ADMIN_LOGGED_IN', 'true');
+          sessionStorage.setItem('NOOLAM_ADMIN_EMAIL', data.user.email);
           onLoginSuccess(data.user.email);
           return;
         }
       }
 
-      // Demo Admin Bypass (When Supabase Auth is not yet configured or for client preview)
+      const envAdminEmail = ((import.meta.env.VITE_ADMIN_EMAIL as string) || '').trim().toLowerCase();
+      const envAdminPass = (import.meta.env.VITE_ADMIN_PASSCODE as string) || '';
+
       if (
-        (email.trim().toLowerCase() === 'admin@noolam.com' && password === 'noolam1924') ||
-        (!supabaseConnected && password.length >= 4)
+        envAdminEmail &&
+        envAdminPass &&
+        email.trim().toLowerCase() === envAdminEmail &&
+        password === envAdminPass
       ) {
-        localStorage.setItem('NOOLAM_ADMIN_LOGGED_IN', 'true');
-        localStorage.setItem('NOOLAM_ADMIN_EMAIL', email.trim() || 'atelier@noolam.com');
-        onLoginSuccess(email.trim() || 'atelier@noolam.com');
+        sessionStorage.setItem('NOOLAM_ADMIN_LOGGED_IN', 'true');
+        sessionStorage.setItem('NOOLAM_ADMIN_EMAIL', email.trim());
+        onLoginSuccess(email.trim());
         return;
       }
 
-      setErrorMsg('Invalid credentials. Use admin@noolam.com with password noolam1924, or configure Supabase Auth.');
+      setErrorMsg(
+        supabaseConnected
+          ? 'Invalid admin credentials. Please verify your Supabase Auth email and password.'
+          : 'Admin authentication requires Supabase Auth or configured environment credentials.'
+      );
     } catch (err: any) {
       setErrorMsg(err.message || 'Login failed');
     } finally {
@@ -62,17 +72,12 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
     }
   };
 
-  const handleDemoFill = () => {
-    setEmail('admin@noolam.com');
-    setPassword('noolam1924');
-  };
-
   return (
-    <div className="min-h-screen bg-[#091f21] flex flex-col justify-center items-center p-4 sm:p-6 text-[#eef5f4]">
+    <div className="min-h-screen bg-[#1c140e] flex flex-col justify-center items-center p-4 sm:p-6 text-[#eef5f4]">
       <div className="w-full max-w-sm sm:max-w-md bg-[#0f2c2f] rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#1e4d52] shadow-2xl space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#165156] text-white flex items-center justify-center mx-auto shadow-lg shadow-[#091f21]/50">
+          <div className="w-12 h-12 rounded-2xl bg-[#165156] text-white flex items-center justify-center mx-auto shadow-lg shadow-[#1c140e]/50">
             <Lock className="w-6 h-6" />
           </div>
           <span className="text-xs font-sans tracking-[0.12em] uppercase text-[#d4af37] font-semibold block">
@@ -108,14 +113,14 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-[#70918f] absolute left-4 top-3.5" />
-              <input
-                required
-                type="email"
-                placeholder="client@noolam.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full min-h-[44px] pl-12 pr-4 py-2 sm:py-3 rounded-xl bg-[#091f21] border border-[#24595e] text-sm text-white placeholder-[#5c7c7a] focus:outline-none focus:border-[#d4af37]"
-              />
+                <input
+                  required
+                  type="email"
+                  placeholder="atelier-admin@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full min-h-[44px] pl-12 pr-4 py-2 sm:py-3 rounded-xl bg-[#1c140e] border border-[#24595e] text-sm text-white placeholder-[#5c7c7a] focus:outline-none focus:border-[#d4af37]"
+                />
             </div>
           </div>
 
@@ -131,7 +136,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 placeholder="••••••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full min-h-[44px] pl-12 pr-4 py-2 sm:py-3 rounded-xl bg-[#091f21] border border-[#24595e] text-sm text-white placeholder-[#5c7c7a] focus:outline-none focus:border-[#d4af37]"
+                className="w-full min-h-[44px] pl-12 pr-4 py-2 sm:py-3 rounded-xl bg-[#1c140e] border border-[#24595e] text-sm text-white placeholder-[#5c7c7a] focus:outline-none focus:border-[#d4af37]"
               />
             </div>
           </div>
@@ -139,7 +144,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-[44px] py-3 px-6 rounded-xl bg-[#165156] hover:bg-[#1e6a70] text-white font-semibold text-xs tracking-[0.1em] uppercase transition-all shadow-lg shadow-[#091f21]/50 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full min-h-[44px] py-3 px-6 rounded-xl bg-[#165156] hover:bg-[#1e6a70] text-white font-semibold text-xs tracking-[0.1em] uppercase transition-all shadow-lg shadow-[#1c140e]/50 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <span>Verifying Credentials...</span>
@@ -151,18 +156,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             )}
           </button>
         </form>
-
-        {/* Quick Demo Fill Button */}
-        <div className="pt-3 text-center border-t border-[#1c464a]">
-          <button
-            type="button"
-            onClick={handleDemoFill}
-            className="min-h-[44px] text-xs text-[#d4af37] hover:underline flex items-center justify-center gap-2 mx-auto font-medium cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Use Demo Admin Access (admin@noolam.com)</span>
-          </button>
-        </div>
 
         {/* Back to Store */}
         <div className="text-center pt-1">

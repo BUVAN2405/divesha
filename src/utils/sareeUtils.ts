@@ -49,15 +49,18 @@ export function calculateBundlePrice(items: LookItem[]): {
 }
 
 /**
- * Formats a number to Indian Rupee representation (e.g., ₹1,45,000)
+ * Formats a number in Indian Rupee currency (e.g., ₹24,500)
  */
-export function formatINR(amount: number): string {
+export function formatPrice(amount: number): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+/** @deprecated Use formatPrice instead */
+export const formatINR = formatPrice;
 
 /**
  * Calculates cart totals including free shipping threshold and 5% GST on luxury handlooms

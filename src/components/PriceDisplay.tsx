@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatPrice } from '../utils/sareeUtils';
 
 interface HeroPriceProps {
   amount: number;
@@ -7,30 +8,32 @@ interface HeroPriceProps {
 }
 
 /**
- * Formats large display / product prices with a smaller (0.55em), weight-500,
- * cap-height-aligned INR currency unit and strict lining tabular numerals.
+ * Formats large display / product prices with a smaller, cap-height-aligned INR
+ * currency unit and strict lining tabular numerals powered by formatPrice().
  */
 export const HeroPrice: React.FC<HeroPriceProps> = ({
   amount,
   className = '',
   style,
 }) => {
-  const formattedDigits = new Intl.NumberFormat('en-IN', {
-    maximumFractionDigits: 0,
-  }).format(amount);
+  const formatted = formatPrice(amount);
+  const hasRupee = formatted.startsWith('₹');
+  const digits = hasRupee ? formatted.slice(1).trim() : formatted;
 
   return (
     <span
       style={style}
       className={`font-sans tabular-nums lining-nums inline-flex items-start leading-none whitespace-nowrap ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="text-[0.55em] font-medium leading-[1.3] mr-1 select-none"
-      >
-        ₹
-      </span>
-      <span>{formattedDigits}</span>
+      {hasRupee && (
+        <span
+          aria-hidden="true"
+          className="text-[0.6em] font-medium leading-[1.3] mr-1 select-none"
+        >
+          ₹
+        </span>
+      )}
+      <span>{digits}</span>
     </span>
   );
 };

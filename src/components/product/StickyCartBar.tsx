@@ -61,7 +61,7 @@ export const StickyCartBar: React.FC<StickyCartBarProps> = ({
             />
             <span
               className={`hidden min-[400px]:inline text-xs font-semibold whitespace-nowrap ${
-                theme.isDark ? 'text-emerald-400' : 'text-emerald-700'
+                theme.isDark ? 'text-[#e8c872]' : 'text-[#5c3e21]'
               }`}
             >
               Free Express
@@ -71,16 +71,20 @@ export const StickyCartBar: React.FC<StickyCartBarProps> = ({
 
         {/* Right: Action Buttons */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* WhatsApp Direct Inquire Button */}
+          {/* WhatsApp Direct Inquire Outline Secondary Button */}
           <button
             type="button"
             onClick={onWhatsAppOrder}
-            title="Inquire or Order via WhatsApp"
-            className="w-11 h-11 md:w-auto md:px-4 min-w-[44px] min-h-[44px] rounded-full bg-[#25D366] hover:bg-[#1ebd5b] text-white flex items-center justify-center md:gap-2 transition-all shadow-xs cursor-pointer active:scale-95 shrink-0"
+            title="Order on WhatsApp"
+            className={`w-11 h-11 md:w-auto md:px-4 min-w-[44px] min-h-[44px] rounded-full border-2 flex items-center justify-center md:gap-2 transition-colors cursor-pointer active:scale-95 shrink-0 ${
+              theme.isDark
+                ? 'border-[#c59747] text-[#f0d48a] hover:bg-[#5c3e21] hover:text-white hover:border-[#5c3e21]'
+                : 'border-[var(--whatsapp)] text-[var(--whatsapp)] bg-white hover:bg-[var(--whatsapp)] hover:text-white'
+            }`}
             aria-label="Order on WhatsApp"
           >
-            <MessageCircle className="w-5 h-5 fill-current shrink-0" />
-            <span className="hidden md:inline text-xs font-semibold uppercase tracking-[0.08em] whitespace-nowrap">
+            <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span className="hidden md:inline text-xs font-semibold uppercase tracking-[0.06em] whitespace-nowrap">
               WhatsApp
             </span>
           </button>
@@ -90,7 +94,7 @@ export const StickyCartBar: React.FC<StickyCartBarProps> = ({
             type="button"
             onClick={onAddToCart}
             style={{
-              backgroundColor: isAdded ? '#047857' : theme.primaryBtnBg,
+              backgroundColor: isAdded ? '#5c3e21' : theme.primaryBtnBg,
               color: isAdded ? '#ffffff' : theme.primaryBtnText,
             }}
             className="min-h-[44px] px-3 min-[380px]:px-4 sm:px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.08em] shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 shrink-0"

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Heart, ShoppingBag, MapPin, Menu, X, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Heart, ShoppingBag, Menu, X, User } from 'lucide-react';
 
 interface NavbarProps {
   wishlistCount: number;
@@ -11,36 +11,129 @@ interface NavbarProps {
   onNavigateToHome?: () => void;
 }
 
+const NAV_LINKS: Array<{ label: string; href: string }> = [
+  { label: 'Collections', href: '#archive' },
+  { label: 'Sarees', href: '#the-rack' },
+  { label: 'Corsets', href: '#attire-showcase' },
+  { label: 'Look Book', href: '#try-the-look' },
+  { label: 'Contact', href: '#footer' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
   wishlistCount,
   bagCount,
   onOpenWishlist,
   onOpenBag,
-  onOpenStoreVisit: _onOpenStoreVisit,
-  onNavigateToAdmin,
+  onOpenStoreVisit,
   onNavigateToHome,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState<string>('#archive');
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeDrawerButtonRef = useRef<HTMLButtonElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
 
-  // Essential shopping and styling section links only
-  const navLinks = [
-    { label: 'Corsets', href: '#attire-showcase' },
-    { label: 'Sarees', href: '#the-rack' },
-    { label: 'Lookbook', href: '#try-the-look' },
-    { label: 'Archive', href: '#archive' },
-  ];
-
-  // Close menu on Escape key press
+  // Track visible section so desktop & mobile links reflect current scroll position
   useEffect(() => {
+    const sectionSelectors = NAV_LINKS.map((link) => link.href);
+    const elements = sectionSelectors
+      .map((href) => {
+        const id = href.replace('#', '');
+        const el: Element | null =
+          document.getElementById(id) ||
+          (id === 'footer' ? document.querySelector('footer') : null);
+        return el ? { href, el } : null;
+      })
+      .filter((item): item is { href: string; el: Element } => item !== null);
+
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const matched = elements.find((item) => item.el === visible[0].target);
+          if (matched) setActiveNav(matched.href);
+        }
+      },
+      { rootMargin: '-30% 0px -50% 0px', threshold: [0.1, 0.35] }
+    );
+
+    elements.forEach((item) => observer.observe(item.el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Manage mobile drawer Escape key, focus trap, and focus restoration
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => {
+      closeDrawerButtonRef.current?.focus();
+    }, 10);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isMenuOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         setIsMenuOpen(false);
+        return;
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusable = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      if (menuButtonRef.current && document.contains(menuButtonRef.current)) {
+        menuButtonRef.current.focus();
+      } else {
+        previousFocus?.focus?.();
+      }
+    };
   }, [isMenuOpen]);
+
+  // Close Account popover on Escape or outside click
+  useEffect(() => {
+    if (!isAccountOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setIsAccountOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsAccountOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isAccountOpen]);
 
   const handleBrandClick = (e: React.MouseEvent) => {
     if (onNavigateToHome) {
@@ -53,15 +146,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
+    setActiveNav(href);
     const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
+    const element =
+      document.getElementById(targetId) ||
+      (targetId === 'footer' ? document.querySelector('footer') : null);
 
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     } else if (onNavigateToHome) {
       onNavigateToHome();
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
+      window.setTimeout(() => {
+        const el =
+          document.getElementById(targetId) ||
+          (targetId === 'footer' ? document.querySelector('footer') : null);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
@@ -71,21 +169,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* Backdrop overlay when menu is open on any screen size */}
-      {isMenuOpen && (
-        <div
-          onClick={() => setIsMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-black/15 backdrop-blur-[2px] transition-opacity animate-in fade-in duration-200"
-          aria-hidden="true"
-        />
-      )}
-
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 sm:h-[72px] w-full bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-[0_2px_14px_rgba(28,25,23,0.05)]">
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 sm:h-[72px] w-full rounded-none bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-[0_2px_14px_rgba(28,25,23,0.05)]">
         <nav
           aria-label="Main Navigation"
-          className="max-w-7xl mx-auto h-full flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8 rounded-none w-full transition-all"
+          className="max-w-7xl mx-auto h-full flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 rounded-none w-full"
         >
-          {/* Brand Zone: Navigates to home page on click with logo & luxury typography */}
+          {/* Left: Brand Logo */}
           <a
             href="/"
             onClick={handleBrandClick}
@@ -98,77 +187,197 @@ export const Navbar: React.FC<NavbarProps> = ({
               alt="Divesha Seelai Emblem"
               className="h-11 w-11 sm:h-12 sm:w-12 rounded-md object-contain bg-[#f7e5cf] border border-[#dfd6c7]/80 shrink-0 shadow-2xs"
             />
-            <span className="font-display font-medium sm:font-semibold text-[20px] sm:text-2xl lg:text-[26px] tracking-[0.12em] text-[#0f3a3d] group-hover:text-[#17595e] transition-colors leading-none select-none">
+            <span className="font-display font-medium sm:font-semibold text-[20px] sm:text-2xl lg:text-[26px] tracking-[0.06em] text-[#2c1c12] group-hover:text-[#442c16] transition-colors leading-none select-none">
               Divesha Seelai
             </span>
           </a>
 
-          {/* Action Controls - Visible in ALL Views */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Wishlist Button */}
+          {/* Center: Desktop Links (>= 1024px) */}
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeNav === link.href;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative inline-flex items-center min-h-[44px] px-1 text-sm font-medium tracking-[0.04em] transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[#2c1c12]'
+                        : 'text-[#575049] hover:text-[#2c1c12]'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 right-0 bottom-1.5 h-[2px] bg-[var(--brand-accent)] transition-transform duration-200 origin-left ${
+                        isActive ? 'scale-x-100' : 'scale-x-0'
+                      }`}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Right: Utility Icon Buttons (44x44px touch targets) + Mobile Hamburger (< 1024px) */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
+              type="button"
               onClick={onOpenWishlist}
               aria-label={`Wishlist, ${wishlistCount} items`}
-              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#ebf2f1] text-[#354c4e] hover:text-[#0f3a3d] transition-colors shrink-0 cursor-pointer"
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#f5efe6] text-[#4a433b] hover:text-[#2c1c12] transition-colors shrink-0 cursor-pointer"
             >
-              <Heart className="w-5 h-5 stroke-[1.8]" />
+              <Heart className="w-5 h-5 stroke-[1.8]" aria-hidden="true" />
               {wishlistCount > 0 && (
-                <span className="num absolute top-0 right-0 flex items-center justify-center min-w-[20px] h-[20px] text-xs font-semibold leading-none text-white bg-[#0f3a3d] rounded-full px-1 shadow-xs">
+                <span className="num absolute top-0.5 right-0.5 flex items-center justify-center min-w-[18px] h-[18px] text-xs font-semibold leading-none text-white bg-[#2c1c12] rounded-full px-1 shadow-xs">
                   {wishlistCount}
                 </span>
               )}
             </button>
 
-            {/* Bag Button */}
             <button
+              type="button"
               onClick={onOpenBag}
-              aria-label={`Shopping Bag, ${bagCount} items`}
-              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#ebf2f1] text-[#354c4e] hover:text-[#0f3a3d] transition-colors shrink-0 cursor-pointer"
+              aria-label={`Shopping Cart, ${bagCount} items`}
+              className="relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#f5efe6] text-[#4a433b] hover:text-[#2c1c12] transition-colors shrink-0 cursor-pointer"
             >
-              <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
+              <ShoppingBag className="w-5 h-5 stroke-[1.8]" aria-hidden="true" />
               {bagCount > 0 && (
-                <span className="num absolute top-0 right-0 flex items-center justify-center min-w-[20px] h-[20px] text-xs font-semibold leading-none text-white bg-[#0f3a3d] rounded-full px-1 shadow-xs">
+                <span className="num absolute top-0.5 right-0.5 flex items-center justify-center min-w-[18px] h-[18px] text-xs font-semibold leading-none text-white bg-[#2c1c12] rounded-full px-1 shadow-xs">
                   {bagCount}
                 </span>
               )}
             </button>
 
-            {/* Hamburger Menu Toggle (Visible in ALL views: Mobile, Tablet & Desktop) */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMenuOpen}
-              className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all shrink-0 cursor-pointer ${isMenuOpen
-                ? 'bg-[#0f3a3d] text-white shadow-xs'
-                : 'hover:bg-[#ebf2f1] text-[#354c4e] hover:text-[#0f3a3d]'
+            {/* Account Button + Quick Concierge Popover */}
+            <div ref={accountMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsAccountOpen((prev) => !prev)}
+                aria-label="Account and saved atelier preferences"
+                aria-expanded={isAccountOpen}
+                aria-haspopup="menu"
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors shrink-0 cursor-pointer ${
+                  isAccountOpen
+                    ? 'bg-[#f5efe6] text-[#2c1c12]'
+                    : 'hover:bg-[#f5efe6] text-[#4a433b] hover:text-[#2c1c12]'
                 }`}
+              >
+                <User className="w-5 h-5 stroke-[1.8]" aria-hidden="true" />
+              </button>
+
+              {isAccountOpen && (
+                <div
+                  role="menu"
+                  aria-label="Account menu"
+                  className="absolute right-0 mt-2 w-60 rounded-xl bg-white border border-[#dfd6c7] shadow-xl p-3 flex flex-col gap-1.5 z-50 text-sm text-[#1c1917]"
+                >
+                  <div className="px-2.5 py-1.5 border-b border-[#dfd6c7]/70">
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#825f1d]">
+                      Atelier Client
+                    </p>
+                    <p className="text-sm text-[#575049]">Saved wardrobe & concierge</p>
+                  </div>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAccountOpen(false);
+                      onOpenWishlist();
+                    }}
+                    className="min-h-[44px] px-2.5 rounded-lg text-left hover:bg-[#f5efe6] text-[#1c1917] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Saved Wishlist</span>
+                    <span className="num text-xs font-semibold text-[#2c1c12]">{wishlistCount}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAccountOpen(false);
+                      onOpenBag();
+                    }}
+                    className="min-h-[44px] px-2.5 rounded-lg text-left hover:bg-[#f5efe6] text-[#1c1917] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Shopping Bag</span>
+                    <span className="num text-xs font-semibold text-[#2c1c12]">{bagCount}</span>
+                  </button>
+                  {onOpenStoreVisit && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsAccountOpen(false);
+                        onOpenStoreVisit();
+                      }}
+                      className="min-h-[44px] px-2.5 rounded-lg text-left hover:bg-[#f5efe6] text-[#2c1c12] font-medium cursor-pointer"
+                    >
+                      Book Atelier Fitting
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Hamburger Toggle (< 1024px) */}
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              className={`lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors shrink-0 cursor-pointer ${
+                isMenuOpen
+                  ? 'bg-[#2c1c12] text-white shadow-xs'
+                  : 'hover:bg-[#f5efe6] text-[#4a433b] hover:text-[#2c1c12]'
+              }`}
             >
               {isMenuOpen ? (
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" />
+                <Menu className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Navigation Dropdown Menu Card Only: Overlaid cleanly on top-right below navbar */}
+      {/* Full-Height Accessible Drawer (< 1024px) */}
       {isMenuOpen && (
-        <div className="fixed top-16 sm:top-[72px] left-0 right-0 z-50 pointer-events-none">
-          <div className="max-w-7xl mx-auto flex justify-end px-4 sm:px-6 lg:px-8">
-            <div
-              ref={menuRef}
-              className="pointer-events-auto mt-2 w-[264px] sm:w-[288px] bg-white/98 backdrop-blur-md rounded-xl border border-[#dfd6c7] shadow-2xl p-4 flex flex-col gap-2 text-xs tracking-[0.08em] uppercase font-medium text-[#2c4345] animate-in fade-in slide-in-from-top-2 duration-200"
-            >
-              {/* Header Title inside Dropdown */}
-              <div className="flex items-center justify-between pb-2 border-b border-[#e3eceb]">
-                <span className="text-xs font-sans normal-case tracking-normal text-[#6c8284]">
-                  Corsets & Sarees
+        <div className="lg:hidden fixed inset-0 z-50">
+          <div
+            onClick={() => setIsMenuOpen(false)}
+            className="fixed inset-0 bg-black/35 backdrop-blur-[2px]"
+            aria-hidden="true"
+          />
+
+          <div
+            ref={drawerRef}
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Drawer"
+            className="fixed inset-y-0 right-0 w-full max-w-xs sm:max-w-sm h-dvh bg-[#faf8f5] border-l border-[#dfd6c7] shadow-2xl flex flex-col justify-between p-6 overflow-y-auto"
+          >
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#dfd6c7]">
+                <span className="font-display text-xl font-semibold text-[#2c1c12]">
+                  Divesha Seelai
                 </span>
+                <button
+                  ref={closeDrawerButtonRef}
+                  type="button"
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-label="Close navigation drawer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#f5efe6] text-[#1c1917] hover:bg-[#2c1c12] hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
               </div>
 
-              {/* Home shortcut button */}
               {onNavigateToHome && (
                 <a
                   href="/"
@@ -177,51 +386,56 @@ export const Navbar: React.FC<NavbarProps> = ({
                     e.preventDefault();
                     onNavigateToHome();
                   }}
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#ebf2f1] text-[#0f3a3d] font-semibold hover:bg-[#dce8e6] transition-colors flex items-center justify-between group cursor-pointer text-xs tracking-[0.08em]"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#f5efe6] text-[#2c1c12] text-sm font-semibold hover:bg-[#f5efe6] transition-colors flex items-center justify-between cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
-                    <span>← Home</span>
-                  </span>
-                  <span className="text-xs text-[#9b7832] font-medium tracking-[0.1em] uppercase">
-                    Store
+                  <span>Storefront Home</span>
+                  <span className="text-xs uppercase tracking-[0.06em] text-[#825f1d]">
+                    Atelier
                   </span>
                 </a>
               )}
 
-              {/* Navigation Links Grid (Single column across all devices) */}
-              <div className="grid grid-cols-1 gap-1 py-1">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="min-h-[44px] px-3 py-2 rounded-xl hover:bg-[#eff5f4] hover:text-[#0f3a3d] transition-colors flex items-center justify-between group cursor-pointer text-[13px]"
-                  >
-                    <span className="group-hover:translate-x-0.5 transition-transform tracking-[0.08em] font-medium">
-                      {link.label}
-                    </span>
-                    <span className="text-xs text-[#b8903e] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
-                      →
-                    </span>
-                  </a>
-                ))}
-              </div>
+              <nav aria-label="Mobile sections" className="flex flex-col gap-1.5">
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeNav === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`min-h-[44px] px-4 py-3 rounded-xl flex items-center justify-between text-base font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#f5efe6] text-[#2c1c12] border-l-4 border-[var(--brand-accent)]'
+                          : 'text-[#1c1917] hover:bg-[#f5efe6] hover:text-[#2c1c12]'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <span aria-hidden="true" className="text-sm text-[#825f1d]">
+                        →
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
 
-              {/* Quick Actions Footer */}
-              {onNavigateToAdmin && (
-                <div className="border-t border-[#e3eceb] pt-2">
-                  <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      onNavigateToAdmin();
-                    }}
-                    className="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold tracking-[0.08em] uppercase text-[#0f3a3d] bg-[#ebf2f1] hover:bg-[#dce8e6] transition-colors cursor-pointer shadow-2xs"
-                  >
-                    <SlidersHorizontal className="w-4 h-4" />
-                    <span>Admin Access</span>
-                  </button>
-                </div>
+            <div className="pt-6 border-t border-[#dfd6c7] flex flex-col gap-2">
+              {onOpenStoreVisit && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    onOpenStoreVisit();
+                  }}
+                  className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#2c1c12] text-white text-sm font-medium hover:bg-[#442c16] transition-colors cursor-pointer"
+                >
+                  Book Atelier Fitting
+                </button>
               )}
+              <p className="text-xs text-[#575049]">
+                Couture corsets & heritage handloom sarees
+              </p>
             </div>
           </div>
         </div>

@@ -25,6 +25,7 @@ import { AdminPanel } from './components/admin/AdminPanel';
 import { LookBundle, MoodItem, BRIDAL_CRIMSON_IMG } from './data/sareeData';
 import { CartItem, RackItem, productToRackItem } from './utils/sareeUtils';
 import { Product, Order } from './types/supabase';
+import { PRODUCT_THEMES } from './types/theme';
 import { fetchProducts } from './services/productService';
 import { fetchOrders } from './services/orderService';
 import { getSupabase, INITIAL_PRODUCTS } from './services/supabase';
@@ -51,19 +52,36 @@ export default function App() {
     }
   };
 
+  // Dynamic robots noindex protection for /admin routes
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const isAdminRoute = currentPath === '/admin' || currentPath.startsWith('/admin/');
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (isAdminRoute) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.name = 'robots';
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = 'noindex, nofollow';
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+  }, [currentPath]);
+
   // Database Products & Orders State
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loadingInitial, setLoadingInitial] = useState(true);
 
-  // Admin Auth State
+  // Admin Auth State (verified via sessionStorage/Supabase Auth, never unauthenticated demo localStorage)
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('NOOLAM_ADMIN_LOGGED_IN') === 'true';
+    return sessionStorage.getItem('NOOLAM_ADMIN_LOGGED_IN') === 'true';
   });
   const [adminUserEmail, setAdminUserEmail] = useState<string>(() => {
     if (typeof window === 'undefined') return '';
-    return localStorage.getItem('NOOLAM_ADMIN_EMAIL') || 'client@noolam.com';
+    return sessionStorage.getItem('NOOLAM_ADMIN_EMAIL') || '';
   });
 
   // Load products & orders from Supabase / Local storage on mount
@@ -245,6 +263,8 @@ export default function App() {
 
   // Admin Logout
   const handleAdminLogout = async () => {
+    sessionStorage.removeItem('NOOLAM_ADMIN_LOGGED_IN');
+    sessionStorage.removeItem('NOOLAM_ADMIN_EMAIL');
     localStorage.removeItem('NOOLAM_ADMIN_LOGGED_IN');
     localStorage.removeItem('NOOLAM_ADMIN_EMAIL');
     const supabase = getSupabase();
@@ -252,6 +272,7 @@ export default function App() {
       await supabase.auth.signOut();
     }
     setIsAdminLoggedIn(false);
+    setAdminUserEmail('');
   };
 
   // 1. ROUTE: /admin
@@ -305,13 +326,12 @@ export default function App() {
         )
     );
 
+    const pageTheme = isCorsetRoute ? PRODUCT_THEMES.western : PRODUCT_THEMES.sandstone;
+
     return (
       <div
-        className={`min-h-screen transition-colors duration-300 ${
-          isCorsetRoute
-            ? 'bg-[#faf5f8] text-[#352331] selection:bg-[#e9c8d8] selection:text-[#352331]'
-            : 'bg-[#f3ece1] text-[#1f1915]'
-        }`}
+        style={{ backgroundColor: pageTheme.bg, color: pageTheme.textPrimary }}
+        className="min-h-screen selection:bg-[#2c1c12] selection:text-[#faf8f5] transition-colors duration-300"
       >
         <Navbar
           wishlistCount={wishlist.length}
@@ -337,8 +357,8 @@ export default function App() {
         />
 
         <Footer
-          onNavigateToAdmin={() => navigateTo('/admin')}
-          variant={isCorsetRoute ? 'western' : 'sandstone'}
+          onNavigateToHome={() => navigateTo('/')}
+          theme={pageTheme}
         />
 
         <CartDrawer
@@ -364,7 +384,7 @@ export default function App() {
 
   // 3. DEFAULT ROUTE: Main Storefront
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#0f2022] selection:bg-[#0f3a3d] selection:text-[#f4f7f7]">
+    <div className="min-h-screen bg-[#faf8f5] text-[#1c1917] selection:bg-[#2c1c12] selection:text-[#faf8f5]">
       {/* 1. Glass Pill Navbar with Bag & Wishlist & Admin Access */}
       <Navbar
         wishlistCount={wishlist.length}
@@ -461,7 +481,7 @@ export default function App() {
       />
 
       {/* Footnote & Brand Footer */}
-      <Footer onNavigateToAdmin={() => navigateTo('/admin')} variant="beige" />
+      <Footer onNavigateToHome={() => navigateTo('/')} />
 
       {/* Drawers & Modals */}
       <CartDrawer

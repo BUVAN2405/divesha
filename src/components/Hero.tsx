@@ -1,5 +1,6 @@
 import React from 'react';
 import RunwayLookbook, { RunwayLook, RunwayProduct } from './ui/runway-lookbook';
+import { formatPrice } from '../utils/sareeUtils';
 
 interface HeroProps {
   onTryTheLookClick: () => void;
@@ -28,12 +29,12 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
     products: [
       {
         name: 'Scalloped Tissue Silk Saree',
-        price: '₹24,500',
+        price: formatPrice(24500),
         crop: { top: 0.16, bottom: 0.56 },
       },
       {
         name: 'Sculpted Brass Waist Belt',
-        price: '₹4,800',
+        price: formatPrice(4800),
         crop: { top: 0.28, bottom: 0.50 },
       },
     ],
@@ -44,12 +45,12 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
     products: [
       {
         name: 'Copper Brocade Sweetheart Corset',
-        price: '₹6,499',
+        price: formatPrice(6499),
         crop: { top: 0.14, bottom: 0.44 },
       },
       {
         name: 'Obsidian Draped Tulip Skirt',
-        price: '₹14,800',
+        price: formatPrice(14800),
         crop: { top: 0.37, bottom: 0.94 },
       },
     ],
@@ -60,12 +61,12 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
     products: [
       {
         name: 'Vermilion Off-Shoulder Saree',
-        price: '₹26,000',
+        price: formatPrice(26000),
         crop: { top: 0.16, bottom: 0.62 },
       },
       {
         name: 'Twin-Disc Hammered Belt',
-        price: '₹5,200',
+        price: formatPrice(5200),
         crop: { top: 0.30, bottom: 0.52 },
       },
     ],
@@ -76,12 +77,12 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
     products: [
       {
         name: 'Hammered Copper Zari Bustier',
-        price: '₹7,200',
+        price: formatPrice(7200),
         crop: { top: 0.14, bottom: 0.43 },
       },
       {
         name: 'Midnight Silk Tulip Dhoti',
-        price: '₹15,400',
+        price: formatPrice(15400),
         crop: { top: 0.37, bottom: 0.94 },
       },
     ],

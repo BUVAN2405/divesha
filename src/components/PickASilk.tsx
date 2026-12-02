@@ -70,7 +70,7 @@ export const PickASilk: React.FC<PickASilkProps> = ({
   return (
     <section
       id="pick-a-silk"
-      className="scroll-mt-24 w-full bg-[#f4f7f7] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dfd6c7]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -78,7 +78,7 @@ export const PickASilk: React.FC<PickASilkProps> = ({
           <span className="font-sans text-xs uppercase tracking-[0.12em] font-semibold text-[#9b7832] block">
             Pure Hue Palette
           </span>
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.2] text-[#0f2022] mt-2 text-balance">
+          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold tracking-[-0.015em] leading-[1.2] text-[#1c1917] mt-2 text-balance">
             Pick a Silk
           </h2>
           {/* Prompt specified hint line */}
@@ -135,8 +135,8 @@ export const PickASilk: React.FC<PickASilkProps> = ({
                       aria-label={`Save ${silk.title} to wishlist`}
                       className={`min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
                         wishlisted
-                          ? 'bg-white text-[#0f3a3d] shadow-md'
-                          : 'bg-black/25 text-white/90 hover:bg-white hover:text-[#0f3a3d]'
+                          ? 'bg-white text-[#2c1c12] shadow-md'
+                          : 'bg-black/25 text-white/90 hover:bg-white hover:text-[#2c1c12]'
                       }`}
                     >
                       <Heart
@@ -188,8 +188,8 @@ export const PickASilk: React.FC<PickASilkProps> = ({
                       aria-label={`Add ${silk.title} to bag`}
                       className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-all transform hover:scale-110 active:scale-90 shadow-lg cursor-pointer ${
                         isAdded
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#091f21] hover:bg-[#0f3a3d] text-white'
+                          ? 'bg-[#5c3e21] text-white'
+                          : 'bg-[#1c140e] hover:bg-[#2c1c12] text-white'
                       }`}
                     >
                       {isAdded ? (

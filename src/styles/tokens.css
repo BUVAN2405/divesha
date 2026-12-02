@@ -1,0 +1,42 @@
+:root {
+  /* Core Brand Palette Tokens — Warm Luxury Cream, Espresso Walnut & Antique Gold (WCAG AA >= 4.5:1) */
+  --brand-primary: #2c1c12;
+  --brand-primary-hover: #442c16;
+  --brand-accent: #825f1d;
+  --brand-accent-gold: #c59747;
+  --surface: #faf8f5;
+  --surface-warm: #f5efe6;
+  --surface-card: #ffffff;
+  --surface-subtle: #efe6d6;
+  --border: #dfd6c7;
+  --text: #1c1917;
+  --text-muted: #575049;
+  --whatsapp: #2c1c12;
+  --whatsapp-hover: #442c16;
+
+  /* Strictly Two Font Families: Display Serif & Body Sans */
+  --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Modular Type Scale (16px Base, 14px Secondary, 12px Minimum Labels) */
+  --text-xs: 0.75rem;     /* 12px minimum */
+  --text-sm: 0.875rem;    /* 14px secondary */
+  --text-base: 1rem;      /* 16px body */
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 2.5vw, 2rem);
+  --text-3xl: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-4xl: clamp(2.125rem, 4vw, 3.25rem);
+  --text-5xl: clamp(2.5rem, 4.8vw, 4.25rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --tracking-display: -0.02em;
+  --tracking-editorial: -0.015em;
+  --tracking-ui: 0em;
+  --tracking-eyebrow: 0.08em;
+}

@@ -18,7 +18,6 @@ interface MediaCarouselProps {
 
 export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName, theme }) => {
   const isDark = Boolean(theme?.isDark);
-  const isWestern = theme?.id === 'western';
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -93,11 +92,9 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         className={`relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl select-none group border ${
-          isWestern
-            ? 'bg-[#f4eaf1] border-[#eadbe5]'
-            : isDark
+          isDark
             ? 'bg-[#0b0b0e] border-[#2c2c36]'
-            : 'bg-[#1f0d14] border-[#e5dcd0]'
+            : 'bg-[#f5efe6] border-[#dfd6c7]'
         }`}
       >
         {/* Media Slide */}
@@ -133,9 +130,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName
               >
                 {!isVideoPlaying && (
                   <span
-                    className={`w-16 h-16 rounded-full bg-white/90 hover:bg-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110 ${
-                      isWestern ? 'text-[#854a63]' : 'text-[#781028]'
-                    }`}
+                    className="w-16 h-16 rounded-full bg-white/95 hover:bg-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110 text-[#2c1c12]"
                   >
                     <Play className="w-7 h-7 fill-current ml-1" />
                   </span>
@@ -210,16 +205,12 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName
             onClick={() => handleSlideChange(idx)}
             className={`transition-all duration-300 rounded-full h-1.5 ${
               activeIdx === idx
-                ? isWestern
-                  ? 'w-6 bg-[#a9647d]'
-                  : isDark
+                ? isDark
                   ? 'w-6 bg-[#dcc18e]'
-                  : 'w-6 bg-[#781028]'
-                : isWestern
-                ? 'w-1.5 bg-[#dfc8d8] hover:bg-[#be9eb4]'
+                  : 'w-6 bg-[#2c1c12]'
                 : isDark
                 ? 'w-1.5 bg-[#3d3d48] hover:bg-[#6b6b78]'
-                : 'w-1.5 bg-[#d9cebe] hover:bg-[#a89886]'
+                : 'w-1.5 bg-[#d9cebe] hover:bg-[#825f1d]'
             }`}
           />
         ))}
@@ -234,19 +225,15 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName
             onClick={() => handleSlideChange(idx)}
             aria-label={`Show ${item.label}`}
             className={`relative flex-1 aspect-[4/5] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-              isWestern ? 'bg-[#f4eaf1]' : isDark ? 'bg-[#0b0b0e]' : 'bg-[#240a12]'
+              isDark ? 'bg-[#0b0b0e]' : 'bg-[#f5efe6]'
             } ${
               activeIdx === idx
-                ? isWestern
-                  ? 'border-[#a9647d] shadow-md ring-2 ring-[#a9647d]/30 scale-102'
-                  : isDark
+                ? isDark
                   ? 'border-[#dcc18e] shadow-md ring-2 ring-[#dcc18e]/30 scale-102'
-                  : 'border-[#781028] shadow-md ring-2 ring-[#781028]/30 scale-102'
-                : isWestern
-                ? 'border-[#eadbe5] opacity-75 hover:opacity-100'
+                  : 'border-[#2c1c12] shadow-md ring-2 ring-[#825f1d]/40 scale-102'
                 : isDark
                 ? 'border-[#2c2c36] opacity-70 hover:opacity-100'
-                : 'border-[#dfd3c0] opacity-70 hover:opacity-100'
+                : 'border-[#dfd6c7] opacity-80 hover:opacity-100'
             }`}
           >
             {item.type === 'video' ? (
@@ -269,7 +256,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({ media, productName
                 referrerPolicy="no-referrer"
               />
             )}
-            <span className="absolute bottom-1 inset-x-0 text-center text-xs font-semibold text-white bg-black/70 py-1 truncate px-1">
+            <span className="absolute bottom-0 inset-x-0 text-center text-xs font-semibold text-white bg-gradient-to-t from-black/85 via-black/55 to-transparent pt-6 pb-1.5 truncate px-1.5">
               {item.label}
             </span>
           </button>

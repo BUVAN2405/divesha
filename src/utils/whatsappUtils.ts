@@ -1,4 +1,4 @@
-import { CartItem } from './sareeUtils';
+import { CartItem, formatPrice } from './sareeUtils';
 import { Product } from '../types/supabase';
 
 export interface ExtractedOrderData {
@@ -55,14 +55,14 @@ export function buildWhatsAppCartCheckoutUrl(
 
     message += `${idx + 1}. *${item.name}*\n`;
     message += `   • Code: ${code}\n`;
-    message += `   • Price: ₹${item.price.toLocaleString('en-IN')} (Qty: ${item.quantity})\n`;
+    message += `   • Price: ${formatPrice(item.price)} (Qty: ${item.quantity})\n`;
     message += `   • Product Link: ${productLink}\n\n`;
   });
 
   const gst = Math.round(subtotal * 0.05);
   const grandTotal = subtotal + gst;
 
-  message += `*Grand Total (incl. 5% Handloom GST): ₹${grandTotal.toLocaleString('en-IN')}*\n\n`;
+  message += `*Grand Total (incl. 5% Handloom GST): ${formatPrice(grandTotal)}*\n\n`;
 
   if (customerDetails?.name || customerDetails?.phone || customerDetails?.address) {
     message += `*My Delivery Details:*\n`;
@@ -84,7 +84,7 @@ export function buildWhatsAppSingleProductUrl(product: Product): string {
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://noolam.com';
   const productLink = `${origin}/product/${product.code}`;
 
-  const message = `Namaste Divesha Seelai Atelier,\n\nI am interested in ordering this handloom silk:\n\n*${product.name}*\n• Code: ${product.code}\n• Fabric: ${product.fabric}\n• Price: ₹${product.price.toLocaleString('en-IN')}\n• Link: ${productLink}\n\nPlease let me know if this piece is ready for dispatch.\n\nMy Details:\nName:\nPhone:\nAddress:`;
+  const message = `Namaste Divesha Seelai Atelier,\n\nI am interested in ordering this handloom silk:\n\n*${product.name}*\n• Code: ${product.code}\n• Fabric: ${product.fabric}\n• Price: ${formatPrice(product.price)}\n• Link: ${productLink}\n\nPlease let me know if this piece is ready for dispatch.\n\nMy Details:\nName:\nPhone:\nAddress:`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

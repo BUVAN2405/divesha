@@ -174,9 +174,9 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Action Header */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dce6e4] shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-[#dfd6c7] shadow-xs">
         <div>
-          <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold tracking-[-0.01em] text-[#0f2022]">
+          <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold tracking-[-0.01em] text-[#1c1917]">
             Atelier Catalog <span className="num">({products.length} pieces)</span>
           </h3>
           <span className="text-xs text-[#4f6769] mt-1 block">
@@ -186,7 +186,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
 
         <button
           onClick={handleOpenAddModal}
-          className="min-h-[44px] px-6 py-2 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#0f3a3d]/25 flex items-center justify-center gap-2 cursor-pointer transition-all w-full sm:w-auto shrink-0"
+          className="min-h-[44px] px-6 py-2 rounded-full bg-[#2c1c12] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#2c1c12]/25 flex items-center justify-center gap-2 cursor-pointer transition-all w-full sm:w-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Piece</span>
@@ -195,7 +195,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
 
       {statusMessage && (
         <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <Check className="w-4 h-4 text-[#825f1d] shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}
@@ -209,7 +209,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
             placeholder="Search code, title, or fabric..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full min-h-[44px] pl-12 pr-4 py-2 rounded-xl bg-white border border-[#c7d8d6] text-sm text-[#0f2022] focus:outline-none focus:border-[#0f3a3d]"
+            className="w-full min-h-[44px] pl-12 pr-4 py-2 rounded-xl bg-white border border-[#d6cbb8] text-sm text-[#1c1917] focus:outline-none focus:border-[#2c1c12]"
           />
         </div>
 
@@ -220,8 +220,8 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#0f3a3d] text-white shadow-xs'
-                  : 'bg-white text-[#2d484a] border border-[#c7d8d6] hover:bg-[#ebf1f0]'
+                  ? 'bg-[#2c1c12] text-white shadow-xs'
+                  : 'bg-white text-[#2d484a] border border-[#d6cbb8] hover:bg-[#ebf1f0]'
               }`}
             >
               {cat}
@@ -235,13 +235,13 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
         {filteredProducts.map((p) => (
           <div
             key={p.id}
-            className="bg-white rounded-xl sm:rounded-2xl border border-[#dce6e4] p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+            className="bg-white rounded-xl sm:rounded-2xl border border-[#dfd6c7] p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
           >
             <div>
               <div className="flex items-start gap-3 mb-3">
                 <div
                   onClick={() => onSelectProductPreview(p.code)}
-                  className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg sm:rounded-xl overflow-hidden bg-[#091f21] shrink-0 border border-[#c7d8d6] relative group cursor-pointer"
+                  className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg sm:rounded-xl overflow-hidden bg-[#1c140e] shrink-0 border border-[#d6cbb8] relative group cursor-pointer"
                   title="Click to view public product page"
                 >
                   <img
@@ -257,7 +257,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="font-mono text-xs font-bold text-[#0f3a3d] bg-[#ebf1f0] px-2 py-1 rounded border border-[#c7d8d6] tracking-[0.02em] whitespace-nowrap">
+                    <span className="font-mono text-xs font-bold text-[#2c1c12] bg-[#ebf1f0] px-2 py-1 rounded border border-[#d6cbb8] tracking-[0.02em] whitespace-nowrap">
                       {p.code}
                     </span>
                     <button
@@ -274,7 +274,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
 
                   <h4
                     onClick={() => onSelectProductPreview(p.code)}
-                    className="text-sm font-semibold text-[#0f2022] truncate hover:text-[#0f3a3d] cursor-pointer"
+                    className="text-sm font-semibold text-[#1c1917] truncate hover:text-[#2c1c12] cursor-pointer"
                     title={p.name}
                   >
                     {p.name}
@@ -284,7 +284,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     {p.fabric}
                   </span>
 
-                  <span className="num text-sm font-bold text-[#0f3a3d] mt-1 block whitespace-nowrap">
+                  <span className="num text-sm font-bold text-[#2c1c12] mt-1 block whitespace-nowrap">
                     {formatINR(p.price)}
                   </span>
                 </div>
@@ -292,10 +292,10 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
             </div>
 
             {/* Actions Row */}
-            <div className="pt-3 border-t border-[#e5eceb] flex items-center justify-between gap-2">
+            <div className="pt-3 border-t border-[#f1ece2] flex items-center justify-between gap-2">
               <button
                 onClick={() => onSelectProductPreview(p.code)}
-                className="min-h-[36px] text-xs text-[#9b7832] hover:text-[#0f3a3d] font-medium cursor-pointer"
+                className="min-h-[36px] text-xs text-[#9b7832] hover:text-[#2c1c12] font-medium cursor-pointer"
               >
                 View Live Page →
               </button>
@@ -303,7 +303,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => handleOpenEditModal(p)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-[#3c5254] hover:bg-[#ebf1f0] hover:text-[#0f3a3d] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-[#575049] hover:bg-[#ebf1f0] hover:text-[#2c1c12] transition-colors cursor-pointer"
                   aria-label="Edit product"
                 >
                   <Edit3 className="w-4 h-4" />
@@ -331,11 +331,11 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl border border-[#c7d8d6] max-h-[94vh] sm:max-h-[92vh] overflow-y-auto space-y-4"
+            className="w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl border border-[#d6cbb8] max-h-[94vh] sm:max-h-[92vh] overflow-y-auto space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#e5eceb] pb-3">
+            <div className="flex items-center justify-between border-b border-[#f1ece2] pb-3">
               <div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.01em] text-[#0f2022]">
+                <h3 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.01em] text-[#1c1917]">
                   {editingProduct ? `Edit Piece (${editingProduct.code})` : 'Add New Heirloom Piece'}
                 </h3>
                 <span className="num text-xs text-[#4f6769] mt-1 block">
@@ -358,7 +358,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                   Product Images (Multi-upload & Browser Compression)
                 </label>
 
-                <div className="border-2 border-dashed border-[#c7d8d6] hover:border-[#0f3a3d] rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center bg-[#f4f7f7] cursor-pointer transition-colors relative">
+                <div className="border-2 border-dashed border-[#d6cbb8] hover:border-[#2c1c12] rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center bg-[#faf8f5] cursor-pointer transition-colors relative">
                   <input
                     type="file"
                     multiple
@@ -368,7 +368,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     disabled={uploading}
                   />
                   <div className="space-y-1 pointer-events-none">
-                    <Upload className="w-6 h-6 sm:w-7 sm:h-7 text-[#0f3a3d] mx-auto stroke-1" />
+                    <Upload className="w-6 h-6 sm:w-7 sm:h-7 text-[#2c1c12] mx-auto stroke-1" />
                     <span className="text-xs font-semibold text-[#1e3538] block">
                       Tap or drag photos here to upload
                     </span>
@@ -379,12 +379,12 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                 </div>
 
                 {uploading && (
-                  <span className="text-xs text-[#0f3a3d] font-medium mt-2 block animate-pulse">
+                  <span className="text-xs text-[#2c1c12] font-medium mt-2 block animate-pulse">
                     Compressing & uploading images...
                   </span>
                 )}
                 {uploadStats && (
-                  <span className="num text-xs text-emerald-700 font-medium mt-1 block">
+                  <span className="num text-xs text-[#5c3e21] font-medium mt-1 block">
                     ✓ {uploadStats}
                   </span>
                 )}
@@ -402,8 +402,8 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                           onClick={() => setThumbnailIdx(idx)}
                           className={`relative w-14 h-18 sm:w-16 sm:h-20 rounded-lg overflow-hidden border-2 cursor-pointer shrink-0 ${
                             thumbnailIdx === idx
-                              ? 'border-[#0f3a3d] ring-2 ring-[#0f3a3d]/40'
-                              : 'border-[#c7d8d6] opacity-80'
+                              ? 'border-[#2c1c12] ring-2 ring-[#2c1c12]/40'
+                              : 'border-[#d6cbb8] opacity-80'
                           }`}
                         >
                           <img
@@ -412,7 +412,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                             className="w-full h-full object-cover object-top"
                           />
                           {thumbnailIdx === idx && (
-                            <span className="absolute top-1 right-1 p-1 rounded-full bg-[#0f3a3d] text-white">
+                            <span className="absolute top-1 right-1 p-1 rounded-full bg-[#2c1c12] text-white">
                               <Check className="w-3 h-3" />
                             </span>
                           )}
@@ -448,7 +448,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="e.g. NL-014"
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs font-mono font-bold text-[#0f3a3d] focus:outline-none focus:border-[#0f3a3d]"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs font-mono font-bold text-[#2c1c12] focus:outline-none focus:border-[#2c1c12]"
                   />
                 </div>
 
@@ -462,7 +462,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="e.g. Rudraksha Korvai Kanchipuram"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d]"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12]"
                   />
                 </div>
               </div>
@@ -476,7 +476,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d] bg-white"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12] bg-white"
                   >
                     <option value="Silk Sarees">Silk Sarees</option>
                     <option value="Bridal">Bridal</option>
@@ -498,7 +498,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="78000"
                     value={formPrice}
                     onChange={(e) => setFormPrice(e.target.value ? Number(e.target.value) : '')}
-                    className="num w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs font-bold text-[#0f3a3d] focus:outline-none focus:border-[#0f3a3d]"
+                    className="num w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs font-bold text-[#2c1c12] focus:outline-none focus:border-[#2c1c12]"
                   />
                 </div>
               </div>
@@ -514,7 +514,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="e.g. Pure Mulberry Silk (3-Ply)"
                     value={formFabric}
                     onChange={(e) => setFormFabric(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d]"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12]"
                   />
                 </div>
 
@@ -527,7 +527,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="e.g. Temple Crimson & Gold"
                     value={formColor}
                     onChange={(e) => setFormColor(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d]"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12]"
                   />
                 </div>
               </div>
@@ -542,18 +542,18 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                   placeholder="Details of zari karats, korvai border, motifs, and drape characteristics..."
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#c7d8d6] text-xs text-[#0f2022] focus:outline-none focus:border-[#0f3a3d] resize-none"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d6cbb8] text-xs text-[#1c1917] focus:outline-none focus:border-[#2c1c12] resize-none"
                 />
               </div>
 
               {/* In-Stock Toggle */}
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-[#f4f7f7] border border-[#dce6e4]">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-[#faf8f5] border border-[#dfd6c7]">
                 <input
                   type="checkbox"
                   id="inStockCheck"
                   checked={formInStock}
                   onChange={(e) => setFormInStock(e.target.checked)}
-                  className="w-4 h-4 text-[#0f3a3d] rounded border-[#c7d8d6] focus:ring-[#0f3a3d] cursor-pointer"
+                  className="w-4 h-4 text-[#2c1c12] rounded border-[#d6cbb8] focus:ring-[#2c1c12] cursor-pointer"
                 />
                 <label htmlFor="inStockCheck" className="text-xs font-medium text-[#1e3538] cursor-pointer">
                   In Stock (Available for WhatsApp purchase and showroom dispatch)
@@ -561,18 +561,18 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
               </div>
 
               {/* Submit Buttons */}
-              <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 border-t border-[#e5eceb]">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 border-t border-[#f1ece2]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold border border-[#c7d8d6] text-[#2d484a] hover:bg-[#ebf1f0] cursor-pointer text-center"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold border border-[#d6cbb8] text-[#2d484a] hover:bg-[#ebf1f0] cursor-pointer text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="w-full sm:w-auto min-h-[44px] px-6 py-2 rounded-full bg-[#0f3a3d] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#0f3a3d]/25 transition-all disabled:opacity-50 cursor-pointer text-center"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-2 rounded-full bg-[#2c1c12] hover:bg-[#165156] text-white text-xs font-semibold uppercase tracking-[0.1em] shadow-md shadow-[#2c1c12]/25 transition-all disabled:opacity-50 cursor-pointer text-center"
                 >
                   {saving ? 'Saving...' : 'Save & Publish'}
                 </button>

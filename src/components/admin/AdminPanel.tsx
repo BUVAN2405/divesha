@@ -41,15 +41,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#f4f7f7] text-[#0f2022] pb-24 sm:pb-12">
+    <div className="min-h-screen bg-[#faf8f5] text-[#1c1917] pb-24 sm:pb-12">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dce6e4] shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
           {/* Brand & Mode */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={onBackToStore}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-[#4f6769] hover:text-[#0f3a3d] hover:bg-[#ebf1f0] transition-colors shrink-0 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-[#4f6769] hover:text-[#2c1c12] hover:bg-[#ebf1f0] transition-colors shrink-0 cursor-pointer"
               title="Return to public storefront"
               aria-label="Return to storefront"
             >
@@ -58,10 +58,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-display text-base sm:text-lg lg:text-xl font-bold tracking-[0.1em] text-[#0f3a3d] truncate">
+                <span className="font-display text-base sm:text-lg lg:text-xl font-bold tracking-[0.1em] text-[#2c1c12] truncate">
                   Divesha Seelai
                 </span>
-                <span className="text-xs font-mono font-bold tracking-[0.04em] uppercase px-2 py-1 rounded bg-[#ebf1f0] text-[#0f3a3d] border border-[#c7d8d6] shrink-0">
+                <span className="text-xs font-mono font-bold tracking-[0.04em] uppercase px-2 py-1 rounded bg-[#ebf1f0] text-[#2c1c12] border border-[#d6cbb8] shrink-0">
                   Admin
                 </span>
               </div>
@@ -75,7 +75,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onBackToStore}
-              className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-full border border-[#c7d8d6] text-xs font-semibold text-[#2d484a] hover:bg-[#ebf1f0] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-full border border-[#d6cbb8] text-xs font-semibold text-[#2d484a] hover:bg-[#ebf1f0] transition-colors cursor-pointer"
             >
               <span>View Storefront</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -83,7 +83,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <button
               onClick={onLogout}
-              className="min-h-[44px] px-3 sm:px-4 py-2 rounded-full bg-[#ebf1f0] hover:bg-[#dbe6e4] text-[#0f3a3d] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-3 sm:px-4 py-2 rounded-full bg-[#ebf1f0] hover:bg-[#dbe6e4] text-[#2c1c12] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer"
               title="Sign out of admin"
             >
               <LogOut className="w-4 h-4" />
@@ -103,8 +103,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`flex items-center gap-2 min-h-[44px] py-3 px-4 border-b-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'border-[#0f3a3d] text-[#0f3a3d]'
-                    : 'border-transparent text-[#587274] hover:text-[#0f2022]'
+                    ? 'border-[#2c1c12] text-[#2c1c12]'
+                    : 'border-transparent text-[#587274] hover:text-[#1c1917]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -112,7 +112,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 {tab.count !== undefined && (
                   <span
                     className={`num text-xs px-2 py-1 rounded-full font-bold ${
-                      isActive ? 'bg-[#0f3a3d] text-white' : 'bg-[#e6eeed] text-[#455e60]'
+                      isActive ? 'bg-[#2c1c12] text-white' : 'bg-[#e6eeed] text-[#455e60]'
                     }`}
                   >
                     {tab.count}
@@ -161,7 +161,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* Mobile Sticky Bottom Navigation Bar (Optimized for thumb reach, safe area padding) */}
       <nav
         aria-label="Admin mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dce6e4] flex items-center justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dfd6c7] flex items-center justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -171,20 +171,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               key={tab.id}
               onClick={() => setActiveTab(tab.id as AdminTab)}
               className={`flex-1 min-h-[44px] flex flex-col items-center justify-center py-1 transition-colors relative cursor-pointer ${
-                isActive ? 'text-[#0f3a3d] font-bold' : 'text-[#587274]'
+                isActive ? 'text-[#2c1c12] font-bold' : 'text-[#587274]'
               }`}
             >
               <div className="relative">
                 <Icon className="w-5 h-5" />
                 {tab.count !== undefined && tab.count > 0 && (
-                  <span className="num absolute -top-2 -right-3 text-xs leading-none font-bold px-1 rounded-full bg-[#0f3a3d] text-white">
+                  <span className="num absolute -top-2 -right-3 text-xs leading-none font-bold px-1 rounded-full bg-[#2c1c12] text-white">
                     {tab.count}
                   </span>
                 )}
               </div>
               <span className="text-xs mt-1 tracking-tight">{tab.label.split(' ')[0]}</span>
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0f3a3d] mt-1" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2c1c12] mt-1" />
               )}
             </button>
           );
