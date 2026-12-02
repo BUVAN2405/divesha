@@ -92,7 +92,7 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
       className={`corset-card group relative w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] aspect-[530/747] bg-white cursor-pointer select-none transition-all duration-300 hover:-translate-y-2 hover:drop-shadow-[0_22px_38px_rgba(15,32,34,0.18)] drop-shadow-[0_12px_24px_rgba(15,32,34,0.08)] ${className}`}
     >
       {/* 1. Corset Product Photography (Framed in the upper card window) */}
-      <div className="absolute top-[2.5%] left-[3.2%] right-[7.2%] h-[66%] overflow-hidden bg-[#faf8f5]">
+      <div className="absolute top-[2.5%] left-[3.2%] right-[7.2%] h-[61.5%] overflow-hidden bg-[#faf8f5]">
         <img
           src={product.image}
           alt={product.name}
@@ -100,8 +100,8 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
           referrerPolicy="no-referrer"
           loading="lazy"
           style={{
-            WebkitMaskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
           }}
         />
 
@@ -159,22 +159,22 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
 
       {/* 4. Atelier Product Information & Quick Action Deck */}
       {/* Positioned in bottom-left to leave the bottom-right corner open for the signature face line art */}
-      <div className="absolute bottom-[3.5%] left-[5.5%] w-[63%] z-20 flex flex-col items-start text-left">
+      <div className="absolute bottom-[3.5%] left-[5.5%] w-[65.5%] z-20 flex flex-col items-start text-left">
         {/* Category / Atelier Badge */}
-        <span className="text-[10px] sm:text-xs font-sans uppercase font-bold tracking-[0.14em] text-[#9b7832] line-clamp-1 block">
+        <span className="text-[9px] sm:text-[11px] font-sans uppercase font-bold tracking-[0.12em] text-[#9b7832] line-clamp-1 block">
           {product.badge || product.category || 'Couture Corset'}
         </span>
 
         {/* Product Title */}
         <h3
-          className="font-display text-[13px] sm:text-base font-semibold text-[#0f2022] leading-tight line-clamp-1 mt-0.5"
+          className="font-display text-[12px] sm:text-[15px] font-semibold text-[#0f2022] leading-[1.2] line-clamp-2 mt-0.5"
           title={product.name}
         >
           {product.name}
         </h3>
 
         {/* Price Tag */}
-        <div className="num font-sans text-xs sm:text-sm font-semibold text-[#1b3b3a] my-0.5 sm:my-1">
+        <div className="num font-sans text-[11px] sm:text-sm font-semibold text-[#1b3b3a] my-0.5 sm:my-1">
           {displayPrice}
         </div>
 
@@ -182,7 +182,7 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
         <button
           type="button"
           onClick={handleAdd}
-          className={`w-full h-[32px] sm:h-[38px] px-2 sm:px-3 rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs active:scale-95 ${
+          className={`w-full h-[30px] sm:h-[38px] px-2 sm:px-3 rounded-md font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs active:scale-95 ${
             added
               ? 'bg-emerald-700 text-white'
               : 'bg-[#0f3a3d] hover:bg-[#1a4f52] text-[#fffdf9]'
