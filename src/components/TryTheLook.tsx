@@ -223,7 +223,7 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                   >
                     {/* Arch Framed Full-Length Model */}
                     <div
-                      className={`relative w-[200px] sm:w-[310px] aspect-[3/4.6] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl transition-all duration-500 ${
+                      className={`relative w-[200px] sm:w-[310px] aspect-[3/4.6] rounded-t-full rounded-b-2xl overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#1a4a4e_0%,#091f21_100%)] shadow-2xl transition-all duration-500 ${
                         isCenter
                           ? 'ring-4 ring-[#c59e4d]/70 shadow-[0_20px_50px_rgba(15,58,61,0.25)]'
                           : 'opacity-70 hover:opacity-90'
@@ -232,7 +232,7 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                       <img
                         src={look.modelImage}
                         alt={`Look ${look.name} model wearing ${look.colorName}`}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-contain object-bottom pt-4"
                         referrerPolicy="no-referrer"
                       />
 

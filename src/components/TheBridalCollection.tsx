@@ -189,7 +189,7 @@ export const TheBridalCollection: React.FC<TheBridalCollectionProps> = ({
                   <img
                     src={saree.image}
                     alt={saree.name}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain object-bottom pt-4"
                     referrerPolicy="no-referrer"
                   />
 

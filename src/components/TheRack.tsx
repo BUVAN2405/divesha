@@ -299,7 +299,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                             src={item.imageFront}
                             alt={item.name}
                             draggable={false}
-                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-108 pointer-events-none"
+                            className="w-full h-full object-contain object-bottom pt-2 transition-transform duration-500 group-hover:scale-108 pointer-events-none"
                             referrerPolicy="no-referrer"
                           />
 

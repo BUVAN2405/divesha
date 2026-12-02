@@ -2,13 +2,10 @@ import React, { useState } from 'react';
 import { ShoppingBag, Heart, Check, ArrowRight } from 'lucide-react';
 import { formatINR } from '../utils/sareeUtils';
 import {
-  BRIDAL_CRIMSON_IMG,
-  PEACOCK_BLUE_IMG,
-  IVORY_GOLD_IMG,
-  HANDLOOM_PALLU_IMG,
-  USER_HERITAGE_CARD_IMG,
-  JHAROKHA_FRAME_IMG,
-  CORSET_FRAME_IMG,
+  CUTOUT_LOOK_1,
+  CUTOUT_LOOK_2,
+  CUTOUT_LOOK_3,
+  CUTOUT_LOOK_4,
   TRADITIONAL_TEMPLATE_IMG,
 } from '../data/sareeData';
 import { CorsetProductCard } from './product/CorsetProductCard';
@@ -29,15 +26,15 @@ export interface AttireProduct {
 }
 
 export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
-  // 1. Heritage Anarkali (Signature Corset Ensemble)
+  // 1. Copper Brocade Sweetheart Corset
   {
     id: 'corset-1',
     code: 'NL-001',
-    name: 'Heritage Anarkali',
-    subtitle: 'Bespoke Zari Brocade Corset & Silk Drape Ensemble',
+    name: 'Copper Brocade Corset',
+    subtitle: 'Bespoke Metallic Zari Brocade & Draped Satin Dhoti',
     priceINR: 6499,
     priceUSD: 79.0,
-    image: '/assets/images/corset_saree_styling_1794505293446.jpg',
+    image: CUTOUT_LOOK_2,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -48,11 +45,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'corset-2',
     code: 'NL-007',
-    name: 'Royal Brocade Sweetheart Corset',
+    name: 'Hammered Copper Gala Bustier',
     subtitle: 'Heavy Brocade with Boned Structure & Zari Piping',
-    priceINR: 7800,
-    priceUSD: 95.0,
-    image: '/assets/images/corset_lehenga_fusion_1794505294083.jpg',
+    priceINR: 7200,
+    priceUSD: 88.0,
+    image: CUTOUT_LOOK_4,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -61,11 +58,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'corset-3',
     code: 'NL-008',
-    name: 'Sculpted Raw Silk Bridal Bustier',
-    subtitle: '24K Thread Zardozi Needlework with Arch Neckline',
-    priceINR: 11500,
-    priceUSD: 139.0,
-    image: '/assets/images/corset_dhoti_cape_1794505295608.jpg',
+    name: 'Sculpted Copper Bridal Bustier',
+    subtitle: 'Burnished Copper Brocade & Tulip Satin Skirt',
+    priceINR: 7800,
+    priceUSD: 95.0,
+    image: CUTOUT_LOOK_2,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -74,11 +71,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'corset-4',
     code: 'NL-010',
-    name: 'Kundan Embroidered Silk Corset',
-    subtitle: 'Hand-Embellished Semi-Precious Stones & Zari',
-    priceINR: 9200,
-    priceUSD: 110.0,
-    image: '/assets/images/corset_saree_modern_1794505833351.jpg',
+    name: 'Burnished Zari Sweetheart Corset',
+    subtitle: 'Structured Metallic Boning & Obsidian Drape',
+    priceINR: 8200,
+    priceUSD: 99.0,
+    image: CUTOUT_LOOK_4,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -89,11 +86,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'indo-1',
     code: 'NL-011',
-    name: 'Sculpted Corset & Pre-Draped Silk',
-    subtitle: 'Asymmetric Handwoven Silk with Minimalist Tailoring',
+    name: 'Sculpted Corset & Tulip Dhoti',
+    subtitle: 'Copper Brocade Bustier with Midnight Draped Skirt',
     priceINR: 14200,
     priceUSD: 170.0,
-    image: '/assets/images/corset_trouser_blazer_1794505295649.jpg',
+    image: CUTOUT_LOOK_2,
     type: 'indowestern',
     itemType: 'corset',
     category: 'Indo-Western Fusion',
@@ -102,11 +99,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'indo-2',
     code: 'NL-012',
-    name: 'Asymmetric Velvet Evening Corset',
-    subtitle: 'Contemporary Structured Bustier with Pleated Shoulder Drape',
-    priceINR: 8400,
-    priceUSD: 99.0,
-    image: '/assets/images/corset_jeans_chic_1794505832516.jpg',
+    name: 'Obsidian Satin & Copper Bustier',
+    subtitle: 'Contemporary Structured Bustier with Draped Dhoti',
+    priceINR: 15400,
+    priceUSD: 185.0,
+    image: CUTOUT_LOOK_4,
     type: 'indowestern',
     itemType: 'corset',
     category: 'Indo-Western Fusion',
@@ -117,11 +114,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'saree-1',
     code: 'NL-014',
-    name: 'Mangala Kalyani Royal Crimson Saree',
-    subtitle: 'Triple-ply mulberry silk paired with bespoke corset styling',
-    priceINR: 135000,
-    priceUSD: 1620.0,
-    image: HANDLOOM_PALLU_IMG,
+    name: 'Crimson Tissue Shimmer Saree',
+    subtitle: 'Scalloped Zari Border & Hammered Brass Waist Belt',
+    priceINR: 24500,
+    priceUSD: 295.0,
+    image: CUTOUT_LOOK_1,
     type: 'traditional',
     itemType: 'saree',
     category: 'Curated Saree',
@@ -130,11 +127,11 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
   {
     id: 'saree-2',
     code: 'NL-002',
-    name: 'Mayilkann Peacock Teal Saree',
-    subtitle: 'Traditional Temple Border & Floral Pallu for Corset Pairings',
-    priceINR: 84000,
-    priceUSD: 999.0,
-    image: PEACOCK_BLUE_IMG,
+    name: 'Vermilion Off-Shoulder Tissue Saree',
+    subtitle: 'Pre-Pleated Metallic Silk Drape with Zari Edging',
+    priceINR: 26000,
+    priceUSD: 312.0,
+    image: CUTOUT_LOOK_3,
     type: 'traditional',
     itemType: 'saree',
     category: 'Curated Saree',
@@ -279,17 +276,17 @@ export const TraditionalJharokhaCard: React.FC<{
         className="relative w-full h-full drop-shadow-[0_16px_28px_rgba(72,42,16,0.18)]"
       >
         {/* Layer 1: Product Image inside Traditional Frame Window */}
-        <div className="absolute top-[1%] left-[9.2%] w-[80.5%] h-[72%] overflow-hidden z-0 rounded-sm">
+        <div className="absolute top-[1%] left-[9.2%] w-[80.5%] h-[72%] overflow-hidden z-0 rounded-sm bg-[radial-gradient(circle_at_50%_40%,#fff9f2_0%,#e6d5bf_100%)]">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-contain object-bottom pt-3"
             referrerPolicy="no-referrer"
             style={{
               WebkitMaskImage:
-                'linear-gradient(to bottom, black 80%, transparent 100%)',
+                'linear-gradient(to bottom, black 82%, transparent 100%)',
               maskImage:
-                'linear-gradient(to bottom, black 80%, transparent 100%)',
+                'linear-gradient(to bottom, black 82%, transparent 100%)',
             }}
           />
         </div>

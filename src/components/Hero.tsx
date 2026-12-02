@@ -9,65 +9,65 @@ interface HeroProps {
 const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
   {
     src: '/assets/images/runway_look_1.png',
-    alt: 'Heritage Zari Brocade Corset & Silk Drape Ensemble',
+    alt: 'Crimson Shimmer Tissue Silk Saree & Hammered Brass Waist Belt',
     products: [
       {
-        name: 'Heritage Brocade Corset',
-        price: '₹6,499',
-        crop: { top: 0.12, bottom: 0.52 },
+        name: 'Scalloped Tissue Silk Saree',
+        price: '₹24,500',
+        crop: { top: 0.16, bottom: 0.56 },
       },
       {
-        name: 'Mulberry Silk Drape',
-        price: '₹18,500',
-        crop: { top: 0.48, bottom: 0.95 },
+        name: 'Sculpted Brass Waist Belt',
+        price: '₹4,800',
+        crop: { top: 0.28, bottom: 0.50 },
       },
     ],
   },
   {
     src: '/assets/images/runway_look_2.png',
-    alt: 'Royal Brocade Sweetheart Corset & Handloom Lehenga',
+    alt: 'Copper Brocade Sweetheart Corset & Obsidian Satin Dhoti Skirt',
     products: [
       {
-        name: 'Sweetheart Boned Bustier',
-        price: '₹7,800',
-        crop: { top: 0.10, bottom: 0.50 },
+        name: 'Copper Brocade Sweetheart Corset',
+        price: '₹6,499',
+        crop: { top: 0.14, bottom: 0.44 },
       },
       {
-        name: 'Zari Bordered Silk Skirt',
-        price: '₹24,000',
-        crop: { top: 0.48, bottom: 0.96 },
+        name: 'Obsidian Draped Tulip Skirt',
+        price: '₹14,800',
+        crop: { top: 0.37, bottom: 0.94 },
       },
     ],
   },
   {
     src: '/assets/images/runway_look_3.png',
-    alt: 'Sculpted Raw Silk Bridal Bustier & Dhoti Cape',
+    alt: 'Vermilion Tissue Silk Saree with Zari Scalloped Drape',
     products: [
       {
-        name: '24K Thread Zardozi Bustier',
-        price: '₹11,500',
-        crop: { top: 0.12, bottom: 0.52 },
+        name: 'Vermilion Off-Shoulder Saree',
+        price: '₹26,000',
+        crop: { top: 0.16, bottom: 0.62 },
       },
       {
-        name: 'Pleated Raw Silk Cape',
-        price: '₹14,200',
-        crop: { top: 0.48, bottom: 0.95 },
+        name: 'Twin-Disc Hammered Belt',
+        price: '₹5,200',
+        crop: { top: 0.30, bottom: 0.52 },
       },
     ],
   },
   {
     src: '/assets/images/runway_look_4.png',
-    alt: 'Modern Runway Sculpted Corset & Tailored Silk Trousers',
+    alt: 'Hammered Copper Zari Bustier & Midnight Silk Tulip Dhoti',
     products: [
       {
-        name: 'Tailored Wide-Leg Trousers',
-        price: '₹16,800',
-        crop: { top: 0.46, bottom: 0.96 },
+        name: 'Hammered Copper Zari Bustier',
+        price: '₹7,200',
+        crop: { top: 0.14, bottom: 0.43 },
       },
       {
-        name: 'Architectural Minimalist Corset',
-        price: '₹8,400',
-        crop: { top: 0.12, bottom: 0.50 },
+        name: 'Midnight Silk Tulip Dhoti',
+        price: '₹15,400',
+        crop: { top: 0.37, bottom: 0.94 },
       },
     ],
   },

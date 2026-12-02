@@ -231,7 +231,7 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
                   <img
                     src={reel.videoPoster}
                     alt={`${reel.title} at ${reel.location}`}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain object-bottom pt-6"
                     referrerPolicy="no-referrer"
                   />
 

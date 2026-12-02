@@ -92,16 +92,16 @@ export const CorsetProductCard: React.FC<CorsetProductCardProps> = ({
       className={`corset-card group relative w-full max-w-[172px] min-[390px]:max-w-[185px] sm:max-w-[240px] md:w-[316px] aspect-[530/747] bg-white cursor-pointer select-none transition-all duration-300 hover:-translate-y-2 hover:drop-shadow-[0_22px_38px_rgba(15,32,34,0.18)] drop-shadow-[0_12px_24px_rgba(15,32,34,0.08)] ${className}`}
     >
       {/* 1. Corset Product Photography (Framed in the upper card window) */}
-      <div className="absolute top-[2.5%] left-[3.2%] right-[7.2%] h-[66%] overflow-hidden bg-[#f4f7f6]">
+      <div className="absolute top-[2.5%] left-[3.2%] right-[7.2%] h-[66%] overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#fbf9f5_0%,#e5ecea_100%)]">
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-106"
+          className="w-full h-full object-contain object-bottom pt-2 transition-transform duration-500 ease-out group-hover:scale-106"
           referrerPolicy="no-referrer"
           loading="lazy"
           style={{
-            WebkitMaskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 90%, transparent 100%)',
           }}
         />
 

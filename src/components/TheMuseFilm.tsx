@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2, VolumeX, ArrowRight, Play, Pause } from 'lucide-react';
-import { HANDLOOM_PALLU_IMG, BRIDAL_CRIMSON_IMG, PEACOCK_BLUE_IMG, IVORY_GOLD_IMG } from '../data/sareeData';
+import { CUTOUT_LOOK_1, CUTOUT_LOOK_2, CUTOUT_LOOK_3, CUTOUT_LOOK_4, HANDLOOM_PALLU_IMG } from '../data/sareeData';
 import { ambientAudio } from '../utils/audioSynthesizer';
 
 interface TheMuseFilmProps {
@@ -18,10 +18,10 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
   };
 
   const lifestylePhotos = [
-    { id: 'p1', img: BRIDAL_CRIMSON_IMG, caption: 'Muhurtham Red' },
-    { id: 'p2', img: PEACOCK_BLUE_IMG, caption: 'Mayil Eye' },
-    { id: 'p3', img: IVORY_GOLD_IMG, caption: 'Aanai Brocade' },
-    { id: 'p4', img: HANDLOOM_PALLU_IMG, caption: 'Pit Loom Weft' },
+    { id: 'p1', img: CUTOUT_LOOK_1, caption: 'Crimson Tissue' },
+    { id: 'p2', img: CUTOUT_LOOK_2, caption: 'Copper Corset' },
+    { id: 'p3', img: CUTOUT_LOOK_3, caption: 'Zari Scallop' },
+    { id: 'p4', img: CUTOUT_LOOK_4, caption: 'Nocturne Drape' },
   ];
 
   return (
@@ -60,7 +60,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
                   <img
                     src={photo.img}
                     alt={photo.caption}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain object-bottom pt-2 group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -180,7 +180,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
                   <img
                     src={photo.img}
                     alt={photo.caption}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain object-bottom pt-2 group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
