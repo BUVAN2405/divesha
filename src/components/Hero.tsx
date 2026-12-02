@@ -134,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   return (
-    <section className="relative w-full bg-[#f5efe6]">
+    <section className="relative w-full bg-[#f5efe6] pt-16 sm:pt-[72px] [--rwl-nav-offset:64px] sm:[--rwl-nav-offset:72px]">
       <RunwayLookbook
         looks={DIVESHA_RUNWAY_LOOKS}
         height="100svh"

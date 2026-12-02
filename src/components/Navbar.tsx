@@ -80,10 +80,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         />
       )}
 
-      <header className="fixed top-2 sm:top-4 left-0 right-0 z-50 flex flex-col items-center px-2 sm:px-4 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-[0_2px_14px_rgba(28,25,23,0.05)]">
         <nav
           aria-label="Main Navigation"
-          className="pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-white/95 backdrop-blur-md border border-[#d6e2e0] shadow-[0_6px_25px_rgb(15,32,34,0.08)] max-w-6xl w-full transition-all"
+          className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] rounded-none w-full transition-all"
         >
           {/* Brand Zone: Navigates to home page on click with refined luxury typography */}
           <a
@@ -149,10 +149,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Navigation Dropdown Menu: Right-aligned under action buttons across ALL views (Mobile, Tablet, Desktop) */}
         {isMenuOpen && (
-          <div className="w-full max-w-6xl flex justify-end px-2">
+          <div className="max-w-7xl mx-auto flex justify-end px-4 sm:px-6 lg:px-8 pointer-events-none">
             <div
               ref={menuRef}
-              className="pointer-events-auto mt-2 w-[264px] sm:w-[288px] bg-white/98 backdrop-blur-md rounded-2xl border border-[#d6e2e0] shadow-2xl p-4 flex flex-col gap-2 text-xs tracking-[0.08em] uppercase font-medium text-[#2c4345] animate-in fade-in slide-in-from-top-2 duration-200"
+              className="pointer-events-auto mt-2 w-[264px] sm:w-[288px] bg-white/98 backdrop-blur-md rounded-none sm:rounded-b-xl border border-[#dfd6c7] shadow-2xl p-4 flex flex-col gap-2 text-xs tracking-[0.08em] uppercase font-medium text-[#2c4345] animate-in fade-in slide-in-from-top-2 duration-200"
             >
               {/* Header Title inside Dropdown */}
               <div className="flex items-center justify-between pb-2 border-b border-[#e3eceb]">

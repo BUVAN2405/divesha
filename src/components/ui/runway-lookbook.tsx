@@ -173,8 +173,8 @@ const FONT = "rwl-display"
 
 const CSS =
   ".rwl-track{position:relative;--color-background:#f5efe6;--color-foreground:#1c1917;--color-primary:#9b7832;--color-muted-foreground:#6b6156;--color-border:#dfd6c7;background:var(--color-background);color:var(--color-foreground)}" +
-  ".rwl-pin{position:sticky;top:0;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
-  ".rwl-cap{font-family:" + FONT + ",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase}" +
+  ".rwl-pin{position:sticky;top:var(--rwl-nav-offset,0px);box-sizing:border-box;padding-top:10px;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
+  ".rwl-cap{font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);text-transform:uppercase}" +
   ".rwl-head{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3.4vw,44px);height:clamp(48px,6.4vh,64px)}" +
   ".rwl-brand{font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap}" +
   ".rwl-lnk{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .25s ease,opacity .25s ease}" +
@@ -427,9 +427,14 @@ export function RunwayLookbook({
     if (!track || count < 2) return
     let laps = 0
     let target = 0
+    const getPinTop = () => {
+      if (!pinRef.current) return 0
+      const topVal = parseFloat(window.getComputedStyle(pinRef.current).top)
+      return Number.isFinite(topVal) ? topVal : 0
+    }
     const trigger = ScrollTrigger.create({
       trigger: track,
-      start: "top top",
+      start: () => "top " + getPinTop(),
       end: "bottom bottom",
       snap: snap && !reduced ? { snapTo: 1 / steps, duration: { min: 0.35, max: 0.8 }, delay: 0.05, ease: "power2.inOut" } : undefined,
       onUpdate: (self) => {
@@ -491,13 +496,14 @@ export function RunwayLookbook({
 
   const number = String(firstNumber + index)
   const look = looks[index]
+  const stageHeight = "calc(" + height + " - var(--rwl-nav-offset, 0px))"
   return (
     <div
       ref={trackRef}
       className={"rwl-track " + className}
       data-narrow={narrow ? "" : undefined}
       data-no-header={showHeader ? undefined : ""}
-      style={{ height: "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
+      style={{ height: "calc(" + stageHeight + " * " + (1 + steps * scrollPerLook) + ")" }}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
@@ -505,7 +511,7 @@ export function RunwayLookbook({
       <style>
         {(fontSrc ? "@font-face{font-family:" + FONT + ";src:url(" + fontSrc + ") format('woff2');font-weight:200 600;font-display:swap}" : "") + CSS}
       </style>
-      <div ref={pinRef} className="rwl-pin" style={{ height }}>
+      <div ref={pinRef} className="rwl-pin" style={{ height: stageHeight }}>
         {showHeader && (
           <>
             <header className="rwl-head rwl-cap">
