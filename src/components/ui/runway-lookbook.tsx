@@ -173,7 +173,7 @@ const FONT = "rwl-display"
 
 const CSS =
   ".rwl-track{position:relative;--color-background:#f5efe6;--color-foreground:#1c1917;--color-primary:#9b7832;--color-muted-foreground:#6b6156;--color-border:#dfd6c7;background:var(--color-background);color:var(--color-foreground)}" +
-  ".rwl-pin{position:sticky;top:var(--rwl-nav-offset,0px);box-sizing:border-box;padding-top:10px;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
+  ".rwl-pin{position:sticky;top:var(--rwl-nav-offset,0px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
   ".rwl-cap{font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);text-transform:uppercase}" +
   ".rwl-head{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3.4vw,44px);height:clamp(48px,6.4vh,64px)}" +
   ".rwl-brand{font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap}" +

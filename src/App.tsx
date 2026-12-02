@@ -336,7 +336,10 @@ export default function App() {
           onNavigateToProduct={(newCode) => navigateTo(`/product/${newCode}`)}
         />
 
-        <Footer onNavigateToAdmin={() => navigateTo('/admin')} />
+        <Footer
+          onNavigateToAdmin={() => navigateTo('/admin')}
+          variant={isCorsetRoute ? 'western' : 'sandstone'}
+        />
 
         <CartDrawer
           isOpen={isBagOpen}
