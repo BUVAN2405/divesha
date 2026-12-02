@@ -105,7 +105,7 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
   return (
     <section
       id="try-the-look"
-      className="scroll-mt-24 w-full bg-[#f4f7f7] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header & Counter */}
@@ -223,7 +223,7 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                   >
                     {/* Arch Framed Full-Length Model */}
                     <div
-                      className={`relative w-[200px] sm:w-[310px] aspect-[3/4.6] rounded-t-full rounded-b-2xl overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#1a4a4e_0%,#091f21_100%)] shadow-2xl transition-all duration-500 ${
+                      className={`relative w-[200px] sm:w-[310px] aspect-[3/4.6] rounded-t-full rounded-b-2xl overflow-hidden bg-[#f4f0e8] shadow-2xl transition-all duration-500 ${
                         isCenter
                           ? 'ring-4 ring-[#c59e4d]/70 shadow-[0_20px_50px_rgba(15,58,61,0.25)]'
                           : 'opacity-70 hover:opacity-90'
@@ -232,7 +232,7 @@ export const TryTheLook: React.FC<TryTheLookProps> = () => {
                       <img
                         src={look.modelImage}
                         alt={`Look ${look.name} model wearing ${look.colorName}`}
-                        className="w-full h-full object-contain object-bottom pt-4"
+                        className="w-full h-full object-cover object-top"
                         referrerPolicy="no-referrer"
                       />
 

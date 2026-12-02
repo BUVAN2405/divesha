@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ShoppingBag, Heart, Check, ArrowRight } from 'lucide-react';
 import { formatINR } from '../utils/sareeUtils';
 import {
-  CUTOUT_LOOK_1,
-  CUTOUT_LOOK_2,
-  CUTOUT_LOOK_3,
-  CUTOUT_LOOK_4,
+  STUDIO_LOOK_1,
+  STUDIO_LOOK_2,
+  STUDIO_LOOK_3,
+  STUDIO_LOOK_4,
   TRADITIONAL_TEMPLATE_IMG,
 } from '../data/sareeData';
 import { CorsetProductCard } from './product/CorsetProductCard';
@@ -34,7 +34,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Bespoke Metallic Zari Brocade & Draped Satin Dhoti',
     priceINR: 6499,
     priceUSD: 79.0,
-    image: CUTOUT_LOOK_2,
+    image: STUDIO_LOOK_2,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -49,7 +49,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Heavy Brocade with Boned Structure & Zari Piping',
     priceINR: 7200,
     priceUSD: 88.0,
-    image: CUTOUT_LOOK_4,
+    image: STUDIO_LOOK_4,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -62,7 +62,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Burnished Copper Brocade & Tulip Satin Skirt',
     priceINR: 7800,
     priceUSD: 95.0,
-    image: CUTOUT_LOOK_2,
+    image: STUDIO_LOOK_2,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -75,7 +75,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Structured Metallic Boning & Obsidian Drape',
     priceINR: 8200,
     priceUSD: 99.0,
-    image: CUTOUT_LOOK_4,
+    image: STUDIO_LOOK_4,
     type: 'traditional',
     itemType: 'corset',
     category: 'Couture Corset',
@@ -90,7 +90,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Copper Brocade Bustier with Midnight Draped Skirt',
     priceINR: 14200,
     priceUSD: 170.0,
-    image: CUTOUT_LOOK_2,
+    image: STUDIO_LOOK_2,
     type: 'indowestern',
     itemType: 'corset',
     category: 'Indo-Western Fusion',
@@ -103,7 +103,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Contemporary Structured Bustier with Draped Dhoti',
     priceINR: 15400,
     priceUSD: 185.0,
-    image: CUTOUT_LOOK_4,
+    image: STUDIO_LOOK_4,
     type: 'indowestern',
     itemType: 'corset',
     category: 'Indo-Western Fusion',
@@ -118,7 +118,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Scalloped Zari Border & Hammered Brass Waist Belt',
     priceINR: 24500,
     priceUSD: 295.0,
-    image: CUTOUT_LOOK_1,
+    image: STUDIO_LOOK_1,
     type: 'traditional',
     itemType: 'saree',
     category: 'Curated Saree',
@@ -131,7 +131,7 @@ export const ATTIRE_SHOWCASE_PRODUCTS: AttireProduct[] = [
     subtitle: 'Pre-Pleated Metallic Silk Drape with Zari Edging',
     priceINR: 26000,
     priceUSD: 312.0,
-    image: CUTOUT_LOOK_3,
+    image: STUDIO_LOOK_3,
     type: 'traditional',
     itemType: 'saree',
     category: 'Curated Saree',
@@ -276,11 +276,11 @@ export const TraditionalJharokhaCard: React.FC<{
         className="relative w-full h-full drop-shadow-[0_16px_28px_rgba(72,42,16,0.18)]"
       >
         {/* Layer 1: Product Image inside Traditional Frame Window */}
-        <div className="absolute top-[1%] left-[9.2%] w-[80.5%] h-[72%] overflow-hidden z-0 rounded-sm bg-[radial-gradient(circle_at_50%_40%,#fff9f2_0%,#e6d5bf_100%)]">
+        <div className="absolute top-[1%] left-[9.2%] w-[80.5%] h-[72%] overflow-hidden z-0 rounded-sm bg-[#faf8f5]">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-contain object-bottom pt-3"
+            className="w-full h-full object-cover object-top"
             referrerPolicy="no-referrer"
             style={{
               WebkitMaskImage:
@@ -527,7 +527,7 @@ export const AttireShowcaseCards: React.FC<CardActionProps> = (props) => {
   return (
     <section
       id="attire-showcase"
-      className="scroll-mt-24 w-full bg-[#ebf1f0] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 border-t border-[#d4e0de] relative overflow-hidden"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 border-t border-[#e5dfd5] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Editorial Header */}

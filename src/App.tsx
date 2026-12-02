@@ -13,7 +13,6 @@ import { TheRack } from './components/TheRack';
 import { RackDetailModal } from './components/RackDetailModal';
 import { TheMuseFilm } from './components/TheMuseFilm';
 import { TheMuseReels } from './components/TheMuseReels';
-import { TheBridalCollection } from './components/TheBridalCollection';
 import { AttireShowcaseCards } from './components/AttireShowcaseCards';
 import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
@@ -236,8 +235,8 @@ export default function App() {
     document.getElementById('the-rack')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const scrollToBridal = () => {
-    document.getElementById('bridal')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToAttireShowcase = () => {
+    document.getElementById('attire-showcase')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectMood = (_mood: MoodItem) => {
@@ -362,7 +361,7 @@ export default function App() {
 
   // 3. DEFAULT ROUTE: Main Storefront
   return (
-    <div className="min-h-screen bg-[#f4f7f7] text-[#0f2022] selection:bg-[#0f3a3d] selection:text-[#f4f7f7]">
+    <div className="min-h-screen bg-[#faf8f5] text-[#0f2022] selection:bg-[#0f3a3d] selection:text-[#f4f7f7]">
       {/* 1. Glass Pill Navbar with Bag & Wishlist & Admin Access */}
       <Navbar
         wishlistCount={wishlist.length}
@@ -438,7 +437,7 @@ export default function App() {
       />
 
       {/* 7. The Muse Film with 16:9 gold frame and ambient audio */}
-      <TheMuseFilm onPurchaseCollection={scrollToBridal} />
+      <TheMuseFilm onPurchaseCollection={scrollToAttireShowcase} />
 
       {/* 8. The Muse Reels with 3D curved arc & full-screen view */}
       <TheMuseReels
@@ -453,17 +452,6 @@ export default function App() {
           });
           setIsBagOpen(true);
         }}
-      />
-
-      {/* 9. The Bridal Collection Curved 3D Arch Carousel */}
-      <TheBridalCollection
-        onSelectProduct={(code) => navigateTo(`/product/${code}`)}
-        onAddToCart={(item) => {
-          handleAddToCart({ ...item, code: 'NL-014' });
-          setIsBagOpen(true);
-        }}
-        onToggleWishlist={handleToggleWishlist}
-        isWishlisted={isWishlisted}
       />
 
       {/* Footnote & Brand Footer */}

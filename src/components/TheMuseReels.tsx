@@ -92,7 +92,7 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
   return (
     <section
       id="muse-reels"
-      className="scroll-mt-24 w-full bg-[#ebf1f0] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#d4e0de]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top Header & Top-Right Controls */}
@@ -231,7 +231,7 @@ export const TheMuseReels: React.FC<TheMuseReelsProps> = ({ onQuickShop }) => {
                   <img
                     src={reel.videoPoster}
                     alt={`${reel.title} at ${reel.location}`}
-                    className="w-full h-full object-contain object-bottom pt-6"
+                    className="w-full h-full object-cover object-top"
                     referrerPolicy="no-referrer"
                   />
 

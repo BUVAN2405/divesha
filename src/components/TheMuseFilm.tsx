@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2, VolumeX, ArrowRight, Play, Pause } from 'lucide-react';
-import { CUTOUT_LOOK_1, CUTOUT_LOOK_2, CUTOUT_LOOK_3, CUTOUT_LOOK_4, HANDLOOM_PALLU_IMG } from '../data/sareeData';
+import { STUDIO_LOOK_1, STUDIO_LOOK_2, STUDIO_LOOK_3, STUDIO_LOOK_4, HANDLOOM_PALLU_IMG } from '../data/sareeData';
 import { ambientAudio } from '../utils/audioSynthesizer';
 
 interface TheMuseFilmProps {
@@ -18,16 +18,16 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
   };
 
   const lifestylePhotos = [
-    { id: 'p1', img: CUTOUT_LOOK_1, caption: 'Crimson Tissue' },
-    { id: 'p2', img: CUTOUT_LOOK_2, caption: 'Copper Corset' },
-    { id: 'p3', img: CUTOUT_LOOK_3, caption: 'Zari Scallop' },
-    { id: 'p4', img: CUTOUT_LOOK_4, caption: 'Nocturne Drape' },
+    { id: 'p1', img: STUDIO_LOOK_1, caption: 'Crimson Tissue' },
+    { id: 'p2', img: STUDIO_LOOK_2, caption: 'Copper Corset' },
+    { id: 'p3', img: STUDIO_LOOK_3, caption: 'Zari Scallop' },
+    { id: 'p4', img: STUDIO_LOOK_4, caption: 'Nocturne Drape' },
   ];
 
   return (
     <section
       id="muse-film"
-      className="scroll-mt-24 w-full bg-white py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -47,9 +47,9 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[500px]">
           {/* Left Vertical Column: Scrolling Up */}
           <div className="hidden lg:block lg:col-span-2 h-[520px] relative overflow-hidden">
-            {/* Top & Bottom White Fade scrims */}
-            <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
-            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
+            {/* Top & Bottom Off-White Fade scrims */}
+            <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#faf8f5] to-transparent z-20 pointer-events-none" />
+            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#faf8f5] to-transparent z-20 pointer-events-none" />
 
             <div className="animate-scroll-up flex flex-col gap-4">
               {[...lifestylePhotos, ...lifestylePhotos].map((photo, idx) => (
@@ -60,7 +60,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
                   <img
                     src={photo.img}
                     alt={photo.caption}
-                    className="w-full h-full object-contain object-bottom pt-2 group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -167,9 +167,9 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
 
           {/* Right Vertical Column: Scrolling Down */}
           <div className="hidden lg:block lg:col-span-2 h-[520px] relative overflow-hidden">
-            {/* Top & Bottom White Fade scrims */}
-            <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
-            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
+            {/* Top & Bottom Off-White Fade scrims */}
+            <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#faf8f5] to-transparent z-20 pointer-events-none" />
+            <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#faf8f5] to-transparent z-20 pointer-events-none" />
 
             <div className="animate-scroll-down flex flex-col gap-4">
               {[...lifestylePhotos.reverse(), ...lifestylePhotos].map((photo, idx) => (
@@ -180,7 +180,7 @@ export const TheMuseFilm: React.FC<TheMuseFilmProps> = ({ onPurchaseCollection }
                   <img
                     src={photo.img}
                     alt={photo.caption}
-                    className="w-full h-full object-contain object-bottom pt-2 group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

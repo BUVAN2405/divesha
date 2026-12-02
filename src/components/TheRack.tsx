@@ -115,7 +115,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
   return (
     <section
       id="the-rack"
-      className="scroll-mt-24 w-full bg-white py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-t border-[#e5dfd5]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header & Captions */}
@@ -299,7 +299,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                             src={item.imageFront}
                             alt={item.name}
                             draggable={false}
-                            className="w-full h-full object-contain object-bottom pt-2 transition-transform duration-500 group-hover:scale-108 pointer-events-none"
+                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-108 pointer-events-none"
                             referrerPolicy="no-referrer"
                           />
 

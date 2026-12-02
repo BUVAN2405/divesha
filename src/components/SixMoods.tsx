@@ -56,7 +56,7 @@ export const SixMoods: React.FC<SixMoodsProps> = ({ onSelectMood }) => {
   return (
     <section
       id="archive"
-      className="scroll-mt-24 w-full bg-white py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-b border-[#dce6e4]"
+      className="scroll-mt-24 w-full bg-[#faf8f5] py-12 md:py-16 lg:py-24 px-4 md:px-6 lg:px-8 relative overflow-hidden border-b border-[#e5dfd5]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Compact Responsive Header */}
@@ -112,11 +112,11 @@ export const SixMoods: React.FC<SixMoodsProps> = ({ onSelectMood }) => {
                     }}
                   >
                     {/* Inner Model Image Container */}
-                    <div className="w-full h-full rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#fbf9f5_0%,#e2eceb_100%)] relative flex items-center justify-center">
+                    <div className="w-full h-full rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#faf8f5] relative flex items-center justify-center">
                       <img
                         src={mood.image}
                         alt={mood.title}
-                        className="w-full h-full object-contain object-bottom pt-1 transition-transform duration-500 ease-out group-hover:scale-108"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-108"
                         referrerPolicy="no-referrer"
                       />
 
