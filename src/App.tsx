@@ -377,6 +377,9 @@ export default function App() {
       <Hero
         onTryTheLookClick={scrollToTryTheLook}
         onBrowseTheRackClick={scrollToRack}
+        onAddProductToBag={handleAddToCart}
+        onToggleWishlist={handleToggleWishlist}
+        isWishlisted={isWishlisted}
       />
 
       {/* 2. Six Moods (The NOOLAM Archive) */}
@@ -455,7 +458,7 @@ export default function App() {
       />
 
       {/* Footnote & Brand Footer */}
-      <Footer onNavigateToAdmin={() => navigateTo('/admin')} />
+      <Footer onNavigateToAdmin={() => navigateTo('/admin')} variant="beige" />
 
       {/* Drawers & Modals */}
       <CartDrawer

@@ -1,9 +1,24 @@
 import React from 'react';
-import RunwayLookbook, { RunwayLook } from './ui/runway-lookbook';
+import RunwayLookbook, { RunwayLook, RunwayProduct } from './ui/runway-lookbook';
 
 interface HeroProps {
   onTryTheLookClick: () => void;
   onBrowseTheRackClick: () => void;
+  onAddProductToBag?: (item: {
+    id: string;
+    code?: string;
+    name: string;
+    price: number;
+    image: string;
+    category?: string;
+  }) => void;
+  onToggleWishlist?: (item: {
+    id: string;
+    name: string;
+    price: number;
+    image: string;
+  }) => void;
+  isWishlisted?: (id: string) => boolean;
 }
 
 const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
@@ -73,12 +88,53 @@ const DIVESHA_RUNWAY_LOOKS: RunwayLook[] = [
   },
 ];
 
+const parsePriceINR = (priceStr: string): number => {
+  const numeric = Number(priceStr.replace(/[^0-9.]/g, ''));
+  return Number.isFinite(numeric) ? numeric : 0;
+};
+
+const getHeroProductId = (lookIndex: number, productIndex: number) =>
+  `hero-look-${lookIndex + 1}-item-${productIndex + 1}`;
+
 export const Hero: React.FC<HeroProps> = ({
   onTryTheLookClick,
   onBrowseTheRackClick: _onBrowseTheRackClick,
+  onAddProductToBag,
+  onToggleWishlist,
+  isWishlisted,
 }) => {
+  const handleAddProduct = (
+    product: RunwayProduct,
+    lookIndex: number,
+    productIndex: number,
+    fallbackSrc: string
+  ) => {
+    onAddProductToBag?.({
+      id: getHeroProductId(lookIndex, productIndex),
+      code: `NL-00${lookIndex + 1}`,
+      name: product.name,
+      price: parsePriceINR(product.price),
+      image: fallbackSrc,
+      category: 'Runway Lookbook',
+    });
+  };
+
+  const handleToggleProductWishlist = (
+    product: RunwayProduct,
+    lookIndex: number,
+    productIndex: number,
+    fallbackSrc: string
+  ) => {
+    onToggleWishlist?.({
+      id: getHeroProductId(lookIndex, productIndex),
+      name: product.name,
+      price: parsePriceINR(product.price),
+      image: fallbackSrc,
+    });
+  };
+
   return (
-    <section className="relative w-full bg-[#091f21]">
+    <section className="relative w-full bg-[#f5efe6]">
       <RunwayLookbook
         looks={DIVESHA_RUNWAY_LOOKS}
         height="100svh"
@@ -87,11 +143,14 @@ export const Hero: React.FC<HeroProps> = ({
         loop={false}
         snap={false}
         scrollPerLook={0.85}
-        title="Spring Summer 2026 Runway"
-        blurb="Bespoke hand-boned corsetry meets master-loomed pure silk drapes. Tailored in single-edition runs."
         firstNumber={1}
         ctaLabel="Explore This Look"
         onShopLook={() => onTryTheLookClick()}
+        onAddProduct={handleAddProduct}
+        onToggleWishlist={handleToggleProductWishlist}
+        isProductWishlisted={(_product, lookIndex, productIndex) =>
+          isWishlisted ? isWishlisted(getHeroProductId(lookIndex, productIndex)) : false
+        }
       />
     </section>
   );

@@ -56,6 +56,9 @@ export type RunwayLookbookProps = {
   firstNumber?: number
   ctaLabel?: string
   onShopLook?: (index: number) => void
+  onAddProduct?: (product: RunwayProduct, lookIndex: number, productIndex: number, fallbackSrc: string) => void
+  onToggleWishlist?: (product: RunwayProduct, lookIndex: number, productIndex: number, fallbackSrc: string) => void
+  isProductWishlisted?: (product: RunwayProduct, lookIndex: number, productIndex: number) => boolean
   cartCount?: number
   /** Show the product rail (it hides itself on narrow stages). */
   rail?: boolean
@@ -169,7 +172,7 @@ export function positionAt(progress: number, laps: number, steps: number, loop =
 const FONT = "rwl-display"
 
 const CSS =
-  ".rwl-track{position:relative;--color-background:#091f21;--color-foreground:#f4f7f7;--color-primary:#e5c07b;--color-muted-foreground:#9eb4b2;--color-border:#1b494e;background:var(--color-background);color:var(--color-foreground)}" +
+  ".rwl-track{position:relative;--color-background:#f5efe6;--color-foreground:#1c1917;--color-primary:#9b7832;--color-muted-foreground:#6b6156;--color-border:#dfd6c7;background:var(--color-background);color:var(--color-foreground)}" +
   ".rwl-pin{position:sticky;top:0;display:flex;flex-direction:column;overflow:hidden;background:var(--color-background)}" +
   ".rwl-cap{font-family:" + FONT + ",ui-sans-serif,system-ui,sans-serif;text-transform:uppercase}" +
   ".rwl-head{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3.4vw,44px);height:clamp(48px,6.4vh,64px)}" +
@@ -217,13 +220,20 @@ const CSS =
   ".rwl-rail{position:relative;flex:none;width:24%;min-width:200px;max-width:340px;overflow:hidden;background:var(--color-background)}" +
   ".rwl-card{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;padding:14px 16px 14px;will-change:transform}" +
   ".rwl-card[data-tint]{background:color-mix(in oklab,var(--color-foreground) 4%,var(--color-background))}" +
-  ".rwl-heart{width:13px;height:13px;flex:none}" +
+  ".rwl-heart-btn{align-self:flex-start;width:28px;height:28px;margin:-4px 0 0 -6px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-foreground);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
+  ".rwl-heart-btn:hover{background:color-mix(in oklab,var(--color-foreground) 8%,transparent);transform:scale(1.08)}" +
+  ".rwl-heart-btn[data-active]{color:#9b1c31}" +
+  ".rwl-heart-btn:focus-visible,.rwl-plus-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}" +
+  ".rwl-heart{width:14px;height:14px;flex:none}" +
   ".rwl-pic{position:relative;flex:1;min-height:0;overflow:hidden;margin:6px 16% 14px}" +
   ".rwl-pic>img{position:absolute;left:50%;max-width:none;width:auto;pointer-events:none;user-select:none}" +
   ".rwl-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px}" +
   ".rwl-pname{font-size:8px;font-weight:600;letter-spacing:.05em;line-height:1.5}" +
   ".rwl-price{grid-column:1;font-size:9px;letter-spacing:.06em;color:var(--color-muted-foreground)}" +
-  ".rwl-plus{grid-row:1/3;grid-column:2;width:12px;height:12px;color:var(--color-muted-foreground)}" +
+  ".rwl-plus-btn{grid-row:1/3;grid-column:2;width:28px;height:28px;margin:0 -6px -4px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9999px;background:transparent;color:var(--color-foreground);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}" +
+  ".rwl-plus-btn:hover{background:color-mix(in oklab,var(--color-foreground) 10%,transparent);transform:scale(1.08)}" +
+  ".rwl-plus-btn[data-added]{color:#0f3a3d}" +
+  ".rwl-plus{width:13px;height:13px;display:block}" +
   ".rwl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
   ".rwl-track[data-narrow] .rwl-tabs,.rwl-track[data-narrow] .rwl-rail,.rwl-track[data-narrow] .rwl-login,.rwl-track[data-narrow] .rwl-wish{display:none}" +
   ".rwl-track[data-narrow] .rwl-nav{justify-content:flex-start;gap:26px;padding:2px 20px 0;" +
@@ -233,8 +243,8 @@ const CSS =
   ".rwl-track[data-no-header] .rwl-copy{top:clamp(70px,11vh,110px)}"
 
 const icon = { fill: "none", stroke: "currentColor", strokeWidth: 1.3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
-const Heart = (p: { className?: string }) => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className={p.className} {...icon}>
+const Heart = (p: { className?: string; filled?: boolean }) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className={p.className} {...icon} fill={p.filled ? "currentColor" : "none"}>
     <path d="M8 13.4S2.2 9.9 2.2 6.1A2.9 2.9 0 0 1 8 4.8a2.9 2.9 0 0 1 5.8 1.3C13.8 9.9 8 13.4 8 13.4Z" />
   </svg>
 )
@@ -285,11 +295,14 @@ export function RunwayLookbook({
   nav = ["Couture Corsets", "Handloom Sarees", "Bridal Bustiers", "Indo-Western", "Zari Edits"],
   activeNav = 0,
   onNavigate,
-  title = "Nocturne Atelier 2026",
-  blurb = "Sculpted boned corsetry meets master-loomed pure silk drapes. Tailored in single-edition runs.",
+  title = "",
+  blurb = "",
   firstNumber = 1,
   ctaLabel = "Shop this Look",
   onShopLook,
+  onAddProduct,
+  onToggleWishlist,
+  isProductWishlisted,
   cartCount = 0,
   rail = true,
   showHeader = false,
@@ -314,8 +327,18 @@ export function RunwayLookbook({
   const [index, setIndex] = React.useState(0)
   const [narrow, setNarrow] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
+  const [recentlyAddedKey, setRecentlyAddedKey] = React.useState<number | null>(null)
+  const addedTimerRef = React.useRef<number | null>(null)
   const onIndexRef = React.useRef(onIndexChange)
   onIndexRef.current = onIndexChange
+
+  React.useEffect(() => {
+    return () => {
+      if (addedTimerRef.current !== null) {
+        window.clearTimeout(addedTimerRef.current)
+      }
+    }
+  }, [])
 
   const cards = React.useMemo(() => {
     const out: { look: number; j: number; p: RunwayProduct; src: string }[] = []
@@ -535,10 +558,12 @@ export function RunwayLookbook({
         )}
         <div className="rwl-body">
           <div ref={stageRef} className="rwl-stage">
-            <div className="rwl-copy">
-              <h2 className="rwl-title rwl-cap">{title}</h2>
-              {blurb && <p className="rwl-blurb">{blurb}</p>}
-            </div>
+            {(title || blurb) && (
+              <div className="rwl-copy">
+                {title && <h2 className="rwl-title rwl-cap">{title}</h2>}
+                {blurb && <p className="rwl-blurb">{blurb}</p>}
+              </div>
+            )}
             {looks.map((lk, i) => (
               <div
                 key={i}
@@ -575,7 +600,7 @@ export function RunwayLookbook({
                       type="button"
                       onClick={() => bringForward(i)}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        i === index ? "bg-[#e5c07b] w-6" : "bg-white/30 hover:bg-white/60 w-2"
+                        i === index ? "bg-[#0f3a3d] w-6" : "bg-[#1c1917]/25 hover:bg-[#1c1917]/55 w-2"
                       }`}
                       aria-label={`Jump to look ${i + 1}`}
                     />
@@ -592,6 +617,8 @@ export function RunwayLookbook({
               {cards.map((c, k) => {
                 const crop = c.p.crop ?? { top: 0, bottom: 1 }
                 const span = Math.max(0.05, crop.bottom - crop.top)
+                const isWished = isProductWishlisted?.(c.p, c.look, c.j) ?? false
+                const isRecentlyAdded = recentlyAddedKey === k
                 return (
                   <div
                     key={k}
@@ -602,7 +629,20 @@ export function RunwayLookbook({
                     data-tint={c.j % 2 === 0 ? "" : undefined}
                     aria-hidden={c.look !== index}
                   >
-                    <Heart className="rwl-heart" />
+                    <button
+                      type="button"
+                      className="rwl-heart-btn"
+                      data-active={isWished ? "" : undefined}
+                      tabIndex={c.look !== index ? -1 : 0}
+                      aria-label={isWished ? `Remove ${c.p.name} from wishlist` : `Add ${c.p.name} to wishlist`}
+                      aria-pressed={isWished}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onToggleWishlist?.(c.p, c.look, c.j, c.src)
+                      }}
+                    >
+                      <Heart className="rwl-heart" filled={isWished} />
+                    </button>
                     <div className="rwl-pic">
                       <img
                         src={c.src}
@@ -619,9 +659,34 @@ export function RunwayLookbook({
                     <div className="rwl-meta">
                       <span className="rwl-pname rwl-cap">{c.p.name}</span>
                       <span className="rwl-price">{c.p.price}</span>
-                      <svg className="rwl-plus" viewBox="0 0 16 16" aria-hidden="true" {...icon}>
-                        <path d="M8 2.5v11M2.5 8h11" />
-                      </svg>
+                      <button
+                        type="button"
+                        className="rwl-plus-btn"
+                        data-added={isRecentlyAdded ? "" : undefined}
+                        tabIndex={c.look !== index ? -1 : 0}
+                        aria-label={`Add ${c.p.name} to cart`}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onAddProduct?.(c.p, c.look, c.j, c.src)
+                          setRecentlyAddedKey(k)
+                          if (addedTimerRef.current !== null) {
+                            window.clearTimeout(addedTimerRef.current)
+                          }
+                          addedTimerRef.current = window.setTimeout(() => {
+                            setRecentlyAddedKey((prev) => (prev === k ? null : prev))
+                          }, 1400)
+                        }}
+                      >
+                        {isRecentlyAdded ? (
+                          <svg className="rwl-plus" viewBox="0 0 16 16" aria-hidden="true" {...icon} strokeWidth={1.8}>
+                            <path d="m3 8.5 3.3 3.3L13 4.5" />
+                          </svg>
+                        ) : (
+                          <svg className="rwl-plus" viewBox="0 0 16 16" aria-hidden="true" {...icon}>
+                            <path d="M8 2.5v11M2.5 8h11" />
+                          </svg>
+                        )}
+                      </button>
                     </div>
                   </div>
                 )
