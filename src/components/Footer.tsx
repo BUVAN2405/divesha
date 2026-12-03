@@ -198,14 +198,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToHome, theme }) => {
               </li>
               <li>
                 <span style={{ color: muted }} className="block text-xs">
-                  Consultations:
-                </span>
-                <span style={{ color: meta }} className="font-medium">
-                  1-on-1 Virtual Video Drape
-                </span>
-              </li>
-              <li>
-                <span style={{ color: muted }} className="block text-xs">
                   Shipping:
                 </span>
                 <span style={{ color: meta }} className="font-medium">

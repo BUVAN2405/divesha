@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Eye, ChevronLeft, ChevronRight, MousePointerClick } from 'lucide-react';
+import { Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RACK_PRODUCTS } from '../data/sareeData';
 import { formatPrice, RackItem } from '../utils/sareeUtils';
 
@@ -184,7 +184,7 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
 
         {/* Couture Clothes Rail Animated UI across ALL device views (Mobile, Tablet & Desktop) */}
         <div className="mt-8 md:mt-12 relative bg-[#f5efe6] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-[#dfd6c7] shadow-[0_12px_36px_rgba(15,32,34,0.04)] w-full max-w-full overflow-hidden">
-          {/* Rail Header with Title, Tap Instruction, and Scroll Arrows */}
+          {/* Rail Header with Title and Scroll Arrows */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 px-1 text-sm text-[#575049] font-sans border-b border-[#dfd6c7] mb-3">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="font-semibold text-[#2c1c12] tracking-[0.06em] uppercase text-xs">
@@ -193,11 +193,6 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
               <span className="num text-xs text-[#575049]">
                 ({filteredItems.length} pieces on rail)
               </span>
-              <span className="hidden sm:inline text-[#825f1d]" aria-hidden="true">·</span>
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium text-[#575049]">
-                <MousePointerClick className="w-4 h-4 text-[#2c1c12] shrink-0" aria-hidden="true" />
-                <span>Click or tap hanger to inspect drape</span>
-              </p>
             </div>
 
             {/* Left/Right Scroll Arrow Controls */}
@@ -327,18 +322,14 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                             }`}
                           />
                           {/* Wooden Hanger Shoulder */}
-                          <div className="w-28 sm:w-32 md:w-36 h-4 bg-gradient-to-r from-[#593721] via-[#825435] to-[#593721] rounded-t-md shadow-md flex items-center justify-center">
-                            <span className="text-xs tracking-normal text-[#f5ebd8] uppercase font-semibold truncate px-2 leading-none">
-                              DIVESHA SEELAI
-                            </span>
-                          </div>
+                          <div className="w-28 sm:w-32 md:w-36 h-4 bg-gradient-to-r from-[#593721] via-[#825435] to-[#593721] rounded-t-md shadow-md" />
                         </div>
 
                         {/* Saree Fabric Drape on Hanger */}
                         <div
                           className={`mt-1 w-24 sm:w-28 md:w-32 h-48 sm:h-56 md:h-64 rounded-b-xl overflow-hidden bg-[#1c140e] shadow-lg border border-[#d6cbb8] relative transition-all duration-300 ${
                             isHovered
-                              ? 'shadow-[0_20px_40px_rgba(15,58,61,0.28)] ring-2 ring-[#2c1c12]'
+                              ? 'shadow-[0_20px_40px_rgba(44,28,18,0.28)] ring-2 ring-[#2c1c12]'
                               : ''
                           }`}
                         >
@@ -356,12 +347,6 @@ export const TheRack: React.FC<TheRackProps> = ({ onOpenDetail, products = RACK_
                           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                             <span className="p-2 rounded-full bg-white/90 text-[#2c1c12] shadow-md transform scale-90 group-hover:scale-100 transition-transform">
                               <Eye className="w-4 h-4" aria-hidden="true" />
-                            </span>
-                          </div>
-
-                          <div className="absolute bottom-2 inset-x-1 text-center">
-                            <span className="text-xs font-semibold tracking-[0.02em] text-white bg-[#1c1917]/80 px-2.5 py-1 rounded-full backdrop-blur-xs inline-block truncate max-w-full">
-                              {friendlyCategory}
                             </span>
                           </div>
                         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Heart, ShoppingBag, Menu, X, User } from 'lucide-react';
+import { Heart, ShoppingBag, Menu, X, User, SlidersHorizontal } from 'lucide-react';
 
 interface NavbarProps {
   wishlistCount: number;
@@ -19,12 +19,19 @@ const NAV_LINKS: Array<{ label: string; href: string }> = [
   { label: 'Contact', href: '#footer' },
 ];
 
+const OFFER_MARQUEE_ITEMS = [
+  'Complimentary Insured Express Shipping Across India',
+  '15% Off Signature Silk Sarees & Couture Corsets',
+  'Hand-Boned 12-Point Corsetry & Kanchipuram Zari',
+  'Bespoke Tailoring · Made to Measure in Our Atelier',
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
   wishlistCount,
   bagCount,
   onOpenWishlist,
   onOpenBag,
-  onOpenStoreVisit,
+  onNavigateToAdmin,
   onNavigateToHome,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -169,10 +176,30 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 sm:h-[72px] w-full rounded-none bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-[0_2px_14px_rgba(28,25,23,0.05)]">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full rounded-none bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#dfd6c7] shadow-[0_2px_14px_rgba(28,25,23,0.05)]">
+        {/* Top Offer Marquee Bar */}
+        <div
+          aria-label="Current Atelier Offers"
+          className="w-full h-9 bg-[#2c1c12] text-[#f5efe6] border-b border-[#825f1d]/35 overflow-hidden flex items-center"
+        >
+          <div className="animate-marquee flex items-center whitespace-nowrap">
+            {[...OFFER_MARQUEE_ITEMS, ...OFFER_MARQUEE_ITEMS].map((offer, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-4 px-5 text-xs font-sans font-medium tracking-[0.06em] uppercase"
+              >
+                <span>{offer}</span>
+                <span aria-hidden="true" className="text-[#f0d48a]">
+                  ✦
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+
         <nav
           aria-label="Main Navigation"
-          className="max-w-7xl mx-auto h-full flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 rounded-none w-full"
+          className="max-w-7xl mx-auto h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 rounded-none w-full"
         >
           {/* Left: Brand Logo */}
           <a
@@ -304,17 +331,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span>Shopping Bag</span>
                     <span className="num text-xs font-semibold text-[#2c1c12]">{bagCount}</span>
                   </button>
-                  {onOpenStoreVisit && (
+                  {onNavigateToAdmin && (
                     <button
                       type="button"
                       role="menuitem"
                       onClick={() => {
                         setIsAccountOpen(false);
-                        onOpenStoreVisit();
+                        onNavigateToAdmin();
                       }}
-                      className="min-h-[44px] px-2.5 rounded-lg text-left hover:bg-[#f5efe6] text-[#2c1c12] font-medium cursor-pointer"
+                      className="min-h-[44px] px-2.5 rounded-lg text-left hover:bg-[#f5efe6] text-[#2c1c12] font-medium flex items-center gap-2 cursor-pointer"
                     >
-                      Book Atelier Fitting
+                      <SlidersHorizontal className="w-4 h-4 text-[#825f1d]" aria-hidden="true" />
+                      <span>Admin Access</span>
                     </button>
                   )}
                 </div>
@@ -421,16 +449,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             <div className="pt-6 border-t border-[#dfd6c7] flex flex-col gap-2">
-              {onOpenStoreVisit && (
+              {onNavigateToAdmin && (
                 <button
                   type="button"
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenStoreVisit();
+                    onNavigateToAdmin();
                   }}
-                  className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#2c1c12] text-white text-sm font-medium hover:bg-[#442c16] transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#f5efe6] border border-[#dfd6c7] text-[#2c1c12] text-sm font-semibold hover:bg-[#efe6d6] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  Book Atelier Fitting
+                  <SlidersHorizontal className="w-4 h-4 text-[#825f1d]" aria-hidden="true" />
+                  <span>Admin Access</span>
                 </button>
               )}
               <p className="text-xs text-[#575049]">

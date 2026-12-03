@@ -42,7 +42,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
   const discountPercent = 15;
 
   return (
-    <div className="w-full space-y-6 lg:sticky lg:top-24">
+    <div className="w-full space-y-6 lg:sticky lg:top-32">
       {/* Code, Rating & Tagline */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
@@ -116,11 +116,10 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             {formatPrice(originalPrice)}
           </span>
           <span
-            className={`num text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap ${
-              theme.isDark
-                ? 'text-[#f0d48a] bg-[#2c2520] border border-[#c59747]/40'
-                : 'text-[#5c3e21] bg-[#efe6d6]'
-            }`}
+            className={`num text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap ${theme.isDark
+              ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-700/50'
+              : 'text-emerald-800 bg-emerald-100'
+              }`}
           >
             {discountPercent}% OFF
           </span>
@@ -191,7 +190,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             type="button"
             onClick={onAddToCart}
             style={{
-              backgroundColor: isAdded ? '#5c3e21' : theme.primaryBtnBg,
+              backgroundColor: isAdded ? '#047857' : theme.primaryBtnBg,
               color: isAdded ? '#ffffff' : theme.primaryBtnText,
             }}
             className="flex-1 min-h-[48px] px-6 py-3 rounded-2xl text-sm font-semibold tracking-[0.06em] uppercase shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98"
@@ -247,7 +246,7 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
             </span>
           </div>
           <div className="flex items-start gap-3">
-            <ShieldCheck style={{ color: theme.isDark ? '#f0d48a' : '#5c3e21' }} className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+            <ShieldCheck style={{ color: theme.isDark ? '#8be6da' : '#0d7468' }} className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
             <span>
               <strong style={{ color: theme.textPrimary }}>Authenticity Guarantee:</strong> Official Silk Mark India certified with testing seal.
             </span>
@@ -258,11 +257,10 @@ export const ProductInfo: React.FC<ProductInfoProps> = ({
         <button
           type="button"
           onClick={onWhatsAppOrder}
-          className={`w-full min-h-[40px] py-2 px-4 rounded-xl border-2 font-semibold text-xs tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer ${
-            theme.isDark
-              ? 'border-[#c59747] text-[#f0d48a] hover:bg-[#5c3e21] hover:text-white hover:border-[#5c3e21]'
-              : 'border-[var(--whatsapp)] text-[var(--whatsapp)] hover:bg-[var(--whatsapp)] hover:text-white'
-          }`}
+          className={`w-full min-h-[40px] py-2 px-4 rounded-xl border-2 font-semibold text-xs tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer ${theme.isDark
+            ? 'border-[#34b3a3] text-[#8be6da] hover:bg-[#0d7468] hover:text-white hover:border-[#0d7468]'
+            : 'border-[var(--whatsapp)] text-[var(--whatsapp)] hover:bg-[var(--whatsapp)] hover:text-white'
+            }`}
         >
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
           <span>Order on WhatsApp</span>

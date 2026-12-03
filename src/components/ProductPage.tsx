@@ -370,7 +370,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         backgroundColor: activeTheme.bg,
         color: activeTheme.textPrimary,
       }}
-      className="min-h-screen transition-colors duration-300 pb-24 lg:pb-16 pt-24 lg:pt-32 px-4 sm:px-6 lg:px-8 xl:px-12"
+      className="min-h-screen transition-colors duration-300 pb-24 lg:pb-16 pt-32 lg:pt-36 px-4 sm:px-6 lg:px-8 xl:px-12"
     >
       <div className="max-w-[1280px] mx-auto">
         {/* Top Breadcrumbs & Action Bar with prominent Home navigation */}

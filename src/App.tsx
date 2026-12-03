@@ -16,7 +16,6 @@ import { TheMuseReels } from './components/TheMuseReels';
 import { AttireShowcaseCards } from './components/AttireShowcaseCards';
 import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
-import { StoreVisitModal } from './components/StoreVisitModal';
 import { Footer } from './components/Footer';
 import { ProductPage } from './components/ProductPage';
 import { AdminLogin } from './components/admin/AdminLogin';
@@ -146,7 +145,6 @@ export default function App() {
   // Modals & Drawers state
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [isStoreVisitOpen, setIsStoreVisitOpen] = useState(false);
   const [selectedRackProduct, setSelectedRackProduct] = useState<RackItem | null>(null);
 
   // Cart Handlers
@@ -338,7 +336,6 @@ export default function App() {
           bagCount={cart.reduce((sum, item) => sum + item.quantity, 0)}
           onOpenWishlist={() => setIsWishlistOpen(true)}
           onOpenBag={() => setIsBagOpen(true)}
-          onOpenStoreVisit={() => setIsStoreVisitOpen(true)}
           onNavigateToAdmin={() => navigateTo('/admin')}
           onNavigateToHome={() => navigateTo('/')}
         />
@@ -391,7 +388,6 @@ export default function App() {
         bagCount={cart.reduce((sum, item) => sum + item.quantity, 0)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
         onOpenBag={() => setIsBagOpen(true)}
-        onOpenStoreVisit={() => setIsStoreVisitOpen(true)}
         onNavigateToAdmin={() => navigateTo('/admin')}
         onNavigateToHome={() => navigateTo('/')}
       />
@@ -500,11 +496,6 @@ export default function App() {
         items={wishlist}
         onMoveToBag={handleMoveWishlistToBag}
         onRemoveItem={handleRemoveFromWishlist}
-      />
-
-      <StoreVisitModal
-        isOpen={isStoreVisitOpen}
-        onClose={() => setIsStoreVisitOpen(false)}
       />
     </div>
   );
